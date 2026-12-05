@@ -159,7 +159,79 @@ The groups page is indexable like the overview and the list. It is listed in `se
 
 Groups publish AS organisations and countries derived from the source addresses already published on the bot list. The legal basis and retention of `add-threat-landscape-page` apply unchanged. A group of one bot is shown; hiding it would not hide the address, which the bot list shows.
 
+### D9. Static FAQ with native disclosures and FAQPage JSON-LD
+
+**Context and problem statement:** the overview's method text is a block of prose. Visitors look for single answers (is this an accusation, where is my data), and search engines can show FAQ answers from structured data.
+
+**Decision drivers:** the answers are static copy and belong to the cached HTML; accessibility of the disclosures; no bot data in the structured data; no new dependency.
+
+**Considered options:**
+
+- **A. Native `<details>`/`<summary>` in the page, the answers as translated i18n strings, and one `FAQPage` JSON-LD block built from the same strings.** Keyboard and screen-reader behaviour comes from the browser; the JSON-LD and the visible text cannot drift because they share the keys. Chosen.
+- **B. A JavaScript accordion component.** More code, its own focus handling, and the answers would be hidden from crawlers that do not run scripts unless rendered twice.
+- **C. Prose only, with headings.** Keeps the current state the maintainer asked to change.
+
+**Decision outcome:** A. The FAQ lives in `layers/threats/utils/faq.ts` as a list of `{ questionKey, answerKey }` pairs; the component renders them and the `FAQPage` node is emitted through the schema.org helper of `nuxt-schema-org`, linked to the page's existing WebPage node from `usePageSeo` rather than adding a second WebPage (see `AGENTS.md`, SEO emitters). The JSON-LD holds only the question and answer text of the FAQ.
+
+**Consequences:** the answers are part of the cached HTML (static copy, allowed). A test asserts that the JSON-LD question count equals the visible count, and that no FAQ text contains a bot value.
+
+### D10. Protocol version names from a static table
+
+**Context and problem statement:** the Minecraft protocol number (for example 47) is opaque to visitors. The release name (1.8 to 1.8.9) answers the question they ask.
+
+**Decision drivers:** the mapping changes only with new Minecraft releases; it must be reviewable; unknown numbers must not be guessed; the version facet needs the reverse mapping (`version:1.8` to `protocol:47`).
+
+**Considered options:**
+
+- **A. A static table in `layers/threats/utils/minecraftVersions.ts`** with the protocol number, the release range and the source. Maintained by hand from the protocol version list on minecraft.wiki; checked there at implementation time. Chosen.
+- **B. Fetch the mapping from a public API at runtime.** A new external dependency on every page view, and an outage would change labels.
+- **C. Let Strix return the name.** Couples a presentation concern to the honeypot contract; the table would still need maintenance.
+
+**Decision outcome:** A. Initial entries: `47` 1.8–1.8.9, `340` 1.12.2, `754` 1.16.4–1.16.5, `763` 1.20–1.20.1, `765` 1.20.3–1.20.4, `767` 1.21–1.21.1, `769` 1.21.4, `770` 1.21.5, `771` 1.21.6, `772` 1.21.7–1.21.8, `773` 1.21.9–1.21.10, `774` 1.21.11. `-1` is the status ping without a version. A number not in the table shows as "Protokoll N" / "protocol N". The `version:` token resolves only when the release name matches exactly one entry; an ambiguous or unknown name is an inline error (the same release name cannot map to two numbers in the table, which a test asserts).
+
+**Consequences:** new releases need a table entry before the labels are right; until then they appear as "Protokoll N", which is honest. Every place that shows a protocol number uses one function (`protocolLabel`), so the names cannot diverge.
+
+### D11. Filter query: a parser in the browser, tokens mapped to API parameters
+
+**Context and problem statement:** the maintainer wants a single search field that understands `key:value` tokens, as Shodan does, plus facets to click.
+
+**Decision drivers:** the API parameters already exist for most keys; invalid input must never reach the API; the state must not depend on the URL in render; the same parser serves the feed and the list.
+
+**Considered options:**
+
+- **A. A pure parser `parseQuery(text)` returning tokens, free text and errors; a token-to-parameter map; chips and facets as components.** Testable without the DOM; each unknown key or malformed value is an error with a position. Chosen.
+- **B. Send the raw text to the API and let Strix parse it.** Moves the grammar to the server, adds a new contract, and an error would arrive as a server error.
+- **C. Separate inputs per field.** What the page has today; does not give the single query the maintainer asked for.
+
+**Decision outcome:** A. Keys: `country`, `asn`, `stage`, `protocol`, `version`, `brand`, `user` (sent as `username`), `server`. Free text goes to `q`. Quoting uses double quotes, and a backslash escapes a quote. `country` must be two letters, `asn` digits, `stage` one of the stage values, `protocol` digits or a known version name through the table (D10). Any other key is an error and is not sent. The grammar has no boolean operators; a repeated key is an error, not a list.
+
+Facets: `GET /v1/groups?by=country|asn|protocol&sort=bots&limit=8`. Clicking a facet value or a row value appends the token to the query and replaces the list's state after mount.
+
+**Consequences:** the request parameters are the same as the existing bot list parameters plus the new filters from `add-bot-groups`. Chips show the parsed tokens and remove one token from the query text when clicked.
+
+### D12. Live updates over Server-Sent Events with polling as fallback
+
+**Context and problem statement:** the feed refreshes every 60 seconds. The maintainer asks for live rows.
+
+**Decision drivers:** one-way updates suffice; the browser must not hold a connection while the tab is hidden; a stream failure must not blank the page; the existing polling and its tests stay valid as the fallback.
+
+**Considered options:**
+
+- **A. `EventSource` on `GET /v1/activity/stream`, `bot` events merged client-side through the same filter predicate as the list, polling as the fallback.** One-way, reconnects natively, no new dependency. Chosen.
+- **B. WebSockets.** Bidirectional capacity that is not needed; a new server mode.
+- **C. Shorter polling.** More requests for the same freshness, and still no live feel.
+
+**Decision outcome:** A. Behaviour: the stream opens when the page is visible and closes when it is hidden (and reopens on show). A `bot` event is merged by address: an existing row is replaced, a new row is inserted at the top if it matches the active filters, and the list keeps its order and length. On stream error or missing `EventSource`, the composable starts the polling of D1 and a text states that updates are polled. The "Live" indicator is shown only while the stream is connected.
+
+**Consequences:** the merge logic is a pure function and tested with fake events. `EventSource` reconnects by itself, so the composable does not reconnect on its own beyond one retry of the polling fallback. The Ingress and the CORS allowlist must allow the stream (`add-activity-stream`).
+
 ## Risks / Trade-offs
+
+- **Version table drift.** New Minecraft releases make labels fall back to "Protokoll N" until the table is updated. A check against minecraft.wiki is part of each release of this page (tasks, gate 0.4).
+- **Chip and query disagreement.** The chips and the text must describe the same state; the tests drive both from the same token list.
+- **Stream volume.** A busy stream can re-render the table often; merges are batched per animation frame.
+- **FAQ and JSON-LD drift.** Both read the same keys (D9), and a test compares the counts.
+
 
 - **Strix lag.** If `add-bot-groups` is not routed, the groups page shows its unavailable state and the rest of the site works. The release waits for the route (Dependencies).
 - **Wrong totals on a busy group.** Counts come from Strix's aggregation at one time (`generatedAt`); the page shows the time so a visitor sees the age.

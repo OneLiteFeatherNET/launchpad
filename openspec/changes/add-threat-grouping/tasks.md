@@ -5,7 +5,8 @@
 **Dependencies**
 
 - `add-threat-landscape-page` is merged and released (its code pull request and its gates A and B). This change modifies its requirements and reuses its layer, components and tests, so the code of this change starts from the `main` that contains them.
-- Strix change `add-bot-groups` is released and routed (`GET /v1/groups`, the `asn` filter on `GET /v1/bots`, and the Kubernetes-FLUX Ingress prefix `/v1/groups`). Needed before the groups page (group 5) can be verified live. Groups 1 to 4 and the feed and table parts of group 5 do not wait for it, except the `asn` filter tests, which use fixtures.
+- Strix change `add-bot-groups` is released and routed: `GET /v1/groups` with `by=asn|country|protocol` (item field `protocolVersion` for protocol), the filters `asn`, `country`, `stage`, `protocol`, `brand`, `username`, `server` and `q` on `GET /v1/bots`, and the Kubernetes-FLUX Ingress prefix `/v1/groups`. Needed before the groups page (group 5) and the facets and protocol tokens (group 6) can be verified live. Other parts use fixtures.
+- Strix change `add-activity-stream` is released and routed: `GET /v1/activity/stream` as Server-Sent Events (`bot` events with one bot-list item), with no buffering at the Ingress and the stream origin in the CORS allowlist. Needed before group 7 is verified live; without it the live updates fall back to polling, which ships anyway.
 - The code pull request contains no file under `openspec/`. Checkboxes are ticked in a follow-up pull request.
 - Tests follow F.I.R.S.T.: no network, no sleeps, injected clock and locale, fake timers for polling, fixtures instead of live calls, documentation addresses only (RFC 5737, RFC 3849) and documentation AS numbers (RFC 5398, 64496 to 64511).
 - Tests are written before the code they test (red, then green). Each red task names its test file.
@@ -85,6 +86,37 @@
 - [ ] 7.4 Browser check at 360 pixels and at desktop width against the preview, with a fixture server on another port (CORS allowlist for `http://localhost:<port>` for this check only). Verification: loading, ready, empty, unavailable and truncated states on the groups page; the expansion by keyboard only; the narrow two-line rows with no horizontal scroll; a hostile AS name (an HTML tag) rendered as text; no console errors. Screenshots of each state are attached to the code pull request.
 - [ ] 7.5 Run the honeypot guard against the fixture server and confirm that the groups and bot responses contain no field outside the contract. Verification: the check is recorded in the code pull request.
 
-## 8. Open the code pull request (implementation ends here)
+## 8. Query field, facets and release names (tests first)
 
-- [ ] 8.1 Open the code pull request from a branch of `main` with the title `feat(threats): group the threat landscape by address, network and country`. The description follows the repository's pull request template (or the sections used by recent pull requests), in English, and includes the gate evidence of 0.2, the results of 7.1 to 7.5, the screenshots, and the status of the translation review and the Strix release. It contains no file under `openspec/` and no session attribution line. Verification: CI (`build`, `quality`, `test`) is green, and `git diff --name-only origin/main` shows no path starting with `openspec/`.
+- [ ] 8.1 Gate: the extra filters and `by=protocol` answer (`curl -sS "https://api-lanius.onelitefeather.net/v1/groups?by=protocol&sort=bots&limit=5"` returns items with `protocolVersion`; `curl -sS "https://api-lanius.onelitefeather.net/v1/bots?protocol=47&limit=1"` answers with `protocol` 47). Verification recorded in the code pull request before task 8.9.
+- [ ] 8.2 Red: `tests/threats/minecraft-versions.spec.ts`: known numbers (47, 340, 754, 763, 765, 767, 769, 770, 771, 772, 773, 774) map to their release names; `-1` maps to the status-ping label in both languages; 999 maps to "Protokoll 999" / "protocol 999" with no release name; every release name appears once; `version:1.8` resolves to 47 and an unknown or ambiguous name does not resolve.
+- [ ] 8.3 Green: `layers/threats/utils/minecraftVersions.ts` with the table (source: minecraft.wiki protocol version list, checked at implementation time, recorded in the code pull request), `protocolLabel` and `resolveVersion`.
+- [ ] 8.4 Red: `tests/threats/parse-query.spec.ts`: `country:NL asn:33915 stage:payload 83.82.` yields the tokens and `q`; `server:"a b"` keeps the space; `\"` escapes a quote; an unknown key, `country:NLD`, `asn:abc`, `stage:boom`, a repeated key and `version:9.9` each produce an error with the token and a position and are not in the tokens; the tokens map to `country`, `asn`, `stage`, `protocol`, `brand`, `username`, `server` and `q`.
+- [ ] 8.5 Green: `layers/threats/utils/parseQuery.ts` (pure, no DOM, no clock) and the token-to-parameter map. Make 8.4 green.
+- [ ] 8.6 Red: `tests/threats/query-chips.spec.ts` (happy-dom): each valid token is a chip; removing a chip removes its text and its parameter; an invalid token shows an inline error and no request carries it; the chips and the request are built from the same token list.
+- [ ] 8.7 Green: `layers/threats/components/QueryField.vue`, `QueryChips.vue`, `QueryError.vue`; `BotFilters.vue` delegates the query to them. The state lives in a composable; the URL is read only in `onMounted` (task 4.5 rule).
+- [ ] 8.8 Red: `tests/threats/facets.spec.ts`: facet values come from `groupsUrl(by=country|asn|protocol, limit=8)`; a click appends a token; a row click on country, AS, stage or version appends its token; a value that is not valid is not appended. Green: `layers/threats/components/Facets.vue` and the wiring in the overview and the list.
+- [ ] 8.9 Red then green: the `protocol` version text in the top-protocols ranking of the overview, in the bot detail session details and in the version facet uses `protocolLabel` only (architecture test `tests/architecture/protocol-labels.spec.ts` reads these files and fails on a bare protocol number outside `protocolLabel`).
+- [ ] 8.10 Red then green: FAQ copy and the query help text in `i18n/locales/de.json` and `en.json`; `tests/i18n/message-keys.spec.ts` green.
+
+## 9. Live updates (tests first)
+
+- [ ] 9.1 Gate: `add-activity-stream` answers (`curl -N -H "Origin: https://onelitefeather.net" "https://api-lanius.onelitefeather.net/v1/activity/stream"` streams `event: bot` lines without buffering). Recorded before task 9.7 is verified live.
+- [ ] 9.2 Red: `tests/threats/stream-merge.spec.ts`: a `bot` event with an existing address replaces its row; a new address matching the filters is inserted at the top; a non-matching one is ignored; the list never exceeds its size; the function is pure and takes the filter predicate as a parameter.
+- [ ] 9.3 Green: `layers/threats/utils/streamMerge.ts`.
+- [ ] 9.4 Red: `tests/threats/use-live-stream.spec.ts` (fake `EventSource`, fake timers): the stream opens when visible and closes when hidden, and reopens when visible again; an error switches to polling and keeps the rows; without `EventSource` the polling starts; the "Live" flag is true only while connected; no request is made to the stream URL while hidden.
+- [ ] 9.5 Green: `layers/threats/composables/useLiveStream.ts` around `streamMerge.ts` and the polling utility `layers/threats/utils/polling.ts` of `add-threat-landscape-page` (its task 2.4); `useActivityFeed.ts` and the bot list use it.
+- [ ] 9.6 Red then green: `tests/threats/live-indicator.spec.ts` (happy-dom): "Live" is shown only while connected; the polling notice is shown on fallback.
+- [ ] 9.7 Live check (manual, after the Strix release): a visitor on the overview sees a new address appear without reload, and the indicator changes when the stream is stopped on the server. Recorded in the code pull request.
+
+## 10. FAQ and schema (tests first)
+
+- [ ] 10.1 Red: `tests/threats/faq.spec.ts`: the FAQ has the required questions (of the threat-faq spec) in both languages; every question has an answer; the answer on passwords states that passwords are not stored; the retention answer says 365 days; the removal answer names the imprint contact address.
+- [ ] 10.2 Red: `tests/threats/faq-schema.spec.ts`: the `FAQPage` data contains the same questions and answers as the visible FAQ, and no address, figure or network name; the data is not a second `WebPage`.
+- [ ] 10.3 Green: `layers/threats/utils/faq.ts` (keys only), `layers/threats/components/ThreatFaq.vue` (native `details`/`summary`), the schema emitter through the nuxt-schema-org helper (linked to the WebPage node from `usePageSeo`). Copy in `i18n/locales/de.json` and `en.json`.
+- [ ] 10.4 Red then green: `tests/threats/privacy-consistency.spec.ts`: the FAQ retention and removal answers agree with the honeypot section of `pages/privacy.vue` (365 days, contact address).
+- [ ] 10.5 Verification: the FAQ wording is reviewed by a maintainer (manual) before the release pull request is merged.
+
+## 11. Open the code pull request (implementation ends here)
+
+- [ ] 11.1 Open the code pull request from a branch of `main` with the title `feat(threats): group the threat landscape by address, network and country`. The description follows the repository's pull request template (or the sections used by recent pull requests), in English, and includes the gate evidence of 0.2, the results of 7.1 to 7.5, the screenshots, and the status of the translation review and the Strix release. It contains no file under `openspec/` and no session attribution line. Verification: CI (`build`, `quality`, `test`) is green, and `git diff --name-only origin/main` shows no path starting with `openspec/`.
