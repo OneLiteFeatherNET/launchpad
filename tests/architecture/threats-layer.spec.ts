@@ -46,6 +46,10 @@ const BOT_FIELDS = new RegExp(`\\b(${BOT_FIELD_NAMES.join('|')})\\b`)
  */
 const LINK_ATTRIBUTE = /(?:^|\s)(?::|v-bind:)(href|to|src)="([^"]*)"/g
 const DETAIL_HELPER = /^botDetailPath\(/
+const GROUP_HELPER = /^groupShowAllPath\(/
+const GROUP_LINK_FILE = join(repoRoot, 'layers/threats/utils/groupLinks.ts')
+/** A filtered bot list link: only the group link helper may write one. */
+const FILTERED_BOT_LIST = /threat-landscape\/bots\?/
 
 function read(file: string): string {
   return readFileSync(file, 'utf8')
@@ -71,11 +75,25 @@ describe('threat layer: markup', () => {
     for (const file of files.filter(f => f.endsWith('.vue'))) {
       for (const [, attribute,
 value] of read(file).matchAll(LINK_ATTRIBUTE)) {
-        if (DETAIL_HELPER.test(value!)) continue
+        if (DETAIL_HELPER.test(value!) || GROUP_HELPER.test(value!)) continue
         if (BOT_FIELDS.test(value!)) violations.push(`${relativeToRepo(file)}: ${attribute}="${value}"`)
       }
     }
     expect(violations).toEqual([])
+  })
+
+  it('writes a filtered bot list link only in the group link helper', () => {
+    const violations = files
+      .filter(file => file !== GROUP_LINK_FILE)
+      .filter(file => FILTERED_BOT_LIST.test(read(file)))
+      .map(relativeToRepo)
+    expect(violations).toEqual([])
+  })
+
+  it('builds the group link through groupShowAllPath, the one helper that takes a group key', () => {
+    const helper = read(GROUP_LINK_FILE)
+    expect(helper).toMatch(/export function groupShowAllPath\(/)
+    expect(helper).toMatch(/\/threat-landscape\/bots`/)
   })
 
   it('reads no route query anywhere in the scope', () => {
