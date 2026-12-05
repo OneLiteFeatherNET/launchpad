@@ -5,6 +5,12 @@ import { isIpAddress } from './ipAddress'
 /** Page size of the bot list and of the feed, in rows. */
 export const PAGE_SIZE = 50
 
+/**
+ * Rows of the live feed on the overview. The overview is a summary, so it
+ * shows only the newest sessions; the bot list is one click away for more.
+ */
+export const FEED_SIZE = 10
+
 const SEARCH_LIMIT = 64
 
 export interface BotsQuery {
