@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.45.1](https://github.com/OneLiteFeatherNET/launchpad/compare/onelitefeather.net-v1.45.0...onelitefeather.net-v1.45.1) (2026-12-05)
+
+
+### Bug Fixes
+
+* **threats:** show only the ten newest sessions in the live feed ([#729](https://github.com/OneLiteFeatherNET/launchpad/issues/729)) ([2f26e2a](https://github.com/OneLiteFeatherNET/launchpad/commit/2f26e2a3a6907ee1b4927e633c47444a379a4f1c))
+
 ## [1.45.0](https://github.com/OneLiteFeatherNET/launchpad/compare/onelitefeather.net-v1.44.3...onelitefeather.net-v1.45.0) (2026-12-05)
 
 
