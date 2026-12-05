@@ -75,14 +75,15 @@ describe('main navigation structure', () => {
 'projects'])
   })
 
-  it.each(VARIANTS)('holds about, bluemap and status under more: $name', ({ eventsTopLevel }) => {
+  it.each(VARIANTS)('holds about, threat landscape, bluemap and status under more: $name', ({ eventsTopLevel }) => {
     const children = childrenOf(buildNavConfig({ eventsTopLevel }), 'navigation.more')
     expect(children.map(child => child.routeName ?? child.path)).toEqual([
       'about',
 'bluemap',
+'threat-landscape',
 'https://status.onelitefeather.net'
     ])
-    expect(children[2]?.external).toBe(true)
+    expect(children[3]?.external).toBe(true)
   })
 
   it('links the play call to action to the connect section of the home page', () => {
@@ -102,6 +103,7 @@ describe('main navigation structure', () => {
       'community',
       'about',
       'bluemap',
+      'threat-landscape',
       'index',
       'https://status.onelitefeather.net'
     ]
@@ -138,7 +140,8 @@ describe('main navigation structure', () => {
       'home_link',
       'community_overview',
       'about',
-      'play'
+      'play',
+      'threats'
     ]
     for (const key of keys) {
       expect(nav[key], `navigation.${key}`).toBeTruthy()

@@ -62,6 +62,7 @@ export function buildNavConfig({ eventsTopLevel }: { eventsTopLevel: boolean }):
       children: [
         { type: 'link', textKey: 'navigation.about', routeName: 'about', icon: ['fas', 'circle-info'] },
         { type: 'link', textKey: 'navigation.bluemap', routeName: 'bluemap', icon: ['fas', 'map'] },
+        { type: 'link', textKey: 'navigation.threats', routeName: 'threat-landscape', icon: ['fas', 'shield-halved'] },
         {
           type: 'link',
           textKey: 'navigation.status',
