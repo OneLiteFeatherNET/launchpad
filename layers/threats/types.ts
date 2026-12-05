@@ -1,0 +1,129 @@
+// Document types of the Strix threat API (GET /v1/stats, /v1/bots, /v1/bots/{ip},
+// /v1/activity). The runtime guards in utils/ check every document against them.
+
+export type ThreatRange = '24h' | '7d' | '30d'
+
+export type BotStage = 'ping' | 'login' | 'chat_or_command' | 'payload'
+
+export type BotSort = 'last_seen' | 'first_seen' | 'sessions'
+
+export type EventKind = 'handshake' | 'login' | 'client_brand' | 'chat' | 'command' | 'payload' | 'disconnect'
+
+export interface ThreatTotals {
+  handshakes: number
+  statusPings: number
+  loginAttempts: number
+  commands: number
+  chatMessages: number
+  payloads: number
+  /** null when the store cannot count the sources; shown as "not available". */
+  uniqueSources: number | null
+}
+
+export interface ThreatSeriesPoint {
+  t: string
+  statusPings: number
+  logins: number
+}
+
+export interface ThreatSeries {
+  step: string
+  points: ThreatSeriesPoint[]
+}
+
+export interface ThreatEntry {
+  key: string
+  count: number
+}
+
+export interface ThreatStats {
+  generatedAt: string
+  range: ThreatRange
+  totals: ThreatTotals
+  series: ThreatSeries
+  topCountries: ThreatEntry[]
+  topClientBrands: ThreatEntry[]
+  topCommands: ThreatEntry[]
+  protocolVersions: ThreatEntry[]
+  payloadKinds: ThreatEntry[]
+}
+
+/** One row of the bot list, and the facts of a bot detail. */
+export interface BotSummary {
+  ip: string
+  asn: number | null
+  asOrg: string | null
+  country: string | null
+  firstSeen: string
+  lastSeen: string
+  sessions: number
+  maxStage: BotStage | null
+  lastBrand: string | null
+  usernames: string[]
+}
+
+export interface BotList {
+  generatedAt: string
+  items: BotSummary[]
+  nextCursor: string | null
+}
+
+export interface BotEvent {
+  t: string
+  event: EventKind
+  command: string | null
+  text: string | null
+  payloadKind: string | null
+  payloadSource: string | null
+}
+
+export interface BotSession {
+  sessionId: string
+  startedAt: string
+  endedAt: string | null
+  durationMs: number | null
+  protocolVersion: string | null
+  intent: string | null
+  serverAddress: string | null
+  username: string | null
+  brand: string | null
+  stage: BotStage | null
+  events: BotEvent[]
+}
+
+export interface BotDetail extends BotSummary {
+  generatedAt: string
+  recentSessions: BotSession[]
+}
+
+export interface ActivityItem {
+  sessionId: string
+  startedAt: string
+  endedAt: string | null
+  durationMs: number | null
+  protocolVersion: string | null
+  intent: string | null
+  serverAddress: string | null
+  username: string | null
+  brand: string | null
+  stage: BotStage | null
+  ip: string
+  country: string | null
+  asn: number | null
+  asOrg: string | null
+}
+
+export interface ActivityFeed {
+  generatedAt: string
+  items: ActivityItem[]
+}
+
+/**
+ * The state of one request. `rejected` means no request was sent, because the
+ * input was not valid (a path segment that is not an IP address).
+ */
+export type RequestOutcome<T> =
+  | { kind: 'pending' }
+  | { kind: 'success', value: T }
+  | { kind: 'failure', reason: 'network' | 'timeout' | 'http' | 'invalid', status?: number }
+  | { kind: 'rejected' }

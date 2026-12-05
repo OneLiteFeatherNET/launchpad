@@ -1,0 +1,14 @@
+{
+  "generatedAt": "2026-12-05T12:00:00Z",
+  "ip": "198.51.100.9",
+  "asn": 64501,
+  "asOrg": "Example Transit",
+  "country": "US",
+  "firstSeen": "2026-12-05T11:53:00Z",
+  "lastSeen": "2026-12-05T11:53:00Z",
+  "sessions": 0,
+  "maxStage": null,
+  "lastBrand": null,
+  "usernames": [],
+  "recentSessions": []
+}

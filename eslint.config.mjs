@@ -75,4 +75,10 @@ export default withNuxt(...a11yConfigs, {
       }
     ]
   }
+}, {
+  // Bot-supplied text must never become markup (design D4): no v-html in the threat section.
+  files: ['layers/threats/**/*.{vue,ts}', 'pages/threat-landscape/**/*.vue'],
+  rules: {
+    'vue/no-v-html': 'error'
+  }
 })

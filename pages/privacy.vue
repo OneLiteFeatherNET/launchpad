@@ -1,5 +1,8 @@
 <script setup lang="ts">
 import {definePageMeta} from "#imports";
+// The German notice always links to the German page. The link checker lists unprefixed
+// routes only, so the locale path is kept in one constant.
+const threatLandscapePage = '/de/threat-landscape'
 const { t, locale } = useI18n()
 
 definePageMeta({
@@ -34,7 +37,7 @@ useBreadcrumbs(() => [
     -->
     <div lang="de" class="mx-auto max-w-4xl px-4 py-8 text-body-large text-on-surface">
       <h1 class="mb-2 text-display-small font-bold text-on-surface">Datenschutzerklärung</h1>
-      <p class="mb-6 text-body-medium text-on-surface-variant">Stand: 31. Mai 2025</p>
+      <p class="mb-6 text-body-medium text-on-surface-variant">Stand: 5. Dezember 2026</p>
 
       <h2 class="mb-4 text-title-large text-on-surface">Inhaltsübersicht</h2>
       <ul class="index mb-8 space-y-1">
@@ -51,6 +54,12 @@ useBreadcrumbs(() => [
         <li><a class="index-link text-primary underline underline-offset-2 hover:decoration-2" href="#m104">Blogs und Publikationsmedien</a></li>
         <li><a class="index-link text-primary underline underline-offset-2 hover:decoration-2" href="#m182">Kontakt- und Anfrageverwaltung</a></li>
         <li><a class="index-link text-primary underline underline-offset-2 hover:decoration-2" href="#m263">Webanalyse, Monitoring und Optimierung</a></li>
+        <li>
+          <a
+            class="index-link text-primary underline underline-offset-2 hover:decoration-2"
+            href="#mHoneypot"
+          >Honeypot und Bedrohungslage</a>
+        </li>
       </ul>
 
       <section class="mb-10">
@@ -308,6 +317,77 @@ useBreadcrumbs(() => [
           <li><span class="font-semibold">Rechtsgrundlagen:</span> Einwilligung <span class="italic">(Art. 6 Abs. 1 S. 1 lit. a) DSGVO)</span>. Berechtigte Interessen <span class="italic">(Art. 6 Abs. 1 S. 1 lit. f) DSGVO)</span>.</li>
         </ul>
       </div>
+      <section class="mb-10">
+        <h2
+          id="mHoneypot"
+          class="mb-4 border-b border-outline-variant pb-2 text-headline-small text-on-surface"
+        >
+          Honeypot und Bedrohungslage
+        </h2>
+        <p class="mb-4 leading-relaxed">
+          Auf unseren Minecraft-Serveradressen läuft ein Honeypot. Er beobachtet eingehende
+          Verbindungen, führt dafür aber kein Spiel aus. Was er aufzeichnet, zeigen wir öffentlich
+          auf der Seite
+          <a
+            :href="threatLandscapePage"
+            class="text-primary underline underline-offset-2 hover:decoration-2"
+          >Bedrohungslage</a>.
+        </p>
+        <ul class="mb-4 space-y-3">
+          <li>
+            <strong class="font-medium">Zweck der Verarbeitung:</strong><br>
+            IT-Sicherheitsforschung sowie Schutz des Netzwerks und seiner Spielerinnen und Spieler
+            vor automatisierten Angriffen.
+          </li>
+          <li>
+            <strong class="font-medium">Rechtsgrundlage:</strong><br>
+            Berechtigte Interessen (Art. 6 Abs. 1 lit. f DSGVO). Die Abwägung: Nur die Erfassung
+            zeigt, was eine öffentliche Serveradresse tatsächlich erreicht. Es werden nur die Daten
+            verarbeitet, die die Auswertung braucht. Eine aufgeführte Adresse ist die Quelle eines
+            Scans und kein Urteil über die Person oder Organisation dahinter. Passwörter werden
+            nicht gespeichert, und eine Adresse wird auf Wunsch entfernt.
+          </li>
+          <li>
+            <strong class="font-medium">Verarbeitete Datenarten:</strong><br>
+            Quell-IP-Adresse; AS-Organisation und Land; Verbindungs- und Sitzungszeiten; Befehle;
+            Textauszüge von höchstens 256 Zeichen; Benutzernamen und Client-Marke, wie der Client
+            sie gesendet hat; die Serveradresse, die der Client eingegeben hat. Passwörter werden
+            nicht gespeichert. Bei Anmeldebefehlen wird nur der Befehlsname festgehalten.
+          </li>
+          <li>
+            <strong class="font-medium">Veröffentlichung:</strong><br>
+            Die Seite Bedrohungslage veröffentlicht die Quelladressen der erfassten Bots, damit
+            nachvollziehbar ist, was die Server erreicht.
+          </li>
+          <li>
+            <strong class="font-medium">Aufbewahrung und Löschung:</strong><br>
+            Ereignisse und Sitzungen werden 365 Tage gespeichert und danach automatisch gelöscht.
+            Bot-Datensätze bleiben erhalten, solange ihnen Sitzungen zugeordnet sind.
+          </li>
+          <li>
+            <strong class="font-medium">Widerspruch:</strong><br>
+            Du kannst aus Gründen, die sich aus deiner besonderen Situation ergeben, jederzeit gegen
+            diese Verarbeitung Widerspruch einlegen (Art. 21 DSGVO).
+          </li>
+          <li>
+            <strong class="font-medium">Entfernung:</strong><br>
+            Wenn deine Adresse hier erscheint und du ihre Entfernung wünschst, schreibe an <a
+            href="mailto:contact@onelitefeather.net" class="text-primary underline
+            underline-offset-2 hover:decoration-2">contact@onelitefeather.net</a>. Die Entfernung
+            löscht die Daten dieser Adresse und schließt sie von künftiger Erfassung aus.
+          </li>
+          <li>
+            <strong class="font-medium">Land- und AS-Daten:</strong><br>
+            DB-IP Lite, lizenziert unter CC BY 4.0. Quelle:
+            <a
+              href="https://db-ip.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-primary underline underline-offset-2 hover:decoration-2"
+            >db-ip.com</a>.
+          </li>
+        </ul>
+      </section>
       <p class="mt-10 border-t border-outline-variant pt-4 text-body-medium text-on-surface-variant">
         <a
 href="https://datenschutz-generator.de/" title="Rechtstext von Dr. Schwenke - für weitere Informationen bitte anklicken."

@@ -1,0 +1,191 @@
+import type {
+  ActivityFeed,
+  ActivityItem,
+  BotDetail,
+  BotEvent,
+  BotList,
+  BotSession,
+  BotSummary,
+} from '../types'
+import {
+  BOT_STAGES,
+  EVENT_KINDS,
+  hasExactKeys,
+  isAddress,
+  isCount,
+  isNullableAsn,
+  isNullableCount,
+  isNullableText,
+  isNullableTimestamp,
+  isPlain,
+  isText,
+  isTimestamp,
+  listOf,
+  MAX_BOTS_PER_PAGE,
+  MAX_EVENTS_PER_SESSION,
+  MAX_RECENT_SESSIONS,
+  MAX_USERNAMES,
+  nullableOneOf,
+  oneOf,
+  type Plain,
+} from './contract'
+
+// The bot keys are shared by a list row and a detail; the detail adds its sessions.
+const BOT_KEYS = [
+  'ip',
+  'asn',
+  'asOrg',
+  'country',
+  'firstSeen',
+  'lastSeen',
+  'sessions',
+  'maxStage',
+  'lastBrand',
+  'usernames',
+]
+const LIST_KEYS = ['generatedAt',
+'items',
+'nextCursor']
+const DETAIL_KEYS = ['generatedAt',
+...BOT_KEYS,
+'recentSessions']
+const SESSION_KEYS = [
+  'sessionId',
+  'startedAt',
+  'endedAt',
+  'durationMs',
+  'protocolVersion',
+  'intent',
+  'serverAddress',
+  'username',
+  'brand',
+  'stage',
+]
+const DETAIL_SESSION_KEYS = [...SESSION_KEYS, 'events']
+const EVENT_ROW_KEYS = ['t',
+'event',
+'command',
+'text',
+'payloadKind',
+'payloadSource']
+const ACTIVITY_KEYS = ['generatedAt', 'items']
+const ACTIVITY_ITEM_KEYS = [...SESSION_KEYS,
+'ip',
+'country',
+'asn',
+'asOrg']
+
+function parseBotFields(value: Plain): BotSummary | null {
+  if (!isAddress(value.ip) || !isNullableAsn(value.asn) || !isNullableText(value.asOrg)) return null
+  if (!isNullableText(value.country) || !isTimestamp(value.firstSeen)) return null
+  if (!isTimestamp(value.lastSeen) || !isCount(value.sessions)) return null
+  if (!nullableOneOf(value.maxStage, BOT_STAGES) || !isNullableText(value.lastBrand)) return null
+  const usernames = listOf(value.usernames, MAX_USERNAMES, item => (isText(item) ? item : null))
+  if (usernames === null) return null
+  return {
+    ip: value.ip,
+    asn: value.asn,
+    asOrg: value.asOrg,
+    country: value.country,
+    firstSeen: value.firstSeen,
+    lastSeen: value.lastSeen,
+    sessions: value.sessions,
+    maxStage: value.maxStage,
+    lastBrand: value.lastBrand,
+    usernames,
+  }
+}
+
+function parseBotRow(value: unknown): BotSummary | null {
+  if (!isPlain(value) || !hasExactKeys(value, BOT_KEYS)) return null
+  return parseBotFields(value)
+}
+
+function parseEvent(value: unknown): BotEvent | null {
+  if (!isPlain(value) || !hasExactKeys(value, EVENT_ROW_KEYS)) return null
+  if (!isTimestamp(value.t) || !oneOf(value.event, EVENT_KINDS)) return null
+  const fields = ['command',
+'text',
+'payloadKind',
+'payloadSource'] as const
+  if (!fields.every(field => isNullableText(value[field]))) return null
+  return {
+    t: value.t,
+    event: value.event,
+    command: value.command as string | null,
+    text: value.text as string | null,
+    payloadKind: value.payloadKind as string | null,
+    payloadSource: value.payloadSource as string | null,
+  }
+}
+
+function parseSession(value: unknown): BotSession | null {
+  if (!isPlain(value) || !hasExactKeys(value, DETAIL_SESSION_KEYS)) return null
+  const common = parseSessionFields(value)
+  if (common === null) return null
+  const events = listOf(value.events, MAX_EVENTS_PER_SESSION, parseEvent)
+  return events === null ? null : { ...common, events }
+}
+
+/** The fields a session and an activity item share, with the nullable ones left as null. */
+function parseSessionFields(value: Plain): Omit<BotSession, 'events'> | null {
+  if (!isText(value.sessionId) || !isTimestamp(value.startedAt)) return null
+  if (!isNullableTimestamp(value.endedAt) || !isNullableCount(value.durationMs)) return null
+  if (!isNullableText(value.protocolVersion) || !isNullableText(value.intent)) return null
+  if (!isNullableText(value.serverAddress) || !isNullableText(value.username)) return null
+  if (!isNullableText(value.brand) || !nullableOneOf(value.stage, BOT_STAGES)) return null
+  return {
+    sessionId: value.sessionId,
+    startedAt: value.startedAt,
+    endedAt: value.endedAt,
+    durationMs: value.durationMs,
+    protocolVersion: value.protocolVersion,
+    intent: value.intent,
+    serverAddress: value.serverAddress,
+    username: value.username,
+    brand: value.brand,
+    stage: value.stage,
+  }
+}
+
+function parseActivityItem(value: unknown): ActivityItem | null {
+  if (!isPlain(value) || !hasExactKeys(value, ACTIVITY_ITEM_KEYS)) return null
+  const session = parseSessionFields(value)
+  if (session === null || !isAddress(value.ip)) return null
+  if (!isNullableText(value.country) || !isNullableAsn(value.asn)) return null
+  if (!isNullableText(value.asOrg)) return null
+  return {
+    ...session,
+    ip: value.ip,
+    country: value.country,
+    asn: value.asn,
+    asOrg: value.asOrg,
+  }
+}
+
+/** Accepts a GET /v1/bots document, or returns null for anything that differs from the contract. */
+export function parseBotList(value: unknown): BotList | null {
+  if (!isPlain(value) || !hasExactKeys(value, LIST_KEYS)) return null
+  if (!isTimestamp(value.generatedAt) || !isNullableText(value.nextCursor)) return null
+  const items = listOf(value.items, MAX_BOTS_PER_PAGE, parseBotRow)
+  if (items === null) return null
+  return { generatedAt: value.generatedAt, items, nextCursor: value.nextCursor }
+}
+
+/** Accepts a GET /v1/bots/{ip} document; null for anything off the contract. */
+export function parseBotDetail(value: unknown): BotDetail | null {
+  if (!isPlain(value) || !hasExactKeys(value, DETAIL_KEYS)) return null
+  if (!isTimestamp(value.generatedAt)) return null
+  const bot = parseBotFields(value)
+  const recentSessions = listOf(value.recentSessions, MAX_RECENT_SESSIONS, parseSession)
+  if (bot === null || recentSessions === null) return null
+  return { generatedAt: value.generatedAt, ...bot, recentSessions }
+}
+
+/** Accepts a GET /v1/activity document; null for anything off the contract. */
+export function parseActivityFeed(value: unknown): ActivityFeed | null {
+  if (!isPlain(value) || !hasExactKeys(value, ACTIVITY_KEYS)) return null
+  if (!isTimestamp(value.generatedAt)) return null
+  const items = listOf(value.items, MAX_BOTS_PER_PAGE, parseActivityItem)
+  return items === null ? null : { generatedAt: value.generatedAt, items }
+}

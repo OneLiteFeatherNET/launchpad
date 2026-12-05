@@ -751,5 +751,134 @@
       "analytics_description": "Anonyme Nutzungsstatistik über PostHog mit Servern in der EU. Sie zeigt uns, welche Seiten gelesen werden. Standardmäßig an, jederzeit abschaltbar."
     },
     "footer_link": "Cookie-Einstellungen"
+  },
+  "threats": {
+    "overview": {
+      "title": "Bedrohungslage",
+      "description": "Was die Honeypot-Anlage von OneLiteFeather auf öffentlichen Serveradressen aufzeichnet: Summen, Zeitverlauf, Rangfolgen und ein Live-Feed.",
+      "lead": "Automatisierter Datenverkehr erreicht jeden öffentlichen Minecraft-Server. Diese Seite zeigt, was eine Serveradresse des OneLiteFeather-Netzwerks aufgezeichnet hat: die Verbindungen, ihre Quellen, was jede Quelle getan hat und wann sie zuletzt online war.",
+      "rangeLabel": "Zeitraum",
+      "ranges": {
+        "24h": "24 Stunden",
+        "7d": "7 Tage",
+        "30d": "30 Tage"
+      },
+      "freshness": "Stand: {time}",
+      "totalsTitle": "Summen",
+      "rankingsTitle": "Rangfolgen",
+      "openBots": "Zur Bot-Liste"
+    },
+    "method": {
+      "title": "So liest du die Zahlen",
+      "honeypot": "Ein Honeypot ist ein Server, der nur beobachtet. Der Minecraft-Server hinter dieser Seite nimmt Verbindungen an, zeichnet auf, was sie senden, und führt für sie kein Spiel aus.",
+      "scope": "Die Zahlen beschreiben nur, was eine Serveradresse empfängt. Sie sind weder eine Zählung aller Angriffe im Internet noch vollständig.",
+      "passwords": "Passwörter werden nie gespeichert. Bei Anmeldeversuchen bleibt nur der Befehlsname erhalten, Textauszüge werden auf 256 Zeichen gekürzt.",
+      "verdict": "Eine aufgeführte Adresse ist die Quelle eines Scans. Sie ist kein Urteil über die Person oder Organisation dahinter und keine Aussage, dass die Adresse bösartig ist.",
+      "limits": "Ausfälle, Ratenbegrenzungen und das siebentägige Log-Fenster können Lücken lassen. Land- und AS-Daten stammen aus einer Datenbank, nicht vom Inhaber der Adresse.",
+      "defaults": "Der Standardzeitraum ist 7 Tage. Zahlen und Feed lädt dein Browser; der Feed aktualisiert sich, solange diese Seite geöffnet ist."
+    },
+    "state": {
+      "loading": "Wird geladen …",
+      "unavailable": "Die Zahlen sind im Moment nicht verfügbar. An ihrer Stelle wird kein Wert angezeigt. Bitte versuche es gleich noch einmal.",
+      "retry": "Erneut versuchen",
+      "empty": "Für diesen Zeitraum gibt es noch keine Daten.",
+      "notFound": "Für diese Adresse ist kein Bot erfasst.",
+      "backToList": "Zurück zur Bot-Liste"
+    },
+    "totals": {
+      "handshakes": "Handshakes",
+      "statusPings": "Status-Pings",
+      "loginAttempts": "Anmeldeversuche",
+      "commands": "Befehle",
+      "chatMessages": "Chat-Nachrichten",
+      "payloads": "Payloads",
+      "uniqueSources": "Eindeutige Quellen",
+      "notAvailable": "nicht verfügbar"
+    },
+    "series": {
+      "title": "Status-Pings und Anmeldeversuche",
+      "statusPings": "Status-Pings",
+      "logins": "Anmeldeversuche",
+      "time": "Zeit",
+      "timeZone": "Zeiten in Europe/Berlin"
+    },
+    "rank": {
+      "countries": "Top-Länder",
+      "brands": "Client-Marken",
+      "commands": "Befehle",
+      "protocols": "Protokollversionen",
+      "payloads": "Payload-Arten",
+      "other": "Sonstige",
+      "empty": "Für diesen Zeitraum gibt es keine Daten."
+    },
+    "feed": {
+      "title": "Live-Aktivität",
+      "description": "Die neuesten Sitzungen aller Bots, jede Minute aktualisiert, solange diese Seite sichtbar ist. Jede Adresse führt zu ihrem Bot.",
+      "loading": "Die neuesten Sitzungen werden geladen …",
+      "stale": "Die letzte Aktualisierung ist fehlgeschlagen. Die Einträge stammen aus der letzten erfolgreichen Aktualisierung.",
+      "empty": "Bisher sind keine Sitzungen erfasst.",
+      "updated": "Aktualisiert {time}"
+    },
+    "none": "unbekannt",
+    "stage": {
+      "ping": "Ping",
+      "login": "Anmeldung",
+      "chat_or_command": "Chat oder Befehl",
+      "payload": "Payload"
+    },
+    "bots": {
+      "title": "Bots",
+      "description": "Eine Zeile pro Quelladresse, die den Honeypot erreicht hat.",
+      "explanation": "Eine aufgeführte Adresse ist die Quelle eines Scans, kein Urteil über die Person oder Organisation dahinter. Land- und AS-Daten stammen von DB-IP.",
+      "search": "Adresse oder Benutzername suchen",
+      "stage": "Weitester Schritt",
+      "anyStage": "Alle Schritte",
+      "sort": "Sortierung",
+      "sortLastSeen": "Zuletzt gesehen",
+      "sortFirstSeen": "Zuerst gesehen",
+      "empty": "Kein Bot entspricht diesen Filtern.",
+      "loadMore": "Weitere laden"
+    },
+    "columns": {
+      "ip": "Adresse",
+      "asOrg": "AS-Organisation",
+      "country": "Land",
+      "firstSeen": "Zuerst gesehen",
+      "lastSeen": "Zuletzt gesehen",
+      "sessions": "Sitzungen",
+      "stage": "Weitester Schritt",
+      "brand": "Client-Marke",
+      "usernames": "Benutzernamen",
+      "open": "Details"
+    },
+    "time": {
+      "justNow": "gerade eben"
+    },
+    "event": {
+      "handshake": "Handshake",
+      "login": "Anmeldeversuch",
+      "client_brand": "Client-Marke",
+      "chat": "Chat",
+      "command": "Befehl",
+      "payload": "Payload",
+      "disconnect": "Verbindungsende"
+    },
+    "detail": {
+      "title": "Bot",
+      "description": "Was diese Quelle getan hat und wann sie zuletzt online war. Passwörter werden nie gespeichert.",
+      "recentTitle": "Letzte Sitzungen",
+      "recentNote": "Die 20 neuesten Sitzungen, die neueste zuerst. Jede listet ihre Ereignisse in der Reihenfolge ihres Auftretens.",
+      "noSessions": "Für diesen Bot ist keine Sitzung erfasst.",
+      "noEvents": "Für diese Sitzung ist kein Ereignis erfasst.",
+      "startedAt": "Begonnen",
+      "command": "Befehl",
+      "text": "Text",
+      "payloadKind": "Payload-Art"
+    },
+    "credit": {
+      "lead": "Land- und AS-Daten von",
+      "provider": "DB-IP",
+      "license": "Lizenz: CC BY 4.0."
+    }
   }
 }

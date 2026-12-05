@@ -1,0 +1,29 @@
+{
+  "generatedAt": "2026-12-05T12:00:00Z",
+  "range": "24h",
+  "totals": {
+    "handshakes": 210,
+    "statusPings": 180,
+    "loginAttempts": 25,
+    "commands": 4,
+    "chatMessages": 2,
+    "payloads": 0,
+    "uniqueSources": null
+  },
+  "series": {
+    "step": "1h",
+    "points": [
+      { "t": "2026-12-04T13:00:00Z", "statusPings": 7, "logins": 1 },
+      { "t": "2026-12-04T14:00:00Z", "statusPings": 9, "logins": 0 }
+    ]
+  },
+  "topCountries": [
+    { "key": "DE", "count": 120 }
+  ],
+  "topClientBrands": [],
+  "topCommands": [],
+  "protocolVersions": [
+    { "key": "774", "count": 200 }
+  ],
+  "payloadKinds": []
+}
