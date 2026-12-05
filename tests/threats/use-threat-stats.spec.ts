@@ -34,6 +34,10 @@ describe('threat composables fetch in the browser only', () => {
     expect(text).toMatch(/from '\.\.\/utils\/urls'|from '\.\.\/utils\/parse/)
   })
 
+  it('the activity feed requests the overview size, not the bot list page size', () => {
+    expect(source('useActivityFeed.ts')).toMatch(/activityUrl\(apiBase, FEED_SIZE\)/)
+  })
+
   it('the activity feed is the only composable that polls', () => {
     expect(source('useActivityFeed.ts')).toMatch(/createPolling\(/)
     expect(source('useThreatStats.ts')).not.toMatch(/createPolling\(/)

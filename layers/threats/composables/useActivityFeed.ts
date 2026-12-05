@@ -3,7 +3,7 @@ import type { ActivityItem } from '../types'
 import { createPolling } from '../utils/polling'
 import { parseActivityFeed } from '../utils/parseBots'
 import { requestJson } from '../utils/requestJson'
-import { activityUrl } from '../utils/urls'
+import { FEED_SIZE, activityUrl } from '../utils/urls'
 
 /** The Strix list endpoints are cached for a minute, so a faster poll only repeats an answer. */
 export const FEED_INTERVAL_MS = 60_000
@@ -20,7 +20,7 @@ export function useActivityFeed() {
 
   const polling = createPolling({
     run: async () => {
-      const outcome = await requestJson(activityUrl(apiBase), parseActivityFeed)
+      const outcome = await requestJson(activityUrl(apiBase, FEED_SIZE), parseActivityFeed)
       if (outcome.kind !== 'success') {
         failed.value = true
         throw new Error(`activity feed: ${outcome.kind}`)

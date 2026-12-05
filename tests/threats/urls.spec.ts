@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { activityUrl, botDetailPath, botUrl, botsUrl, statsUrl } from '../../layers/threats/utils/urls'
+import { FEED_SIZE, activityUrl, botDetailPath, botUrl, botsUrl, statsUrl } from '../../layers/threats/utils/urls'
 
 const BASE = 'https://api-lanius.onelitefeather.net'
 
@@ -70,6 +70,11 @@ describe('botUrl', () => {
 describe('activityUrl', () => {
   it('asks for the newest 50 sessions by default', () => {
     expect(activityUrl(BASE)).toBe(`${BASE}/v1/activity?limit=50`)
+  })
+
+  it('asks for the ten newest sessions for the overview feed', () => {
+    expect(FEED_SIZE).toBe(10)
+    expect(activityUrl(BASE, FEED_SIZE)).toBe(`${BASE}/v1/activity?limit=10`)
   })
 })
 
