@@ -86,6 +86,9 @@ const EXEMPT = [
   /^layers\/events\/components\/EventGuides?\.vue$/,
   /^layers\/content-core\/components\/Download\.vue$/,
   /^layers\/content-core\/components\/Bluemap\.vue$/,
+  // The groups table and its toggle are rendered by the groups page, which
+  // task 5.6 of add-threat-grouping adds. Remove this entry when it lands.
+  /^layers\/threats\/components\/Group(Table|Toggle)\.vue$/,
 ]
 
 function kebab(name: string): string {

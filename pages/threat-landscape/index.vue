@@ -56,6 +56,35 @@ const freshness = computed(() => (figures.value
   ? t('threats.overview.freshness', { time: timeLabel(figures.value.generatedAt) })
   : ''))
 
+const filterLabels = computed(() => ({
+  search: t('threats.bots.search'),
+  stage: t('threats.bots.stage'),
+  anyStage: t('threats.bots.anyStage'),
+  country: t('threats.columns.country'),
+  sort: t('threats.bots.sort'),
+  stageNames: stageLabels.value,
+  sortNames: {
+    last_seen: t('threats.bots.sortLastSeen'),
+    first_seen: t('threats.bots.sortFirstSeen'),
+    sessions: t('threats.columns.sessions'),
+  },
+}))
+
+const tableLabels = computed(() => ({
+  ip: t('threats.columns.ip'),
+  asOrg: t('threats.columns.asOrg'),
+  country: t('threats.columns.country'),
+  firstSeen: t('threats.columns.firstSeen'),
+  lastSeen: t('threats.columns.lastSeen'),
+  sessions: t('threats.columns.sessions'),
+  stage: t('threats.columns.stage'),
+  brand: t('threats.columns.brand'),
+  usernames: t('threats.columns.usernames'),
+  open: t('threats.columns.open'),
+  justNow: t('threats.time.justNow'),
+  none: t('threats.none'),
+}))
+
 const feedUpdated = computed(() => (feed.updatedAt.value
   ? t('threats.feed.updated', { time: timeLabel(feed.updatedAt.value) })
   : ''))
@@ -215,19 +244,22 @@ const feedUpdated = computed(() => (feed.updatedAt.value
         <p v-if="feed.stale.value" class="text-body-medium text-on-surface-variant">
           {{ t('threats.feed.stale') }}
         </p>
+        <ThreatActivityFeed
+          v-if="feed.items.value"
+          :items="feed.items.value"
+          :locale="locale"
+          :filters="feed.filters"
+          :filter-labels="filterLabels"
+          :table-labels="tableLabels"
+          :stage-labels="stageLabels"
+          @update:filters="feed.applyFilters"
+        />
         <p
           v-if="feed.status.value === 'empty'"
           class="text-body-medium text-on-surface-variant"
         >
-          {{ t('threats.feed.empty') }}
+          {{ feed.filtered.value ? t('threats.bots.empty') : t('threats.feed.empty') }}
         </p>
-        <ThreatActivityFeed
-          v-else-if="feed.items.value"
-          :items="feed.items.value"
-          :locale="locale"
-          :stage-labels="stageLabels"
-          :none-label="t('threats.none')"
-        />
       </template>
     </section>
 

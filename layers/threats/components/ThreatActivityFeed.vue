@@ -1,44 +1,47 @@
 <script setup lang="ts">
-import type { ActivityItem, BotStage } from '../types'
-import { botDetailPath } from '../utils/urls'
-
-const timeOptions = { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' } as const
+import { onMounted, ref, watch } from 'vue'
+import type { BotStage, BotSummary } from '../types'
+import type { BotListQuery } from '../utils/botListController'
+import type { BotFilterLabels, BotTableLabels } from '../utils/viewLabels'
+import BotFilters from './BotFilters.vue'
+import BotTable from './BotTable.vue'
 
 /**
- * The newest sessions across all bots. Each entry links to its bot. The
- * address is the one the honeypot saw, so it is shown as an address, not as bot text.
+ * The newest sessions across all bots: one row per address, in the order of the
+ * feed (last seen, newest first). The filters are the bot list's own; the sort
+ * is fixed, and there is no pagination. The page owns the filter state.
  */
-defineProps<{
-  items: ActivityItem[]
+const props = defineProps<{
+  items: BotSummary[]
   locale: string
+  filters: BotListQuery
+  filterLabels: BotFilterLabels
+  tableLabels: BotTableLabels
   stageLabels: Record<BotStage, string>
-  noneLabel: string
 }>()
+
+const emit = defineEmits<{ 'update:filters': [value: BotListQuery] }>()
+
+const now = ref(0)
+onMounted(() => { now.value = Date.now() })
+watch(() => props.items, () => { now.value = Date.now() })
 </script>
 
 <template>
-  <ol class="flex flex-col divide-y divide-outline-variant">
-    <li
-      v-for="item in items"
-      :key="item.sessionId"
-      class="grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-1 py-3 text-body-medium"
-    >
-      <time
-        :datetime="item.startedAt"
-        class="text-label-large tabular-nums text-on-surface-variant"
-      >
-        {{ formatInstant(item.startedAt, locale, timeOptions) }}
-      </time>
-      <span class="min-w-0 break-all text-on-surface">
-        <a
-          :href="botDetailPath(locale, item.ip) ?? undefined"
-          class="font-mono text-primary underline underline-offset-2"
-        >{{ item.ip }}</a>
-      </span>
-      <span class="text-on-surface-variant">{{ item.country ?? noneLabel }}</span>
-      <span class="text-on-surface-variant">
-        {{ item.stage ? stageLabels[item.stage] : noneLabel }}
-      </span>
-    </li>
-  </ol>
+  <div class="flex flex-col gap-6">
+    <BotFilters
+      :model-value="filters"
+      :labels="filterLabels"
+      :with-sort="false"
+      @update:model-value="emit('update:filters', $event)"
+    />
+    <BotTable
+      :bots="items"
+      :locale="locale"
+      :now="now"
+      :stage-labels="stageLabels"
+      :labels="tableLabels"
+      :sortable="false"
+    />
+  </div>
 </template>

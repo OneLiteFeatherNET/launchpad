@@ -852,6 +852,19 @@
       "usernames": "Usernames",
       "open": "details"
     },
+    "groups": {
+      "by": "Group by",
+      "asn": "AS",
+      "country": "Country",
+      "group": "Group",
+      "bots": "Bots",
+      "unknown": "unknown",
+      "expand": "Show bots",
+      "noBots": "No bot is recorded in this group.",
+      "showAll": "Show all bots in this group",
+      "truncated": "Only the first {count} groups are shown.",
+      "generatedAt": "As of"
+    },
     "time": {
       "justNow": "just now"
     },

@@ -852,6 +852,19 @@
       "usernames": "Benutzernamen",
       "open": "Details"
     },
+    "groups": {
+      "by": "Gruppieren nach",
+      "asn": "AS",
+      "country": "Land",
+      "group": "Gruppe",
+      "bots": "Bots",
+      "unknown": "unbekannt",
+      "expand": "Bots anzeigen",
+      "noBots": "In dieser Gruppe ist kein Bot erfasst.",
+      "showAll": "Alle Bots dieser Gruppe anzeigen",
+      "truncated": "Es werden nur die ersten {count} Gruppen angezeigt.",
+      "generatedAt": "Stand"
+    },
     "time": {
       "justNow": "gerade eben"
     },

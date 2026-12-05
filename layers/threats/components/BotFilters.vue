@@ -1,23 +1,18 @@
 <script setup lang="ts">
 import type { BotListQuery } from '../utils/botListController'
+import type { BotFilterLabels } from '../utils/viewLabels'
 import { BOT_SORTS, BOT_STAGES } from '../utils/contract'
 
 /**
  * Stage, country, search and sort of the bot list. The page owns the state; this
  * component only reports the new query.
  */
-const props = defineProps<{
+const props = withDefaults(defineProps<{
   modelValue: BotListQuery
-  labels: {
-    search: string
-    stage: string
-    anyStage: string
-    country: string
-    sort: string
-    stageNames: Record<string, string>
-    sortNames: Record<string, string>
-  }
-}>()
+  labels: BotFilterLabels
+  /** False where the order is fixed, such as the overview feed. */
+  withSort?: boolean
+}>(), { withSort: true })
 
 const emit = defineEmits<{ 'update:modelValue': [value: BotListQuery] }>()
 
@@ -73,7 +68,7 @@ function valueOf(event: Event): string {
         @input="patch({ country: valueOf($event) })"
       >
     </div>
-    <div class="flex flex-col gap-1">
+    <div v-if="withSort" class="flex flex-col gap-1">
       <label for="threat-bot-sort" :class="LABEL">{{ labels.sort }}</label>
       <select
         id="threat-bot-sort"
