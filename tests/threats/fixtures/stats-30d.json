@@ -1,0 +1,37 @@
+{
+  "generatedAt": "2026-12-05T12:00:00Z",
+  "range": "30d",
+  "totals": {
+    "handshakes": 5120,
+    "statusPings": 4300,
+    "loginAttempts": 610,
+    "commands": 88,
+    "chatMessages": 41,
+    "payloads": 9,
+    "uniqueSources": 1480
+  },
+  "series": {
+    "step": "1d",
+    "points": [
+      { "t": "2026-11-06T00:00:00Z", "statusPings": 120, "logins": 14 },
+      { "t": "2026-11-07T00:00:00Z", "statusPings": 150, "logins": 22 }
+    ]
+  },
+  "topCountries": [
+    { "key": "US", "count": 2100 },
+    { "key": "NL", "count": 640 },
+    { "key": "DE", "count": 510 }
+  ],
+  "topClientBrands": [
+    { "key": "vanilla", "count": 3900 }
+  ],
+  "topCommands": [
+    { "key": "login", "count": 120 }
+  ],
+  "protocolVersions": [
+    { "key": "774", "count": 4100 }
+  ],
+  "payloadKinds": [
+    { "key": "jndi", "count": 9 }
+  ]
+}

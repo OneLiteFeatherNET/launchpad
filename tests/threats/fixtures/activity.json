@@ -1,0 +1,53 @@
+{
+  "generatedAt": "2026-12-05T12:00:00Z",
+  "items": [
+    {
+      "sessionId": "00000000-0000-4000-8000-000000000002",
+      "startedAt": "2026-12-05T11:57:00Z",
+      "endedAt": null,
+      "durationMs": null,
+      "protocolVersion": "774",
+      "intent": "login",
+      "serverAddress": "play.example.net",
+      "username": "alex",
+      "brand": "vanilla",
+      "stage": "chat_or_command",
+      "ip": "203.0.113.7",
+      "country": "DE",
+      "asn": 64500,
+      "asOrg": "Example Hosting"
+    },
+    {
+      "sessionId": "00000000-0000-4000-8000-000000000003",
+      "startedAt": "2026-12-05T11:53:00Z",
+      "endedAt": null,
+      "durationMs": null,
+      "protocolVersion": "774",
+      "intent": "status",
+      "serverAddress": "play.example.net",
+      "username": null,
+      "brand": null,
+      "stage": "ping",
+      "ip": "198.51.100.9",
+      "country": "US",
+      "asn": 64501,
+      "asOrg": "Example Transit"
+    },
+    {
+      "sessionId": "00000000-0000-4000-8000-000000000004",
+      "startedAt": "2026-12-05T11:40:00Z",
+      "endedAt": null,
+      "durationMs": null,
+      "protocolVersion": null,
+      "intent": null,
+      "serverAddress": null,
+      "username": null,
+      "brand": null,
+      "stage": "payload",
+      "ip": "2001:db8::44",
+      "country": null,
+      "asn": null,
+      "asOrg": null
+    }
+  ]
+}

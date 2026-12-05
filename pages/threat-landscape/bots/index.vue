@@ -1,0 +1,117 @@
+<script setup lang="ts">
+const { t, locale } = useI18n()
+const list = useBotList()
+const now = ref(0)
+
+usePageSeo({
+  title: t('threats.bots.title'),
+  description: t('threats.bots.description'),
+})
+
+useBreadcrumbs(() => [
+  { name: t('navigation.home'), url: `/${locale.value}` },
+  { name: t('threats.overview.title'), url: `/${locale.value}/threat-landscape` },
+  { name: t('threats.bots.title') },
+])
+
+onMounted(() => { now.value = Date.now() })
+watch(() => list.state.value.rows, () => { now.value = Date.now() })
+
+const stageLabels = computed(() => ({
+  ping: t('threats.stage.ping'),
+  login: t('threats.stage.login'),
+  chat_or_command: t('threats.stage.chat_or_command'),
+  payload: t('threats.stage.payload'),
+}))
+
+const filterLabels = computed(() => ({
+  search: t('threats.bots.search'),
+  stage: t('threats.bots.stage'),
+  anyStage: t('threats.bots.anyStage'),
+  country: t('threats.columns.country'),
+  sort: t('threats.bots.sort'),
+  stageNames: stageLabels.value,
+  sortNames: {
+    last_seen: t('threats.bots.sortLastSeen'),
+    first_seen: t('threats.bots.sortFirstSeen'),
+    sessions: t('threats.columns.sessions'),
+  },
+}))
+
+const tableLabels = computed(() => ({
+  ip: t('threats.columns.ip'),
+  asOrg: t('threats.columns.asOrg'),
+  country: t('threats.columns.country'),
+  firstSeen: t('threats.columns.firstSeen'),
+  lastSeen: t('threats.columns.lastSeen'),
+  sessions: t('threats.columns.sessions'),
+  stage: t('threats.columns.stage'),
+  brand: t('threats.columns.brand'),
+  usernames: t('threats.columns.usernames'),
+  open: t('threats.columns.open'),
+  justNow: t('threats.time.justNow'),
+  none: t('threats.none'),
+}))
+
+function applyFilters(next: Partial<typeof list.filters>) {
+  Object.assign(list.filters, next)
+}
+</script>
+
+<template>
+  <div class="container mx-auto max-w-screen-xl px-4 py-8 md:px-6 md:py-12">
+    <header class="mb-8 flex max-w-3xl flex-col gap-3">
+      <h1 class="text-display-small text-on-surface">{{ t('threats.bots.title') }}</h1>
+      <p class="text-body-large text-on-surface-variant">{{ t('threats.bots.description') }}</p>
+      <p class="text-body-medium text-on-surface-variant">{{ t('threats.bots.explanation') }}</p>
+    </header>
+
+    <div class="mb-8">
+      <BotFilters
+        :model-value="list.filters"
+        :labels="filterLabels"
+        @update:model-value="applyFilters"
+      />
+    </div>
+
+    <ThreatStatus
+      v-if="list.state.value.status === 'loading'"
+      kind="loading"
+      :text="t('threats.state.loading')"
+    />
+    <ThreatStatus
+      v-else-if="list.state.value.status === 'unavailable'"
+      kind="unavailable"
+      :text="t('threats.state.unavailable')"
+      :retry-label="t('threats.state.retry')"
+      @retry="list.retry"
+    />
+    <ThreatStatus
+      v-else-if="list.state.value.status === 'empty'"
+      kind="empty"
+      :text="t('threats.bots.empty')"
+    />
+    <template v-else>
+      <BotTable
+        :bots="list.state.value.rows"
+        :locale="locale"
+        :now="now"
+        :stage-labels="stageLabels"
+        :labels="tableLabels"
+      />
+      <div v-if="list.state.value.cursor" class="mt-6">
+        <M3Button
+          variant="tonal"
+          :disabled="list.state.value.loadingMore"
+          @click="list.loadMore"
+        >
+          {{ t('threats.bots.loadMore') }}
+        </M3Button>
+      </div>
+    </template>
+
+    <div class="mt-10 flex flex-col gap-4">
+      <ThreatDbIpCredit />
+    </div>
+  </div>
+</template>

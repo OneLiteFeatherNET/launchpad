@@ -3,7 +3,7 @@
 ## Project Structure & Module Organization
 - `layers/<domain>/`: one Nuxt layer per domain — `base`, `content-core`,
   `blog`, `community-poi`, `community`, `about`, `events`, `projects`, `team`, `home`, `sponsoring`,
-  `opencollective`, `navigation`, `footer`, `consent`, `season`. Each holds its own `components/`, `composables/`,
+  `opencollective`, `navigation`, `footer`, `consent`, `season`, `threats`. Each holds its own `components/`, `composables/`,
   `utils/`, `types.ts` and an `index.ts` that is its public surface.
 - `pages/`, `layouts/`, `app.vue`: the orchestrator. These know every layer and
   are the only place allowed to combine two domains.
@@ -245,6 +245,10 @@ steered by response headers alone:
   edge directive — either switches off stale-while-revalidate — and never add
   Nitro `swr`/`cache` rules on top: Nitro's cache replays `Set-Cookie` to every
   visitor. `tests/architecture/edge-cache-rules.spec.ts` holds the table.
+- **Honeypot data is fetched in the browser.** The threat landscape pages
+  (`layers/threats`, `pages/threat-landscape/`) request the Strix API after mount,
+  so the cached HTML carries no figure, address or bot text. Bot-supplied text is
+  rendered only through `BotText`, and `v-html` is an error in those paths.
 - **A cached page is shared by everyone who requests that path.** No render
   may read `route.query`, cookies or request headers
   (`tests/architecture/request-independent-render.spec.ts`), and cacheable

@@ -129,6 +129,8 @@ const SLUG_SOURCES: Record<string, (locale: string) => Set<string>> = {
   'community-poi': fieldOf('community-poi', 'slug'),
   'events': fieldOf('events', 'slug'),
   'team': teamSlugs,
+  // Bot addresses come from the Strix API, never from content: no content page may link to one.
+  'threat-landscape/bots': () => new Set(),
 }
 
 export function buildRouteTable(vuePages: string[]): RouteTable {

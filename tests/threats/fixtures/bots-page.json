@@ -1,0 +1,42 @@
+{
+  "generatedAt": "2026-12-05T12:00:00Z",
+  "items": [
+    {
+      "ip": "203.0.113.7",
+      "asn": 64500,
+      "asOrg": "Example Hosting",
+      "country": "DE",
+      "firstSeen": "2026-12-05T11:48:00Z",
+      "lastSeen": "2026-12-05T11:57:02Z",
+      "sessions": 2,
+      "maxStage": "chat_or_command",
+      "lastBrand": "vanilla",
+      "usernames": ["alex", "steve"]
+    },
+    {
+      "ip": "198.51.100.9",
+      "asn": 64501,
+      "asOrg": "Example Transit",
+      "country": "US",
+      "firstSeen": "2026-12-05T11:53:00Z",
+      "lastSeen": "2026-12-05T11:53:00Z",
+      "sessions": 1,
+      "maxStage": "ping",
+      "lastBrand": null,
+      "usernames": []
+    },
+    {
+      "ip": "2001:db8::44",
+      "asn": null,
+      "asOrg": null,
+      "country": null,
+      "firstSeen": "2026-12-05T11:40:00Z",
+      "lastSeen": "2026-12-05T11:40:01Z",
+      "sessions": 1,
+      "maxStage": "payload",
+      "lastBrand": null,
+      "usernames": []
+    }
+  ],
+  "nextCursor": "eyJsYXN0U2VlbiI6IjIwMjYtMTItMDVUMTE6NDA6MDFaIiwiaXAiOiIyMDAxOmRiODo6NDQifQ"
+}

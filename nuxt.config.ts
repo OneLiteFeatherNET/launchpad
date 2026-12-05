@@ -179,6 +179,8 @@ export default defineNuxtConfig({
         },
     },
     sitemap: {
+        // Bot detail pages are one per source address; they stay out of the sitemap.
+        exclude: ['/*/threat-landscape/bots/*'],
         xslColumns: [
             {label: 'URL', width: '50%'},
             {label: 'Last Modified', select: 'sitemap:lastmod', width: '25%'},
@@ -251,6 +253,9 @@ export default defineNuxtConfig({
         '/de/imprint': { robots: 'noindex, follow', headers: cachedPageHeaders(86400) },
         '/en/privacy': { robots: 'noindex, follow', headers: cachedPageHeaders(86400) },
         '/de/privacy': { robots: 'noindex, follow', headers: cachedPageHeaders(86400) },
+        // One page per bot address: noindex. The overview and the list stay indexable.
+        '/en/threat-landscape/bots/:ip': { robots: 'noindex, follow' },
+        '/de/threat-landscape/bots/:ip': { robots: 'noindex, follow' },
         // Sitemaps are read by crawlers, never indexed as pages.
         '/sitemap_index.xml': { robots: 'noindex, follow' },
         '/__sitemap__/**': { robots: 'noindex, follow' },
@@ -391,6 +396,9 @@ export default defineNuxtConfig({
         discordInviteCode: 'yzkf2H9UQD',
         public: {
             discordUrl: 'https://1lf.link/discord',
+            // Strix API of the honeypot statistics, read by the browser.
+            // NUXT_PUBLIC_THREATS_API_BASE overrides it.
+            threatsApiBase: 'https://api-lanius.onelitefeather.net',
             // Public BlueMap URL used to embed the external map
             bluemapUrl: 'https://bluemap.onelitefeather.dev/',
             openCollectiveSlug: 'onelitefeather',
