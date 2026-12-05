@@ -1,5 +1,18 @@
 # Changelog
 
+## [1.45.0](https://github.com/OneLiteFeatherNET/launchpad/compare/onelitefeather.net-v1.44.3...onelitefeather.net-v1.45.0) (2026-12-05)
+
+
+### Features
+
+* **navigation:** link the threat landscape page ([#728](https://github.com/OneLiteFeatherNET/launchpad/issues/728)) ([38053a0](https://github.com/OneLiteFeatherNET/launchpad/commit/38053a0d1715a73e138c20f1b83390921ea55824))
+* **threats:** add the threat landscape page ([#727](https://github.com/OneLiteFeatherNET/launchpad/issues/727)) ([1d24e35](https://github.com/OneLiteFeatherNET/launchpad/commit/1d24e3509ef6086869e28cfd1343dde812e0d06f))
+
+
+### Documentation
+
+* **openspec:** propose add-threat-landscape-page ([#725](https://github.com/OneLiteFeatherNET/launchpad/issues/725)) ([c3b1f32](https://github.com/OneLiteFeatherNET/launchpad/commit/c3b1f32598eba6b1919383749cb15579d0f34519))
+
 ## [1.44.3](https://github.com/OneLiteFeatherNET/launchpad/compare/onelitefeather.net-v1.44.2...onelitefeather.net-v1.44.3) (2026-11-29)
 
 
