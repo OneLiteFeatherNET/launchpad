@@ -7,6 +7,10 @@ export type BotStage = 'ping' | 'login' | 'chat_or_command' | 'payload'
 
 export type BotSort = 'last_seen' | 'first_seen' | 'sessions'
 
+export type GroupBy = 'asn' | 'country' | 'protocol'
+
+export type GroupSort = 'bots' | 'sessions' | 'last_seen'
+
 export type EventKind = 'handshake' | 'login' | 'client_brand' | 'chat' | 'command' | 'payload' | 'disconnect'
 
 export interface ThreatTotals {
@@ -116,6 +120,30 @@ export interface ActivityItem {
 export interface ActivityFeed {
   generatedAt: string
   items: ActivityItem[]
+}
+
+/**
+ * One group of the Strix groups document. `key` is the AS number or the country
+ * code as text, the protocol version as text, or `unknown`; the identity
+ * fields that the grouping does not use are null.
+ */
+export interface GroupItem {
+  key: string
+  asn: number | null
+  asOrg: string | null
+  country: string | null
+  protocolVersion: number | null
+  bots: number
+  sessions: number
+  firstSeen: string
+  lastSeen: string
+  maxStage: BotStage | null
+}
+
+export interface GroupDocument {
+  generatedAt: string
+  by: GroupBy
+  items: GroupItem[]
 }
 
 /**

@@ -1,0 +1,18 @@
+{
+  "generatedAt": "2026-12-05T12:00:00Z",
+  "by": "asn",
+  "items": [
+    {
+      "key": "unknown",
+      "asn": null,
+      "asOrg": null,
+      "country": null,
+      "protocolVersion": null,
+      "bots": 1,
+      "sessions": 1,
+      "firstSeen": "2026-12-05T11:40:00Z",
+      "lastSeen": "2026-12-05T11:40:01Z",
+      "maxStage": "ping"
+    }
+  ]
+}

@@ -23,6 +23,7 @@ import {
   listOf,
   MAX_BOTS_PER_PAGE,
   MAX_EVENTS_PER_SESSION,
+  MAX_GROUP_BOTS,
   MAX_RECENT_SESSIONS,
   MAX_USERNAMES,
   nullableOneOf,
@@ -165,9 +166,18 @@ function parseActivityItem(value: unknown): ActivityItem | null {
 
 /** Accepts a GET /v1/bots document, or returns null for anything that differs from the contract. */
 export function parseBotList(value: unknown): BotList | null {
+  return parseBotPage(value, MAX_BOTS_PER_PAGE)
+}
+
+/** Accepts the GET /v1/bots document of a group expansion: at most twenty bots. */
+export function parseBotExpansion(value: unknown): BotList | null {
+  return parseBotPage(value, MAX_GROUP_BOTS)
+}
+
+function parseBotPage(value: unknown, max: number): BotList | null {
   if (!isPlain(value) || !hasExactKeys(value, LIST_KEYS)) return null
   if (!isTimestamp(value.generatedAt) || !isNullableText(value.nextCursor)) return null
-  const items = listOf(value.items, MAX_BOTS_PER_PAGE, parseBotRow)
+  const items = listOf(value.items, max, parseBotRow)
   if (items === null) return null
   return { generatedAt: value.generatedAt, items, nextCursor: value.nextCursor }
 }

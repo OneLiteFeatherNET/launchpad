@@ -1,5 +1,5 @@
-import type { BotSort, BotStage, ThreatRange } from '../types'
-import { BOT_SORTS, BOT_STAGES, THREAT_RANGES } from './contract'
+import type { BotSort, BotStage, GroupBy, GroupSort, ThreatRange } from '../types'
+import { BOT_SORTS, BOT_STAGES, GROUP_BYS, GROUP_SORTS, THREAT_RANGES } from './contract'
 import { isIpAddress } from './ipAddress'
 
 /** Page size of the bot list and of the feed, in rows. */
@@ -11,14 +11,27 @@ export const PAGE_SIZE = 50
  */
 export const FEED_SIZE = 10
 
+/** Bots shown under a group row: the expansion, not the list. */
+export const GROUP_BOTS_SIZE = 20
+
+/** Groups per request. The groups document carries at most this many. */
+export const GROUPS_SIZE = 50
+
 const SEARCH_LIMIT = 64
+
+export interface GroupsQuery {
+  by: GroupBy
+  sort: GroupSort
+}
 
 export interface BotsQuery {
   sort: BotSort
   stage?: BotStage | ''
+  asn?: string
   country?: string
   q?: string
   cursor?: string | null
+  limit?: number
 }
 
 const base = (apiBase: string) => apiBase.replace(/\/+$/, '')
@@ -36,11 +49,15 @@ export function botsUrl(apiBase: string, query: BotsQuery): string {
   const params = new URLSearchParams()
   if (BOT_SORTS.includes(query.sort)) params.set('sort', query.sort)
   if (query.stage && BOT_STAGES.includes(query.stage)) params.set('stage', query.stage)
+  if (query.asn !== undefined && /^\d+$/.test(query.asn)) params.set('asn', query.asn)
   const country = query.country?.trim() ?? ''
   if (/^[A-Za-z]{2}$/.test(country)) params.set('country', country.toUpperCase())
   const search = query.q?.trim() ?? ''
   if (search !== '' && [...search].length <= SEARCH_LIMIT) params.set('q', search)
-  params.set('limit', String(PAGE_SIZE))
+  const limit = query.limit !== undefined && Number.isInteger(query.limit) && query.limit >= 1 && query.limit <= PAGE_SIZE
+    ? query.limit
+    : PAGE_SIZE
+  params.set('limit', String(limit))
   if (query.cursor) params.set('cursor', query.cursor)
   return `${base(apiBase)}/v1/bots?${params.toString()}`
 }
@@ -49,6 +66,25 @@ export function botsUrl(apiBase: string, query: BotsQuery): string {
 export function botUrl(apiBase: string, ip: string): string | null {
   if (!isIpAddress(ip)) return null
   return `${base(apiBase)}/v1/bots/${encodeURIComponent(ip)}`
+}
+
+/** The groups URL. Null for a grouping or a sort the contract does not name: no request goes out. */
+export function groupsUrl(apiBase: string, query: GroupsQuery): string | null {
+  if (!GROUP_BYS.includes(query.by) || !GROUP_SORTS.includes(query.sort)) return null
+  return `${base(apiBase)}/v1/groups?by=${query.by}&sort=${query.sort}&limit=${GROUPS_SIZE}`
+}
+
+/**
+ * The bot list filtered to one group, for its expansion. Null for `unknown` and
+ * for any key that is not an AS number (digits) or a country code (two letters).
+ */
+export function groupBotsUrl(apiBase: string, by: 'asn' | 'country', key: string): string | null {
+  if (by === 'asn') {
+    if (!/^\d+$/.test(key)) return null
+    return botsUrl(apiBase, { sort: 'last_seen', asn: key, limit: GROUP_BOTS_SIZE })
+  }
+  if (!/^[A-Z]{2}$/.test(key)) return null
+  return botsUrl(apiBase, { sort: 'last_seen', country: key, limit: GROUP_BOTS_SIZE })
 }
 
 export function activityUrl(apiBase: string, limit: number = PAGE_SIZE): string {

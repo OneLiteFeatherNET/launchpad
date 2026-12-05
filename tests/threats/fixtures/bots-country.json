@@ -1,0 +1,30 @@
+{
+  "generatedAt": "2026-12-05T12:00:00Z",
+  "items": [
+    {
+      "ip": "198.51.100.20",
+      "asn": 64497,
+      "asOrg": "Example Network 64497",
+      "country": "US",
+      "firstSeen": "2026-12-05T09:10:00Z",
+      "lastSeen": "2026-12-05T11:54:45Z",
+      "sessions": 7,
+      "maxStage": "login",
+      "lastBrand": "vanilla",
+      "usernames": ["example-user-4"]
+    },
+    {
+      "ip": "203.0.113.30",
+      "asn": null,
+      "asOrg": null,
+      "country": "US",
+      "firstSeen": "2026-12-05T09:40:00Z",
+      "lastSeen": "2026-12-05T09:41:00Z",
+      "sessions": 1,
+      "maxStage": "ping",
+      "lastBrand": null,
+      "usernames": []
+    }
+  ],
+  "nextCursor": null
+}
