@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.46.0](https://github.com/OneLiteFeatherNET/launchpad/compare/onelitefeather.net-v1.45.1...onelitefeather.net-v1.46.0) (2026-12-06)
+
+
+### Features
+
+* **threats:** group the threat landscape by address, network and country ([#733](https://github.com/OneLiteFeatherNET/launchpad/issues/733)) ([5849a23](https://github.com/OneLiteFeatherNET/launchpad/commit/5849a2370ae06d6f08d2ff19a3f8d81041b45e10))
+
+
+### Documentation
+
+* **openspec:** propose add-threat-grouping ([#731](https://github.com/OneLiteFeatherNET/launchpad/issues/731)) ([480f00e](https://github.com/OneLiteFeatherNET/launchpad/commit/480f00e50b7786b739887c010b0333ec8631ed01))
+
 ## [1.45.1](https://github.com/OneLiteFeatherNET/launchpad/compare/onelitefeather.net-v1.45.0...onelitefeather.net-v1.45.1) (2026-12-05)
 
 
