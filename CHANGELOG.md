@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.46.1](https://github.com/OneLiteFeatherNET/launchpad/compare/onelitefeather.net-v1.46.0...onelitefeather.net-v1.46.1) (2026-12-06)
+
+
+### Bug Fixes
+
+* **threats:** fold the reading guide into the faq and wrap long facet labels ([#734](https://github.com/OneLiteFeatherNET/launchpad/issues/734)) ([3e05ae2](https://github.com/OneLiteFeatherNET/launchpad/commit/3e05ae276befa26f6d235db85a7ad2e497018fae))
+
 ## [1.46.0](https://github.com/OneLiteFeatherNET/launchpad/compare/onelitefeather.net-v1.45.1...onelitefeather.net-v1.46.0) (2026-12-06)
 
 
