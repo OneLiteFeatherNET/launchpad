@@ -767,7 +767,8 @@
       "freshness": "Stand: {time}",
       "totalsTitle": "Summen",
       "rankingsTitle": "Rangfolgen",
-      "openBots": "Zur Bot-Liste"
+      "openBots": "Zur Bot-Liste",
+      "openGroups": "Netze und Länder"
     },
     "method": {
       "title": "So liest du die Zahlen",
@@ -838,7 +839,10 @@
       "sortLastSeen": "Zuletzt gesehen",
       "sortFirstSeen": "Zuerst gesehen",
       "empty": "Kein Bot entspricht diesen Filtern.",
-      "loadMore": "Weitere laden"
+      "loadMore": "Weitere laden",
+      "openGroups": "Netze und Länder",
+      "allNetworks": "Alle Netze",
+      "asnFilter": "Netz: AS {asn}"
     },
     "query": {
       "help": "Filter mit key:value-Ausdrücken, zum Beispiel country:NL asn:33915 stage:payload version:1.8. Anderer Text sucht nach Adressen und Benutzernamen.",
@@ -874,7 +878,12 @@
       "noBots": "In dieser Gruppe ist kein Bot erfasst.",
       "showAll": "Alle Bots dieser Gruppe anzeigen",
       "truncated": "Es werden nur die ersten {count} Gruppen angezeigt.",
-      "generatedAt": "Stand"
+      "generatedAt": "Stand",
+      "title": "Netze und Länder",
+      "description": "Die Netze und Länder, aus denen die Bots des Honeypots kommen, mit Bot- und Sitzungszahlen.",
+      "verdict": "Ein aufgeführtes Netz ist die Quelle von Scans, kein Urteil über die dahinterstehende Organisation. Die Zahlen umfassen jede Adresse, die der Honeypot gesehen hat, Stand der unten angegebenen Zeit.",
+      "sort": "Sortieren nach",
+      "sortBots": "Bots"
     },
     "time": {
       "justNow": "gerade eben"

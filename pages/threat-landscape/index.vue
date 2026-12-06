@@ -278,6 +278,9 @@ const feedUpdated = computed(() => (feed.updatedAt.value
       <M3Button variant="tonal" :to="`/${locale}/threat-landscape/bots`">
         {{ t('threats.overview.openBots') }}
       </M3Button>
+      <M3Button variant="tonal" :to="`/${locale}/threat-landscape/groups`">
+        {{ t('threats.overview.openGroups') }}
+      </M3Button>
     </div>
 
     <ThreatDbIpCredit />

@@ -767,7 +767,8 @@
       "freshness": "Figures as of {time}",
       "totalsTitle": "Totals",
       "rankingsTitle": "Rankings",
-      "openBots": "Open the bot list"
+      "openBots": "Open the bot list",
+      "openGroups": "Networks and countries"
     },
     "method": {
       "title": "How to read these figures",
@@ -838,7 +839,10 @@
       "sortLastSeen": "Last seen",
       "sortFirstSeen": "First seen",
       "empty": "No bot matches these filters.",
-      "loadMore": "Load more"
+      "loadMore": "Load more",
+      "openGroups": "Networks and countries",
+      "allNetworks": "All networks",
+      "asnFilter": "Network: AS {asn}"
     },
     "query": {
       "help": "Filter with key:value tokens, for example country:NL asn:33915 stage:payload version:1.8. Other text searches addresses and usernames.",
@@ -874,7 +878,12 @@
       "noBots": "No bot is recorded in this group.",
       "showAll": "Show all bots in this group",
       "truncated": "Only the first {count} groups are shown.",
-      "generatedAt": "As of"
+      "generatedAt": "As of",
+      "title": "Networks and countries",
+      "description": "The networks and countries the honeypot's bots come from, with their bot and session counts.",
+      "verdict": "A listed network is the source of scans, not a judgement about the organisation behind it. The counts cover every address the honeypot saw, as of the time shown below.",
+      "sort": "Sort by",
+      "sortBots": "Bots"
     },
     "time": {
       "justNow": "just now"

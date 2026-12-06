@@ -1,5 +1,6 @@
 <script setup lang="ts">
 const { t, locale } = useI18n()
+const route = useRoute()
 const list = useBotList()
 const now = ref(0)
 
@@ -14,8 +15,27 @@ useBreadcrumbs(() => [
   { name: t('threats.bots.title') },
 ])
 
-onMounted(() => { now.value = Date.now() })
+onMounted(() => {
+  now.value = Date.now()
+  // The AS filter of a group link, read after mount only: the cached render
+  // never depends on the query string.
+  const { asn } = queryFilter(route.query, true)
+  if (asn !== undefined) list.filters.asn = asn
+})
 watch(() => list.state.value.rows, () => { now.value = Date.now() })
+
+type SortHeader = keyof typeof SORT_VALUE
+
+// The sort value of the list; the header of that value is the active one. The
+// list has no order parameter, so the active header always reads descending.
+const sortState = computed(() => ({
+  header: (Object.keys(SORT_VALUE) as SortHeader[]).find(header => SORT_VALUE[header] === list.filters.sort) ?? 'lastSeen',
+  direction: 'descending' as const,
+}))
+
+function onSort(header: SortHeader) {
+  list.filters.sort = SORT_VALUE[header]
+}
 
 const stageLabels = computed(() => ({
   ping: t('threats.stage.ping'),
@@ -75,6 +95,11 @@ function applyFilters(next: Partial<typeof list.filters>) {
       <h1 class="text-display-small text-on-surface">{{ t('threats.bots.title') }}</h1>
       <p class="text-body-large text-on-surface-variant">{{ t('threats.bots.description') }}</p>
       <p class="text-body-medium text-on-surface-variant">{{ t('threats.bots.explanation') }}</p>
+      <div>
+        <M3Button variant="text" :to="`/${locale}/threat-landscape/groups`">
+          {{ t('threats.bots.openGroups') }}
+        </M3Button>
+      </div>
     </header>
 
     <div class="mb-8">
@@ -83,6 +108,21 @@ function applyFilters(next: Partial<typeof list.filters>) {
         :labels="filterLabels"
         @update:model-value="applyFilters"
       />
+    </div>
+
+    <div
+      v-if="list.filters.asn"
+      class="mb-6 flex flex-wrap items-center gap-3"
+    >
+      <M3Chip
+        kind="filter"
+        :selected="true"
+        :label="t('threats.bots.asnFilter', { asn: list.filters.asn })"
+        aria-pressed="true"
+      />
+      <M3Button variant="text" data-testid="all-networks" @click="list.filters.asn = ''">
+        {{ t('threats.bots.allNetworks') }}
+      </M3Button>
     </div>
 
     <ThreatStatus
@@ -108,7 +148,9 @@ function applyFilters(next: Partial<typeof list.filters>) {
         :locale="locale"
         :now="now"
         :stage-labels="stageLabels"
+        :sort="sortState"
         :labels="tableLabels"
+        @sort="onSort"
       />
       <div v-if="list.state.value.cursor" class="mt-6">
         <M3Button

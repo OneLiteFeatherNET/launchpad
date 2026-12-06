@@ -37,6 +37,8 @@ export function useGroups() {
     by,
     sort,
     state: computed<GroupViewState>(() => groupViewState(outcome.value)),
+    /** The time the shown document was made; null until a document is shown. */
+    generatedAt: computed(() => (outcome.value.kind === 'success' ? outcome.value.value.generatedAt : null)),
     retry: load,
   }
 }

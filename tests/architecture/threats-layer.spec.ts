@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { collectSourceFiles, relativeToRepo, repoRoot } from '../helpers/sources'
+import { blankCalls } from '../helpers/onMounted'
 
 /**
  * Rules of the threat landscape (design D4, D5, D6, D9). Bot-supplied text
@@ -96,8 +97,8 @@ value] of read(file).matchAll(LINK_ATTRIBUTE)) {
     expect(helper).toMatch(/\/threat-landscape\/bots`/)
   })
 
-  it('reads no route query anywhere in the scope', () => {
-    const violations = files.filter(file => /route\.query|\$route\.query/.test(read(file)))
+  it('reads no route query outside onMounted in the scope', () => {
+    const violations = files.filter(file => /route\.query|\$route\.query/.test(blankCalls(read(file), 'onMounted')))
     expect(violations.map(relativeToRepo)).toEqual([])
   })
 })
