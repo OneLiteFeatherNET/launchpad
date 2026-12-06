@@ -63,6 +63,13 @@ const HOUR_PATHS = [
   'some-unlisted-page'
 ]
 
+/** Threat pages: the figures load in the browser, but the HTML is shared, so it takes the hour. */
+const THREAT_PATHS = [
+  'threat-landscape',
+  'threat-landscape/bots',
+  'threat-landscape/groups'
+]
+
 const source = readFileSync(`${repoRoot}/nuxt.config.ts`, 'utf8')
 
 function routeRulesBlock(): string {
@@ -127,6 +134,10 @@ describe('edge cache route rules', () => {
   })
 
   it.each(LOCALES.flatMap(l => HOUR_PATHS.map(p => pathFor(l, p))))('resolves %s to an hour, never a day', (path) => {
+    expect(edgeDirective(path)).toBe('max-age=3600')
+  })
+
+  it.each(LOCALES.flatMap(l => THREAT_PATHS.map(p => pathFor(l, p))))('resolves %s to an hour, never a day', (path) => {
     expect(edgeDirective(path)).toBe('max-age=3600')
   })
 

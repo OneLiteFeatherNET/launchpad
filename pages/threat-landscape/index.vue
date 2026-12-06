@@ -234,6 +234,11 @@ const feedUpdated = computed(() => (feed.updatedAt.value
         <h2 id="threat-feed" class="text-title-large text-on-surface">
           {{ t('threats.feed.title') }}
         </h2>
+        <LiveIndicator
+          :live="feed.live.value"
+          :polling="feed.polling.value"
+          :labels="{ live: t('threats.live.label'), polling: t('threats.live.polling') }"
+        />
         <p v-if="feedUpdated" class="text-label-large text-on-surface-variant">
           {{ feedUpdated }}
         </p>

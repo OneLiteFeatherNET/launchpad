@@ -108,6 +108,11 @@ function applyFilters(next: Partial<typeof list.filters>) {
         :labels="filterLabels"
         @update:model-value="applyFilters"
       />
+      <LiveIndicator
+        :live="list.live.value"
+        :polling="list.polling.value"
+        :labels="{ live: t('threats.live.label'), polling: t('threats.live.polling') }"
+      />
     </div>
 
     <div
