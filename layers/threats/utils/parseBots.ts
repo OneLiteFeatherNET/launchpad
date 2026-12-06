@@ -31,11 +31,22 @@ import {
   nullableOneOf,
   oneOf,
   type Plain,
+  TRAFFIC_KEYS,
 } from './contract'
 
 // The identity fields of a session come from the Strix change `expose-login-identity`.
 // Until every deployment sends them they may be absent, and an absent field reads as null.
 const IDENTITY_KEYS = ['clientUuid', 'clientUuidKind']
+// Strix 1.4.0 sends the rate-limit state of a bot. The page does not show it yet.
+const RATE_LIMIT_KEYS = [
+  'rateLimited',
+  'rateLimitedSince',
+  'rateLimitedUntil',
+  'rateLimitOffenses',
+]
+// The optional keys a bot row and a bot detail may carry beyond the contract.
+const BOT_OPTIONAL_KEYS = [...TRAFFIC_KEYS, ...RATE_LIMIT_KEYS]
+const SESSION_OPTIONAL_KEYS = [...IDENTITY_KEYS, ...TRAFFIC_KEYS]
 
 // The bot keys are shared by a list row and a detail; the detail adds its sessions.
 const BOT_KEYS = [
@@ -104,7 +115,7 @@ function parseBotFields(value: Plain): BotSummary | null {
 }
 
 function parseBotRow(value: unknown): BotSummary | null {
-  if (!isPlain(value) || !hasExactKeys(value, BOT_KEYS)) return null
+  if (!isPlain(value) || !hasKeys(value, BOT_KEYS, BOT_OPTIONAL_KEYS)) return null
   return parseBotFields(value)
 }
 
@@ -132,7 +143,7 @@ function parseEvent(value: unknown): BotEvent | null {
 }
 
 function parseSession(value: unknown): BotSession | null {
-  if (!isPlain(value) || !hasKeys(value, DETAIL_SESSION_KEYS, IDENTITY_KEYS)) return null
+  if (!isPlain(value) || !hasKeys(value, DETAIL_SESSION_KEYS, SESSION_OPTIONAL_KEYS)) return null
   const common = parseSessionFields(value)
   if (common === null) return null
   const events = listOf(value.events, MAX_EVENTS_PER_SESSION, parseEvent)
@@ -172,7 +183,7 @@ function isNullableClientUuid(value: unknown): value is string | null {
 }
 
 function parseActivityItem(value: unknown): ActivityItem | null {
-  if (!isPlain(value) || !hasKeys(value, ACTIVITY_ITEM_KEYS, IDENTITY_KEYS)) return null
+  if (!isPlain(value) || !hasKeys(value, ACTIVITY_ITEM_KEYS, SESSION_OPTIONAL_KEYS)) return null
   const session = parseSessionFields(value)
   if (session === null || !isAddress(value.ip)) return null
   if (!isNullableText(value.country) || !isNullableAsn(value.asn)) return null
@@ -206,7 +217,7 @@ function parseBotPage(value: unknown, max: number): BotList | null {
 
 /** Accepts a GET /v1/bots/{ip} document; null for anything off the contract. */
 export function parseBotDetail(value: unknown): BotDetail | null {
-  if (!isPlain(value) || !hasExactKeys(value, DETAIL_KEYS)) return null
+  if (!isPlain(value) || !hasKeys(value, DETAIL_KEYS, BOT_OPTIONAL_KEYS)) return null
   if (!isTimestamp(value.generatedAt)) return null
   const bot = parseBotFields(value)
   const recentSessions = listOf(value.recentSessions, MAX_RECENT_SESSIONS, parseSession)

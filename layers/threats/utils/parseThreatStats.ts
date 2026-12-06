@@ -1,6 +1,7 @@
 import type { ThreatEntry, ThreatSeries, ThreatSeriesPoint, ThreatStats, ThreatTotals } from '../types'
 import {
   hasExactKeys,
+  hasKeys,
   isCount,
   isNullableCount,
   isPlain,
@@ -10,6 +11,7 @@ import {
   MAX_RANKING_ENTRIES,
   oneOf,
   THREAT_RANGES,
+  TRAFFIC_KEYS,
 } from './contract'
 
 const STATS_KEYS = [
@@ -22,6 +24,13 @@ const STATS_KEYS = [
   'topCommands',
   'protocolVersions',
   'payloadKinds',
+]
+// Strix 1.4.0 sends these at the top level of the stats. The page does not show them yet.
+const STATS_OPTIONAL_KEYS = [
+  'linkCapacityBitsPerSecond',
+  'peakBitsPerSecond',
+  'rateLimitedSources',
+  'trafficBasis',
 ]
 const TOTAL_KEYS = [
   'handshakes',
@@ -54,7 +63,7 @@ function parseRanking(value: unknown): ThreatEntry[] | null {
 }
 
 function parseTotals(value: unknown): ThreatTotals | null {
-  if (!isPlain(value) || !hasExactKeys(value, TOTAL_KEYS)) return null
+  if (!isPlain(value) || !hasKeys(value, TOTAL_KEYS, TRAFFIC_KEYS)) return null
   const counts = TOTAL_KEYS.filter(key => key !== 'uniqueSources')
   if (!counts.every(key => isCount(value[key]))) return null
   if (!isNullableCount(value.uniqueSources)) return null
@@ -84,7 +93,7 @@ function parseSeries(value: unknown): ThreatSeries | null {
 
 /** Accepts a GET /v1/stats document; null for anything off the contract. */
 export function parseThreatStats(value: unknown): ThreatStats | null {
-  if (!isPlain(value) || !hasExactKeys(value, STATS_KEYS)) return null
+  if (!isPlain(value) || !hasKeys(value, STATS_KEYS, STATS_OPTIONAL_KEYS)) return null
   if (!isTimestamp(value.generatedAt) || !oneOf(value.range, THREAT_RANGES)) return null
   const totals = parseTotals(value.totals)
   const series = parseSeries(value.series)

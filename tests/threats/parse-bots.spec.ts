@@ -25,6 +25,51 @@ describe('parseBotList, parseBotDetail and parseActivityFeed', () => {
     expect(parseActivityFeed(load('activity.json'))).not.toBeNull()
   })
 
+  it('accepts the traffic and rate-limit fields that Strix 1.4.0 sends on a bot row', () => {
+    const body = load('bots-page.json')
+    Object.assign(body.items[0], {
+      bytesIn: 4096,
+      bytesOut: 8192,
+      rateLimited: true,
+      rateLimitedSince: '2026-12-05T11:50:00Z',
+      rateLimitedUntil: '2026-12-05T12:20:00Z',
+      rateLimitOffenses: 2,
+    })
+    expect(parseBotList(body)).not.toBeNull()
+  })
+
+  it('accepts the traffic and rate-limit fields that Strix 1.4.0 sends on a bot detail with a session', () => {
+    const body = load('bot-detail.json')
+    Object.assign(body, {
+      bytesIn: 4096,
+      bytesOut: 8192,
+      rateLimited: false,
+      rateLimitedSince: null,
+      rateLimitedUntil: null,
+      rateLimitOffenses: 0,
+    })
+    Object.assign(body.recentSessions[0], { bytesIn: 1024, bytesOut: 2048 })
+    expect(parseBotDetail(body)).not.toBeNull()
+  })
+
+  it('accepts the byte fields that Strix 1.4.0 sends on an activity item', () => {
+    const body = load('activity.json')
+    Object.assign(body.items[0], { bytesIn: 1024, bytesOut: 2048 })
+    expect(parseActivityFeed(body)).not.toBeNull()
+  })
+
+  it('rejects a surprise key on a bot row even though the Strix 1.4.0 fields are accepted', () => {
+    const body = load('bots-page.json')
+    Object.assign(body.items[0], { rateLimited: true, surprise: 1 })
+    expect(parseBotList(body)).toBeNull()
+  })
+
+  it('rejects a surprise key on an activity item', () => {
+    const body = load('activity.json')
+    body.items[0].surprise = 1
+    expect(parseActivityFeed(body)).toBeNull()
+  })
+
   it('rejects a bot with more than five usernames', () => {
     const body = load('bot-detail.json')
     body.usernames = ['a',

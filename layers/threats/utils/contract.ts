@@ -41,6 +41,9 @@ export const MAX_BOTS_PER_PAGE = 100
 export const MAX_GROUPS = 50
 export const MAX_GROUP_BOTS = 20
 
+// Strix 1.4.0 sends byte counters on totals, sessions and activity items; not shown yet.
+export const TRAFFIC_KEYS = ['bytesIn', 'bytesOut']
+
 export type Plain = Record<string, unknown>
 
 export function isPlain(value: unknown): value is Plain {
