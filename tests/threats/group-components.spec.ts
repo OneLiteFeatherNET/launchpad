@@ -46,6 +46,7 @@ const labels: GroupLabels = {
   unavailable: 'Unavailable', retry: 'Try again', noBots: 'No bots in this group.',
   showAll: 'Show all bots in this group', truncated: 'Only the first 50 groups are shown.',
   generatedAt: 'As of', none: 'none', justNow: 'just now',
+  unknownNote: 'This group cannot be filtered in the list; the list shows all bots.',
 }
 const stageLabels = { ping: 'ping', login: 'login', chat_or_command: 'chat or command', payload: 'payload' }
 const closed: ExpansionState = { open: false, status: 'idle', canRetry: true, bots: [] }
@@ -193,6 +194,12 @@ describe('GroupBots', () => {
 
   it('links an unknown group to the unfiltered list', () => {
     const wrapper = mountBots(ready([bot()]), 'asn', 'unknown')
+    expect(wrapper.find('a[href="/en/threat-landscape/bots"]').exists()).toBe(true)
+  })
+
+  it('says that an unknown group is not filtered in the list, whatever its expansion state', () => {
+    const wrapper = mountBots({ open: true, status: 'idle', canRetry: false, bots: [] }, 'asn', 'unknown')
+    expect(wrapper.text()).toContain(labels.unknownNote)
     expect(wrapper.find('a[href="/en/threat-landscape/bots"]').exists()).toBe(true)
   })
 })

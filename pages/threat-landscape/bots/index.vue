@@ -2,7 +2,36 @@
 const { t, locale } = useI18n()
 const route = useRoute()
 const list = useBotList()
+const facets = useFacets()
+const filterBar = ref<{ appendToken: (token: string) => boolean } | null>(null)
 const now = ref(0)
+
+const versionLocale = computed(() => (locale.value === 'de' ? 'de' : 'en'))
+
+const facetSections = computed(() => buildFacetSections(facets.outcomes.value, {
+  locale: versionLocale.value,
+  titles: {
+    country: t('threats.facets.country'),
+    asn: t('threats.facets.asn'),
+    protocol: t('threats.facets.protocol'),
+    stage: t('threats.facets.stage'),
+  },
+  unknown: t('threats.groups.unknown'),
+  stageNames: stageLabels.value,
+}))
+
+const facetLabels = computed(() => ({
+  title: t('threats.facets.title'),
+  description: t('threats.facets.description'),
+  loading: t('threats.facets.loading'),
+  unavailable: t('threats.facets.unavailable'),
+  retry: t('threats.facets.retry'),
+  empty: t('threats.facets.empty'),
+}))
+
+function onFacet(token: string) {
+  filterBar.value?.appendToken(token)
+}
 
 usePageSeo({
   title: t('threats.bots.title'),
@@ -104,6 +133,7 @@ function applyFilters(next: Partial<typeof list.filters>) {
 
     <div class="mb-8">
       <BotFilters
+        ref="filterBar"
         :model-value="list.filters"
         :labels="filterLabels"
         @update:model-value="applyFilters"
@@ -114,6 +144,14 @@ function applyFilters(next: Partial<typeof list.filters>) {
         :labels="{ live: t('threats.live.label'), polling: t('threats.live.polling') }"
       />
     </div>
+
+    <ThreatFacets
+      class="mb-8"
+      :sections="facetSections"
+      :labels="facetLabels"
+      @select="onFacet"
+      @retry="facets.retry"
+    />
 
     <div
       v-if="list.filters.asn"

@@ -4,6 +4,42 @@ import type { ThreatRange } from '#layers/threats'
 const { t, locale } = useI18n()
 const stats = useThreatStats()
 const feed = useActivityFeed()
+const facets = useFacets()
+const feedView = ref<{ appendToken: (token: string) => boolean } | null>(null)
+
+const versionLocale = computed(() => (locale.value === 'de' ? 'de' : 'en'))
+
+// A protocol number is shown only through protocolLabel; any other text is bot text.
+const versionText = (key: string) => (
+  /^-?\d+$/.test(key) ? protocolLabel(Number(key), versionLocale.value) : key
+)
+const versionRanking = computed(() => (figures.value?.protocolVersions ?? [])
+  .map(entry => ({ key: versionText(entry.key), count: entry.count })))
+
+const facetSections = computed(() => buildFacetSections(facets.outcomes.value, {
+  locale: versionLocale.value,
+  titles: {
+    country: t('threats.facets.country'),
+    asn: t('threats.facets.asn'),
+    protocol: t('threats.facets.protocol'),
+    stage: t('threats.facets.stage'),
+  },
+  unknown: t('threats.groups.unknown'),
+  stageNames: stageLabels.value,
+}))
+
+const facetLabels = computed(() => ({
+  title: t('threats.facets.title'),
+  description: t('threats.facets.description'),
+  loading: t('threats.facets.loading'),
+  unavailable: t('threats.facets.unavailable'),
+  retry: t('threats.facets.retry'),
+  empty: t('threats.facets.empty'),
+}))
+
+function onFacet(token: string) {
+  feedView.value?.appendToken(token)
+}
 
 const RANGES: ThreatRange[] = ['24h',
 '7d',
@@ -212,7 +248,7 @@ const feedUpdated = computed(() => (feed.updatedAt.value
         />
         <ThreatRankList
           :title="t('threats.rank.protocols')"
-          :entries="figures.protocolVersions"
+          :entries="versionRanking"
           :bot-text="true"
           :other-label="t('threats.rank.other')"
           :empty-label="t('threats.rank.empty')"
@@ -228,6 +264,14 @@ const feedUpdated = computed(() => (feed.updatedAt.value
         />
       </section>
     </template>
+
+    <ThreatFacets
+      class="mb-10"
+      :sections="facetSections"
+      :labels="facetLabels"
+      @select="onFacet"
+      @retry="facets.retry"
+    />
 
     <section class="mb-10 flex flex-col gap-4" aria-labelledby="threat-feed">
       <div class="flex flex-wrap items-baseline justify-between gap-2">
@@ -262,6 +306,7 @@ const feedUpdated = computed(() => (feed.updatedAt.value
         </p>
         <ThreatActivityFeed
           v-if="feed.items.value"
+          ref="feedView"
           :items="feed.items.value"
           :locale="locale"
           :filters="feed.filters"

@@ -4,10 +4,12 @@ import BotText from './BotText.vue'
 
 /**
  * The sessions of one bot, newest first. Each session lists its events in the
- * order they happened. Command, text and payload kind are bot text.
+ * order they happened. Command, text and payload kind are bot text; the version
+ * text comes labelled from the page.
  */
 defineProps<{
-  sessions: BotSession[]
+  /** `version` is the protocol version as text: a label from the page, or the raw bot text. */
+  sessions: Array<BotSession & { version: string | null }>
   locale: string
   stageLabels: Record<BotStage, string>
   eventLabels: Record<EventKind, string>
@@ -15,6 +17,7 @@ defineProps<{
     command: string
     text: string
     payloadKind: string
+    version: string
     noSessions: string
     noEvents: string
     startedAt: string
@@ -49,6 +52,9 @@ const when = (value: string, locale: string) => formatInstant(value, locale, tim
           {{ labels.startedAt }} {{ when(session.startedAt, locale) }}
         </time>
         <span>{{ session.stage ? stageLabels[session.stage] : labels.none }}</span>
+        <span v-if="session.version !== null">
+          {{ labels.version }}: <BotText :text="session.version" />
+        </span>
       </p>
       <p
         v-if="session.events.length === 0"

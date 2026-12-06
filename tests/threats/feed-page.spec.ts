@@ -7,6 +7,7 @@ import { computed, defineComponent, h, reactive, ref, shallowRef } from 'vue'
 import OverviewPage from '../../pages/threat-landscape/index.vue'
 import M3Button from '../../layers/base/components/M3Button.vue'
 import M3Chip from '../../layers/base/components/M3Chip.vue'
+import ThreatFacets from '../../layers/threats/components/ThreatFacets.vue'
 import ThreatActivityFeed from '../../layers/threats/components/ThreatActivityFeed.vue'
 import ThreatDbIpCredit from '../../layers/threats/components/ThreatDbIpCredit.vue'
 import ThreatStatus from '../../layers/threats/components/ThreatStatus.vue'
@@ -24,6 +25,12 @@ vi.mock('../../layers/base/utils/formatDate', async (importOriginal) => ({
   formatInstant: (value: string) => value,
 }))
 vi.mock('../../layers/threats/composables/useActivityFeed', () => ({ useActivityFeed: () => fakeFeed() }))
+vi.mock('../../layers/threats/composables/useFacets', () => ({
+  useFacets: () => ({
+    outcomes: shallowRef({ country: { kind: 'pending' }, asn: { kind: 'pending' }, protocol: { kind: 'pending' } }),
+    retry: vi.fn(),
+  }),
+}))
 vi.mock('../../layers/threats/composables/useThreatStats', () => ({
   useThreatStats: () => ({ state: shallowRef({ kind: 'loading' }), range: ref('7d'), retry: vi.fn() }),
 }))
@@ -59,6 +66,7 @@ const mountOverview = () => mount(OverviewPage, {
     components: {
       M3Button,
       M3Chip,
+      ThreatFacets,
       ThreatActivityFeed,
       ThreatDbIpCredit,
       ThreatStatus,

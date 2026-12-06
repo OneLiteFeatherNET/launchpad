@@ -883,7 +883,8 @@
       "description": "The networks and countries the honeypot's bots come from, with their bot and session counts.",
       "verdict": "A listed network is the source of scans, not a judgement about the organisation behind it. The counts cover every address the honeypot saw, as of the time shown below.",
       "sort": "Sort by",
-      "sortBots": "Bots"
+      "sortBots": "Bots",
+      "unknownNote": "This group cannot be filtered in the list; the list shows all bots."
     },
     "time": {
       "justNow": "just now"
@@ -907,7 +908,8 @@
       "startedAt": "Started",
       "command": "Command",
       "text": "Text",
-      "payloadKind": "Payload kind"
+      "payloadKind": "Payload kind",
+      "version": "Protocol version"
     },
     "credit": {
       "lead": "Country and AS data by",
@@ -917,6 +919,18 @@
     "live": {
       "label": "Live",
       "polling": "Updates are checked every minute."
+    },
+    "facets": {
+      "title": "Networks, countries, versions and stages",
+      "description": "Click a value to add it to the search as a filter.",
+      "country": "Countries",
+      "asn": "Networks",
+      "protocol": "Protocol versions",
+      "stage": "Furthest stage",
+      "loading": "Loading …",
+      "unavailable": "The values are not available right now.",
+      "retry": "Load again",
+      "empty": "No values for this period."
     }
   }
 }

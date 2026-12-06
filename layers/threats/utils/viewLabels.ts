@@ -47,6 +47,7 @@ export interface GroupLabels {
   lastSeen: string
   stage: string
   unknown: string
+  unknownNote: string
   expand: string
   loading: string
   unavailable: string
@@ -64,4 +65,14 @@ export interface GroupToggleLabels {
   label: string
   asn: string
   country: string
+}
+
+/** The facets of the overview and the bot list: section titles come from the facet builder. */
+export interface FacetLabels {
+  title: string
+  description: string
+  loading: string
+  unavailable: string
+  retry: string
+  empty: string
 }

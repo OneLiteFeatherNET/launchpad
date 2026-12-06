@@ -17,11 +17,16 @@ export const GROUP_BOTS_SIZE = 20
 /** Groups per request. The groups document carries at most this many. */
 export const GROUPS_SIZE = 50
 
+/** Values per facet of the overview and the bot list: the top few, not the document. */
+export const FACET_SIZE = 8
+
 const SEARCH_LIMIT = 64
 
 export interface GroupsQuery {
   by: GroupBy
   sort: GroupSort
+  /** Groups to ask for, at most GROUPS_SIZE. Default: GROUPS_SIZE. */
+  limit?: number
 }
 
 export interface BotsQuery {
@@ -79,10 +84,12 @@ export function botUrl(apiBase: string, ip: string): string | null {
   return `${base(apiBase)}/v1/bots/${encodeURIComponent(ip)}`
 }
 
-/** The groups URL. Null for a grouping or a sort the contract does not name: no request goes out. */
+/** The groups URL. Null for a grouping, sort or limit the contract does not name: no request. */
 export function groupsUrl(apiBase: string, query: GroupsQuery): string | null {
   if (!GROUP_BYS.includes(query.by) || !GROUP_SORTS.includes(query.sort)) return null
-  return `${base(apiBase)}/v1/groups?by=${query.by}&sort=${query.sort}&limit=${GROUPS_SIZE}`
+  const limit = query.limit ?? GROUPS_SIZE
+  if (!Number.isInteger(limit) || limit < 1 || limit > GROUPS_SIZE) return null
+  return `${base(apiBase)}/v1/groups?by=${query.by}&sort=${query.sort}&limit=${limit}`
 }
 
 /**

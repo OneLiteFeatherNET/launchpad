@@ -55,6 +55,7 @@ const groupLabels = computed(() => ({
   lastSeen: t('threats.columns.lastSeen'),
   stage: t('threats.columns.stage'),
   unknown: t('threats.groups.unknown'),
+  unknownNote: t('threats.groups.unknownNote'),
   expand: t('threats.groups.expand'),
   loading: t('threats.state.loading'),
   unavailable: t('threats.state.unavailable'),

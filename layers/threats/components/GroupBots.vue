@@ -38,8 +38,16 @@ const lastSeen = (bot: BotSummary) => relativeTime(
 
 <template>
   <div class="flex flex-col gap-3">
+    <template v-if="groupKey === 'unknown'">
+      <p class="text-body-medium text-on-surface-variant">{{ labels.unknownNote }}</p>
+      <div>
+        <M3Button variant="text" :href="groupShowAllPath(locale, by, groupKey)">
+          {{ labels.showAll }}
+        </M3Button>
+      </div>
+    </template>
     <p
-      v-if="expansion.status === 'loading'"
+      v-else-if="expansion.status === 'loading'"
       role="status"
       class="text-body-medium text-on-surface-variant"
     >

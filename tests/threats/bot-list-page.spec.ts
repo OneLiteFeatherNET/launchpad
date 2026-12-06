@@ -9,6 +9,7 @@ import M3Button from '../../layers/base/components/M3Button.vue'
 import M3Chip from '../../layers/base/components/M3Chip.vue'
 import BotFilters from '../../layers/threats/components/BotFilters.vue'
 import BotTable from '../../layers/threats/components/BotTable.vue'
+import ThreatFacets from '../../layers/threats/components/ThreatFacets.vue'
 import ThreatDbIpCredit from '../../layers/threats/components/ThreatDbIpCredit.vue'
 import ThreatStatus from '../../layers/threats/components/ThreatStatus.vue'
 import { parseBotList } from '../../layers/threats/utils/parseBots'
@@ -49,6 +50,14 @@ function fakeList(cursor: string | null = fixture.nextCursor) {
 let list: ReturnType<typeof fakeList>
 vi.mock('../../layers/threats/composables/useBotList', () => ({ useBotList: () => list }))
 
+// The facets fetch their groups in the browser on mount; the page test holds them pending.
+vi.mock('../../layers/threats/composables/useFacets', () => ({
+  useFacets: () => ({
+    outcomes: shallowRef({ country: { kind: 'pending' }, asn: { kind: 'pending' }, protocol: { kind: 'pending' } }),
+    retry: vi.fn(),
+  }),
+}))
+
 const NuxtLinkStub = defineComponent({
   props: { to: { type: String, required: true } },
   setup: (props, { slots }) => () => h('a', { href: props.to }, slots.default?.()),
@@ -57,7 +66,9 @@ const NuxtLinkStub = defineComponent({
 const mountList = () => mount(BotListPage, {
   global: {
     stubs: { NuxtLink: NuxtLinkStub },
-    components: { M3Button, M3Chip, BotFilters, BotTable, ThreatDbIpCredit, ThreatStatus },
+    components: {
+      M3Button, M3Chip, BotFilters, BotTable, ThreatFacets, ThreatDbIpCredit, ThreatStatus,
+    },
   },
 })
 

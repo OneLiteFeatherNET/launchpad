@@ -883,7 +883,8 @@
       "description": "Die Netze und Länder, aus denen die Bots des Honeypots kommen, mit Bot- und Sitzungszahlen.",
       "verdict": "Ein aufgeführtes Netz ist die Quelle von Scans, kein Urteil über die dahinterstehende Organisation. Die Zahlen umfassen jede Adresse, die der Honeypot gesehen hat, Stand der unten angegebenen Zeit.",
       "sort": "Sortieren nach",
-      "sortBots": "Bots"
+      "sortBots": "Bots",
+      "unknownNote": "Diese Gruppe lässt sich in der Liste nicht filtern; die Liste zeigt alle Bots."
     },
     "time": {
       "justNow": "gerade eben"
@@ -907,7 +908,8 @@
       "startedAt": "Begonnen",
       "command": "Befehl",
       "text": "Text",
-      "payloadKind": "Payload-Art"
+      "payloadKind": "Payload-Art",
+      "version": "Protokollversion"
     },
     "credit": {
       "lead": "Land- und AS-Daten von",
@@ -917,6 +919,18 @@
     "live": {
       "label": "Live",
       "polling": "Aktualisierung per Abfrage alle 60 Sekunden."
+    },
+    "facets": {
+      "title": "Netze, Länder, Versionen und Stufen",
+      "description": "Ein Klick auf einen Wert fügt ihn als Filter in die Suche ein.",
+      "country": "Länder",
+      "asn": "Netze",
+      "protocol": "Protokollversionen",
+      "stage": "Weitester Schritt",
+      "loading": "Lädt …",
+      "unavailable": "Die Werte sind gerade nicht verfügbar.",
+      "retry": "Erneut laden",
+      "empty": "Keine Werte für diesen Zeitraum."
     }
   }
 }

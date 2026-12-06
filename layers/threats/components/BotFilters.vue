@@ -4,6 +4,7 @@ import { useThreatQuery } from '../composables/useThreatQuery'
 import type { BotListQuery } from '../utils/botListController'
 import type { QueryToken } from '../utils/parseQuery'
 import type { BotFilterLabels } from '../utils/viewLabels'
+import { appendQueryToken } from '../utils/facets'
 import { BOT_SORTS, BOT_STAGES } from '../utils/contract'
 import QueryChips from './QueryChips.vue'
 import QueryError from './QueryError.vue'
@@ -42,6 +43,16 @@ function onText(next: string) {
 function onRemove(token: QueryToken) {
   patch(query.removeToken(token))
 }
+
+/** Adds a facet token to the query. False, and no change, when the token is not valid. */
+function appendToken(token: string): boolean {
+  const next = appendQueryToken(query.text.value, token)
+  if (next === null) return false
+  onText(next)
+  return true
+}
+
+defineExpose({ appendToken })
 
 function valueOf(event: Event): string {
   return (event.target as HTMLInputElement | HTMLSelectElement).value

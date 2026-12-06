@@ -25,11 +25,21 @@ const emit = defineEmits<{ 'update:filters': [value: BotListQuery] }>()
 const now = ref(0)
 onMounted(() => { now.value = Date.now() })
 watch(() => props.items, () => { now.value = Date.now() })
+
+const filterBar = ref<InstanceType<typeof BotFilters> | null>(null)
+
+/** Adds a facet token to the feed's query; false when the token is not valid. */
+function appendToken(token: string): boolean {
+  return filterBar.value?.appendToken(token) ?? false
+}
+
+defineExpose({ appendToken })
 </script>
 
 <template>
   <div class="flex flex-col gap-6">
     <BotFilters
+      ref="filterBar"
       :model-value="filters"
       :labels="filterLabels"
       :with-sort="false"
