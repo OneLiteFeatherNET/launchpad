@@ -154,7 +154,7 @@ export function useLiveStream(options: LiveStreamOptions): LiveStream {
 }
 
 /** A `bot` event carries one bot row as JSON; anything else is dropped. */
-function parseEventBot(data: unknown): BotSummary | null {
+export function parseEventBot(data: unknown): BotSummary | null {
   if (typeof data !== 'string') return null
   try {
     return parseBotSummary(JSON.parse(data))
