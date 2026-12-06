@@ -14,8 +14,12 @@ export const BOT_STAGES: readonly BotStage[] = ['ping',
 'login',
 'chat_or_command',
 'payload']
-export const GROUP_BYS: readonly GroupBy[] = ['asn', 'country', 'protocol']
-export const GROUP_SORTS: readonly GroupSort[] = ['bots', 'sessions', 'last_seen']
+export const GROUP_BYS: readonly GroupBy[] = ['asn',
+'country',
+'protocol']
+export const GROUP_SORTS: readonly GroupSort[] = ['bots',
+'sessions',
+'last_seen']
 export const EVENT_KINDS: readonly EventKind[] = [
   'handshake',
   'login',

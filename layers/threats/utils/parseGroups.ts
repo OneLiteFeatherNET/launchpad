@@ -16,7 +16,9 @@ import {
   type Plain,
 } from './contract'
 
-const DOCUMENT_KEYS = ['generatedAt', 'by', 'items']
+const DOCUMENT_KEYS = ['generatedAt',
+'by',
+'items']
 const ITEM_KEYS = [
   'key',
   'asn',
@@ -45,10 +47,12 @@ function isProtocolVersion(value: unknown): value is number | null {
 function identityFits(item: Plain, by: GroupBy): boolean {
   const key = item.key as string
   if (key === UNKNOWN_KEY) {
-    return item.asn === null && item.asOrg === null && item.country === null && item.protocolVersion === null
+    return item.asn === null && item.asOrg === null && item.country === null
+      && item.protocolVersion === null
   }
   if (by === 'asn') {
-    return AS_KEY.test(key) && item.asn === Number(key) && item.country === null && item.protocolVersion === null
+    return AS_KEY.test(key) && item.asn === Number(key)
+      && item.country === null && item.protocolVersion === null
   }
   if (by === 'country') {
     return COUNTRY_KEY.test(key) && item.country === key && item.asn === null && item.asOrg === null

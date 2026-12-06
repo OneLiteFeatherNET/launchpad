@@ -70,7 +70,8 @@ export function botsUrl(apiBase: string, query: BotsQuery): string {
   }
   const search = query.q?.trim() ?? ''
   if (search !== '' && [...search].length <= SEARCH_LIMIT) params.set('q', search)
-  const limit = query.limit !== undefined && Number.isInteger(query.limit) && query.limit >= 1 && query.limit <= PAGE_SIZE
+  const limit = query.limit !== undefined && Number.isInteger(query.limit)
+    && query.limit >= 1 && query.limit <= PAGE_SIZE
     ? query.limit
     : PAGE_SIZE
   params.set('limit', String(limit))

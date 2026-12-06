@@ -11,9 +11,23 @@ type Doc = Record<string, any>
 
 const FIXTURE_DIR = join(repoRoot, 'tests/threats/fixtures')
 
-const GROUP_FILES = ['groups-asn.json', 'groups-country.json', 'groups-50.json', 'groups-unknown.json']
-const GROUP_ITEM_KEYS = ['key', 'asn', 'asOrg', 'country', 'protocolVersion', 'bots', 'sessions', 'firstSeen', 'lastSeen', 'maxStage'].sort()
-const DOCUMENTATION_IPV4 = [/^192\.0\.2\.\d{1,3}$/, /^198\.51\.100\.\d{1,3}$/, /^203\.0\.113\.\d{1,3}$/]
+const GROUP_FILES = ['groups-asn.json',
+'groups-country.json',
+'groups-50.json',
+'groups-unknown.json']
+const GROUP_ITEM_KEYS = ['key',
+'asn',
+'asOrg',
+'country',
+'protocolVersion',
+'bots',
+'sessions',
+'firstSeen',
+'lastSeen',
+'maxStage'].sort()
+const DOCUMENTATION_IPV4 = [/^192\.0\.2\.\d{1,3}$/,
+/^198\.51\.100\.\d{1,3}$/,
+/^203\.0\.113\.\d{1,3}$/]
 const DOCUMENTATION_IPV6 = /^2001:db8:/i
 
 function load(name: string): Doc {
@@ -23,7 +37,9 @@ function load(name: string): Doc {
 describe('group fixtures', () => {
   it.each(GROUP_FILES)('%s has only the group contract keys at the top level and per item', (name) => {
     const body = load(name)
-    expect(Object.keys(body).sort()).toEqual(['by', 'generatedAt', 'items'].sort())
+    expect(Object.keys(body).sort()).toEqual(['by',
+'generatedAt',
+'items'].sort())
     for (const item of body.items as Doc[]) {
       expect(Object.keys(item).sort(), `item ${item.key}`).toEqual(GROUP_ITEM_KEYS)
     }
@@ -67,7 +83,8 @@ describe('group fixtures', () => {
     expect(bots.length).toBeGreaterThan(0)
     expect(bots.length).toBeLessThanOrEqual(20)
     for (const bot of bots) {
-      const documented = DOCUMENTATION_IPV4.some(pattern => pattern.test(bot.ip)) || DOCUMENTATION_IPV6.test(bot.ip)
+      const documented = DOCUMENTATION_IPV4.some(pattern => pattern.test(bot.ip))
+        || DOCUMENTATION_IPV6.test(bot.ip)
       expect(documented, `${bot.ip} is not a documentation address`).toBe(true)
       if (bot.asn !== null) {
         expect(bot.asn).toBeGreaterThanOrEqual(64496)

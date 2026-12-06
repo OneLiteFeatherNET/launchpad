@@ -13,7 +13,10 @@ function load(name: string): Doc {
 }
 
 describe('parseGroups', () => {
-  it.each(['groups-asn.json', 'groups-country.json', 'groups-50.json', 'groups-unknown.json'])('accepts %s', (name) => {
+  it.each(['groups-asn.json',
+'groups-country.json',
+'groups-50.json',
+'groups-unknown.json'])('accepts %s', (name) => {
     expect(parseGroups(load(name))).not.toBeNull()
   })
 
@@ -21,8 +24,7 @@ describe('parseGroups', () => {
     const body = load('groups-asn.json')
     body.by = 'protocol'
     body.items = [
-      { ...body.items[0], key: '774', asn: null, asOrg: null, protocolVersion: 774 },
-      { ...body.items[1], key: '-1', asn: null, asOrg: null, protocolVersion: -1 },
+      { ...body.items[0], key: '774', asn: null, asOrg: null, protocolVersion: 774 }, { ...body.items[1], key: '-1', asn: null, asOrg: null, protocolVersion: -1 },
     ]
     expect(parseGroups(body, 'protocol')).not.toBeNull()
   })
