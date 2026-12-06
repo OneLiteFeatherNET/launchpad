@@ -1,11 +1,18 @@
 <script setup lang="ts">
+import { computed } from 'vue'
+import { useThreatQuery } from '../composables/useThreatQuery'
 import type { BotListQuery } from '../utils/botListController'
+import type { QueryToken } from '../utils/parseQuery'
 import type { BotFilterLabels } from '../utils/viewLabels'
 import { BOT_SORTS, BOT_STAGES } from '../utils/contract'
+import QueryChips from './QueryChips.vue'
+import QueryError from './QueryError.vue'
+import QueryField from './QueryField.vue'
 
 /**
- * Stage, country, search and sort of the bot list. The page owns the state; this
- * component only reports the new query.
+ * Query, stage, country and sort of the bot list. The page owns the state; this
+ * component only reports the new query. The query field delegates its text to
+ * the query composable, which turns it into the same tokens the chips show.
  */
 const props = withDefaults(defineProps<{
   modelValue: BotListQuery
@@ -23,6 +30,19 @@ function patch(part: Partial<BotListQuery>) {
   emit('update:modelValue', { ...props.modelValue, ...part })
 }
 
+const query = useThreatQuery()
+const tokens = computed(() => query.parsed.value.tokens)
+const errors = computed(() => query.parsed.value.errors)
+const showQuery = computed(() => tokens.value.length > 0 || errors.value.length > 0)
+
+function onText(next: string) {
+  patch(query.setText(next))
+}
+
+function onRemove(token: QueryToken) {
+  patch(query.removeToken(token))
+}
+
 function valueOf(event: Event): string {
   return (event.target as HTMLInputElement | HTMLSelectElement).value
 }
@@ -30,18 +50,12 @@ function valueOf(event: Event): string {
 
 <template>
   <form class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4" role="search" @submit.prevent>
-    <div class="flex flex-col gap-1">
-      <label for="threat-bot-search" :class="LABEL">{{ labels.search }}</label>
-      <input
-        id="threat-bot-search"
-        type="search"
-        maxlength="64"
-        autocomplete="off"
-        :value="modelValue.q"
-        :class="FIELD"
-        @input="patch({ q: valueOf($event) })"
-      >
-    </div>
+    <QueryField
+      :model-value="query.text.value"
+      :label="labels.search"
+      :help="labels.query.help"
+      @update:model-value="onText"
+    />
     <div class="flex flex-col gap-1">
       <label for="threat-bot-stage" :class="LABEL">{{ labels.stage }}</label>
       <select
@@ -80,6 +94,10 @@ function valueOf(event: Event): string {
           {{ labels.sortNames[sort] }}
         </option>
       </select>
+    </div>
+    <div v-if="showQuery" class="flex flex-col gap-3 sm:col-span-2 lg:col-span-4">
+      <QueryChips :tokens="tokens" :remove-label="labels.query.remove" @remove="onRemove" />
+      <QueryError :errors="errors" :labels="labels.query.errors" />
     </div>
   </form>
 </template>

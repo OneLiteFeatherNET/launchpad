@@ -840,6 +840,17 @@
       "empty": "No bot matches these filters.",
       "loadMore": "Load more"
     },
+    "query": {
+      "help": "Filter with key:value tokens, for example country:NL asn:33915 stage:payload version:1.8. Other text searches addresses and usernames.",
+      "remove": "Remove filter",
+      "errors": {
+        "unknownKey": "Unknown filter",
+        "malformedValue": "Invalid value",
+        "unknownVersion": "Unknown Minecraft version",
+        "repeatedKey": "Filter given twice",
+        "unterminatedQuote": "Missing closing quote"
+      }
+    },
     "columns": {
       "ip": "Address",
       "asOrg": "AS organisation",

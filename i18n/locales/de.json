@@ -840,6 +840,17 @@
       "empty": "Kein Bot entspricht diesen Filtern.",
       "loadMore": "Weitere laden"
     },
+    "query": {
+      "help": "Filter mit key:value-Ausdrücken, zum Beispiel country:NL asn:33915 stage:payload version:1.8. Anderer Text sucht nach Adressen und Benutzernamen.",
+      "remove": "Filter entfernen",
+      "errors": {
+        "unknownKey": "Unbekannter Filter",
+        "malformedValue": "Ungültiger Wert",
+        "unknownVersion": "Unbekannte Minecraft-Version",
+        "repeatedKey": "Filter doppelt angegeben",
+        "unterminatedQuote": "Schließendes Anführungszeichen fehlt"
+      }
+    },
     "columns": {
       "ip": "Adresse",
       "asOrg": "AS-Organisation",

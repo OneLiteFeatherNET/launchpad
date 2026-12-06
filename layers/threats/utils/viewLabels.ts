@@ -1,5 +1,14 @@
+import type { QueryErrorReason } from './parseQuery'
+
 // Labels the presentational components of the bot list, the feed and the group
 // table receive from their page. The components hold no copy text of their own.
+
+/** The query field: its help text, the chip remove label and the text of each error. */
+export interface QueryLabels {
+  help: string
+  remove: string
+  errors: Record<QueryErrorReason, string>
+}
 
 /** The bot filters: the bot list and the overview feed use the same labels. */
 export interface BotFilterLabels {
@@ -10,6 +19,7 @@ export interface BotFilterLabels {
   sort: string
   stageNames: Record<string, string>
   sortNames: Record<string, string>
+  query: QueryLabels
 }
 
 /** The bot table, its narrow list and the overview feed. */

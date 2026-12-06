@@ -36,6 +36,17 @@ const filterLabels = computed(() => ({
     first_seen: t('threats.bots.sortFirstSeen'),
     sessions: t('threats.columns.sessions'),
   },
+  query: {
+    help: t('threats.query.help'),
+    remove: t('threats.query.remove'),
+    errors: {
+      unknownKey: t('threats.query.errors.unknownKey'),
+      malformedValue: t('threats.query.errors.malformedValue'),
+      unknownVersion: t('threats.query.errors.unknownVersion'),
+      repeatedKey: t('threats.query.errors.repeatedKey'),
+      unterminatedQuote: t('threats.query.errors.unterminatedQuote'),
+    },
+  },
 }))
 
 const tableLabels = computed(() => ({

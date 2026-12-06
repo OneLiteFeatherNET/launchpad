@@ -29,6 +29,10 @@ export interface BotsQuery {
   stage?: BotStage | ''
   asn?: string
   country?: string
+  protocol?: string
+  brand?: string
+  username?: string
+  server?: string
   q?: string
   cursor?: string | null
   limit?: number
@@ -52,6 +56,13 @@ export function botsUrl(apiBase: string, query: BotsQuery): string {
   if (query.asn !== undefined && /^\d+$/.test(query.asn)) params.set('asn', query.asn)
   const country = query.country?.trim() ?? ''
   if (/^[A-Za-z]{2}$/.test(country)) params.set('country', country.toUpperCase())
+  if (query.protocol !== undefined && /^\d+$/.test(query.protocol)) params.set('protocol', query.protocol)
+  for (const name of ['brand',
+'username',
+'server'] as const) {
+    const value = query[name]?.trim() ?? ''
+    if (value !== '' && [...value].length <= SEARCH_LIMIT) params.set(name, value)
+  }
   const search = query.q?.trim() ?? ''
   if (search !== '' && [...search].length <= SEARCH_LIMIT) params.set('q', search)
   const limit = query.limit !== undefined && Number.isInteger(query.limit) && query.limit >= 1 && query.limit <= PAGE_SIZE

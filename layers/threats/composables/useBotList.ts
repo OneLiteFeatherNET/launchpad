@@ -29,7 +29,12 @@ export function useBotList() {
   watch(() => [filters.sort,
 filters.stage,
 filters.country], () => { void applyFilters() })
-  watch(() => filters.q, () => { void applySearch() })
+  watch(() => [filters.q,
+filters.asn,
+filters.protocol,
+filters.brand,
+filters.username,
+filters.server].join('\u0000'), () => { void applySearch() })
 
   return {
     filters,

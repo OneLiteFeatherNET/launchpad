@@ -30,6 +30,17 @@ const filterLabels = {
   sort: 'Sort by',
   stageNames: { ping: 'ping', login: 'login', chat_or_command: 'chat or command', payload: 'payload' },
   sortNames: { last_seen: 'Last seen', first_seen: 'First seen', sessions: 'Sessions' },
+  query: {
+    help: 'Filter with key:value tokens',
+    remove: 'Remove filter',
+    errors: {
+      unknownKey: 'Unknown filter',
+      malformedValue: 'Invalid value',
+      unknownVersion: 'Unknown Minecraft version',
+      repeatedKey: 'Filter given twice',
+      unterminatedQuote: 'Missing closing quote',
+    },
+  },
 }
 
 const tableLabels = {

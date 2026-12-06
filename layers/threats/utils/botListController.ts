@@ -5,6 +5,12 @@ export interface BotListQuery {
   stage: BotStage | ''
   country: string
   q: string
+  /** Set by the query field; empty or absent means no filter. */
+  asn?: string
+  protocol?: string
+  brand?: string
+  username?: string
+  server?: string
 }
 
 export type BotListStatus = 'loading' | 'ready' | 'empty' | 'unavailable'
