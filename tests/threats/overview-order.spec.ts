@@ -1,0 +1,55 @@
+import { readFileSync } from 'node:fs'
+import { join } from 'node:path'
+import { describe, expect, it } from 'vitest'
+import { repoRoot } from '../helpers/sources'
+
+/**
+ * The overview reads top to bottom: the lead, then the figures and the feed,
+ * then the links and the credit, and the FAQ last. The page is read as source
+ * so the order of its sections is fixed without mounting the whole page.
+ */
+const source = readFileSync(join(repoRoot, 'pages/threat-landscape/index.vue'), 'utf8')
+const template = source.slice(source.indexOf('<template>'))
+
+const MARKERS = [
+  'threats.overview.lead',
+  '<M3Chip',
+  '<ThreatStatTiles',
+  '<ThreatSeriesChart',
+  '<ThreatRankList',
+  '<ThreatActivityFeed',
+  '<ThreatFacets',
+  'threats.overview.openBots',
+  '<ThreatDbIpCredit',
+  '<ThreatFaq',
+] as const
+
+describe('overview section order', () => {
+  it('finds every section once in the template', () => {
+    for (const marker of MARKERS) {
+      expect(template.split(marker).length - 1, marker).toBeGreaterThanOrEqual(1)
+    }
+  })
+
+  it('places the sections in the order of the spec', () => {
+    const positions = MARKERS.map(marker => template.indexOf(marker))
+    const sorted = [...positions].sort((a, b) => a - b)
+    expect(positions).toEqual(sorted)
+  })
+
+  it('places the FAQ after the links and the credit, as the last section', () => {
+    expect(template.indexOf('<ThreatFaq')).toBeGreaterThan(template.indexOf('<ThreatDbIpCredit'))
+  })
+
+  it('places the lead before any figure', () => {
+    expect(template.indexOf('threats.overview.lead')).toBeLessThan(template.indexOf('<ThreatStatTiles'))
+  })
+
+  it('links the lead to the first FAQ question', () => {
+    expect(template).toContain('href="#threat-faq-1"')
+  })
+
+  it('uses no v-html', () => {
+    expect(source).not.toContain('v-html')
+  })
+})

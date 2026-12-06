@@ -9,8 +9,10 @@ import type {
 } from '../types'
 import {
   BOT_STAGES,
+  CLIENT_UUID_KINDS,
   EVENT_KINDS,
   hasExactKeys,
+  hasKeys,
   isAddress,
   isCount,
   isNullableAsn,
@@ -30,6 +32,10 @@ import {
   oneOf,
   type Plain,
 } from './contract'
+
+// The identity fields of a session come from the Strix change `expose-login-identity`.
+// Until every deployment sends them they may be absent, and an absent field reads as null.
+const IDENTITY_KEYS = ['clientUuid', 'clientUuidKind']
 
 // The bot keys are shared by a list row and a detail; the detail adds its sessions.
 const BOT_KEYS = [
@@ -126,7 +132,7 @@ function parseEvent(value: unknown): BotEvent | null {
 }
 
 function parseSession(value: unknown): BotSession | null {
-  if (!isPlain(value) || !hasExactKeys(value, DETAIL_SESSION_KEYS)) return null
+  if (!isPlain(value) || !hasKeys(value, DETAIL_SESSION_KEYS, IDENTITY_KEYS)) return null
   const common = parseSessionFields(value)
   if (common === null) return null
   const events = listOf(value.events, MAX_EVENTS_PER_SESSION, parseEvent)
@@ -140,6 +146,10 @@ function parseSessionFields(value: Plain): Omit<BotSession, 'events'> | null {
   if (!isNullableText(value.protocolVersion) || !isNullableText(value.intent)) return null
   if (!isNullableText(value.serverAddress) || !isNullableText(value.username)) return null
   if (!isNullableText(value.brand) || !nullableOneOf(value.stage, BOT_STAGES)) return null
+  const clientUuid = value.clientUuid ?? null
+  const clientUuidKind = value.clientUuidKind ?? null
+  if (!isNullableClientUuid(clientUuid)) return null
+  if (!nullableOneOf(clientUuidKind, CLIENT_UUID_KINDS)) return null
   return {
     sessionId: value.sessionId,
     startedAt: value.startedAt,
@@ -149,13 +159,20 @@ function parseSessionFields(value: Plain): Omit<BotSession, 'events'> | null {
     intent: value.intent,
     serverAddress: value.serverAddress,
     username: value.username,
+    clientUuid,
+    clientUuidKind,
     brand: value.brand,
     stage: value.stage,
   }
 }
 
+/** Eight hexadecimal characters, as the API sends the start of a client UUID. */
+function isNullableClientUuid(value: unknown): value is string | null {
+  return value === null || (typeof value === 'string' && /^[0-9a-f]{8}$/i.test(value))
+}
+
 function parseActivityItem(value: unknown): ActivityItem | null {
-  if (!isPlain(value) || !hasExactKeys(value, ACTIVITY_ITEM_KEYS)) return null
+  if (!isPlain(value) || !hasKeys(value, ACTIVITY_ITEM_KEYS, IDENTITY_KEYS)) return null
   const session = parseSessionFields(value)
   if (session === null || !isAddress(value.ip)) return null
   if (!isNullableText(value.country) || !isNullableAsn(value.asn)) return null

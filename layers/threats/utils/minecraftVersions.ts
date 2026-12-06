@@ -6,8 +6,8 @@
  * snapshots, pre-releases and release candidates are not. The wiki lists some
  * releases only through a shared protocol cell, so the list was taken from the
  * rowspan-aware table, not from the visible rows. A new release needs an entry
- * here; until then its number shows as "Protokoll N" / "protocol N", which is
- * honest. Keep every release name on exactly one protocol number:
+ * here; until then its number shows as "Protokoll N (unbekannt)" / "protocol N
+ * (unknown)", which is honest. Keep every release name on exactly one protocol number:
  * resolveVersion depends on it.
  */
 
@@ -117,14 +117,14 @@ export type VersionLocale = keyof typeof STATUS_PING_LABELS
 
 /**
  * The text shown for a protocol number: the release range and the number for a
- * known version, the status-ping label for -1, and "Protokoll N" / "protocol N"
- * for a number the table does not hold.
+ * known version, the status-ping label for -1, and "Protokoll N (unbekannt)" /
+ * "protocol N (unknown)" for a number the table does not hold.
  */
 export function protocolLabel(protocol: number, locale: VersionLocale): string {
   if (protocol === STATUS_PING) return `${STATUS_PING_LABELS[locale]} (${protocol})`
   const known = VERSIONS.find(entry => entry.protocol === protocol)
   if (known) return `${known.range} (${protocol})`
-  return locale === 'de' ? `Protokoll ${protocol}` : `protocol ${protocol}`
+  return locale === 'de' ? `Protokoll ${protocol} (unbekannt)` : `protocol ${protocol} (unknown)`
 }
 
 /**

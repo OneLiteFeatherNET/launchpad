@@ -10,7 +10,8 @@ const { t } = useI18n()
       {{ t('threats.faq.title') }}
     </h2>
     <details
-      v-for="item in THREAT_FAQ"
+      v-for="(item, index) in THREAT_FAQ"
+      :id="`threat-faq-${index + 1}`"
       :key="item.questionKey"
       class="rounded-medium bg-surface-container-low px-4 py-3"
     >

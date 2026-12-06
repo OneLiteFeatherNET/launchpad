@@ -757,7 +757,7 @@
     "overview": {
       "title": "Threat landscape",
       "description": "What the OneLiteFeather honeypot recorded on a public Minecraft server address: totals, time series, rankings and a live feed of sessions.",
-      "lead": "Automated traffic reaches every public Minecraft server. This page shows what one server address of the OneLiteFeather network recorded: the connections, their sources, what each source did, and when it was last online.",
+      "lead": "The OneLiteFeather honeypot is a Minecraft server that only observes: it accepts connections and records what bots send. The figures describe the traffic of one server address, not of the whole internet. A listed address is the source of a scan, not a judgement about its owner.",
       "rangeLabel": "Time range",
       "ranges": {
         "24h": "24 hours",
@@ -806,7 +806,7 @@
     },
     "feed": {
       "title": "Live activity",
-      "description": "The newest sessions across all bots. New activity appears live while this page is open; without a live connection, it is polled every 60 seconds. Each address leads to its bot.",
+      "description": "The newest sessions of all bots: live while this page is open, otherwise polled every 60 seconds.",
       "loading": "Loading the newest sessions …",
       "stale": "The last refresh failed. The entries below are from the last successful refresh.",
       "empty": "No sessions recorded yet.",
@@ -856,7 +856,8 @@
       "stage": "Furthest stage",
       "brand": "Client brand",
       "usernames": "Usernames",
-      "open": "details"
+      "open": "details",
+      "loginsAs": "Logins as"
     },
     "groups": {
       "by": "Group by",
@@ -968,7 +969,18 @@
       "version": {
         "question": "What does the Minecraft version mean?",
         "answer": "When connecting, the client sends a protocol number. It corresponds to a Minecraft release, for example 47 to 1.8 to 1.8.9. An unknown number is shown as protocol N and is not guessed."
+      },
+      "identity": {
+        "question": "What do usernames and client UUIDs mean in offline mode?",
+        "answer": "The username is the name the client sent when logging in; an empty one means the client sent an empty name. An offline UUID is derived from the username: the same name always gives the same UUID. The page shows the first eight characters of the UUID, which is enough to compare sessions. An own UUID means the client did not use the usual UUID for its name."
       }
+    },
+    "identity": {
+      "emptyName": "(empty)",
+      "username": "Username",
+      "clientUuid": "Client UUID",
+      "offline": "offline UUID matching the username",
+      "own": "own UUID"
     }
   }
 }

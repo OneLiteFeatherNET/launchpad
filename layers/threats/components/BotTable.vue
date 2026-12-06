@@ -12,7 +12,8 @@ import BotText from './BotText.vue'
  * The bot list: one row per source address. A wide screen gets a table; a
  * narrow one gets a list of two-line items. Both are built from the same row
  * model, so they show the same bots in the same order. A username or a client
- * brand is bot text, so it goes through BotText.
+ * brand is bot text, so it goes through BotText; an empty username is shown
+ * with the empty-name label.
  */
 const props = withDefaults(defineProps<{
   bots: BotSummary[]
@@ -92,8 +93,19 @@ const columns = computed<Array<{ label: string, sort?: SortHeader }>>(() => [
                 <BotText v-if="row.bot.asOrg !== null" :text="row.bot.asOrg" />
                 <span v-else>{{ labels.none }}</span>
                 <span>{{ row.bot.country ?? labels.none }}</span>
-                <BotText v-for="(name, index) in row.bot.usernames" :key="index" :text="name" />
               </div>
+              <p
+                class="mt-1 flex min-w-0 flex-wrap gap-x-2 text-body-small text-on-surface-variant"
+              >
+                <span>{{ labels.loginsAs }}:</span>
+                <span v-if="row.bot.usernames.length === 0">{{ labels.none }}</span>
+                <BotText
+                  v-for="(name, index) in row.bot.usernames"
+                  :key="index"
+                  :text="name"
+                  :empty-label="labels.emptyName"
+                />
+              </p>
             </td>
             <td class="py-3 pr-4 text-on-surface">{{ row.stage }}</td>
             <td class="py-3 pr-4 text-on-surface">
@@ -136,6 +148,16 @@ const columns = computed<Array<{ label: string, sort?: SortHeader }>>(() => [
           <span>{{ row.bot.country ?? labels.none }}</span>
           <span>{{ labels.stage }}: {{ row.stage }}</span>
           <span class="tabular-nums">{{ labels.sessions }}: {{ row.bot.sessions }}</span>
+          <span class="flex min-w-0 flex-wrap gap-x-2 text-body-small">
+            <span>{{ labels.loginsAs }}:</span>
+            <span v-if="row.bot.usernames.length === 0">{{ labels.none }}</span>
+            <BotText
+              v-for="(name, index) in row.bot.usernames"
+              :key="index"
+              :text="name"
+              :empty-label="labels.emptyName"
+            />
+          </span>
         </div>
       </li>
     </ul>

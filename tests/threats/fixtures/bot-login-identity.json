@@ -1,0 +1,113 @@
+{
+  "generatedAt": "2026-12-05T12:00:00Z",
+  "ip": "203.0.113.7",
+  "asn": 64500,
+  "asOrg": "Example Hosting",
+  "country": "DE",
+  "firstSeen": "2026-12-05T11:40:00Z",
+  "lastSeen": "2026-12-05T11:57:02Z",
+  "sessions": 3,
+  "maxStage": "login",
+  "lastBrand": "vanilla",
+  "usernames": [
+    "steve"
+  ],
+  "recentSessions": [
+    {
+      "sessionId": "00000000-0000-4000-8000-000000000103",
+      "startedAt": "2026-12-05T11:57:00Z",
+      "endedAt": null,
+      "durationMs": null,
+      "protocolVersion": "774",
+      "intent": "login",
+      "serverAddress": "play.example.net",
+      "username": null,
+      "brand": "vanilla",
+      "stage": "ping",
+      "clientUuid": null,
+      "clientUuidKind": null,
+      "events": [
+        {
+          "t": "2026-12-05T11:57:00Z",
+          "event": "handshake",
+          "command": null,
+          "text": null,
+          "payloadKind": null,
+          "payloadSource": null
+        }
+      ]
+    },
+    {
+      "sessionId": "00000000-0000-4000-8000-000000000102",
+      "startedAt": "2026-12-05T11:50:00Z",
+      "endedAt": null,
+      "durationMs": null,
+      "protocolVersion": "774",
+      "intent": "login",
+      "serverAddress": "play.example.net",
+      "username": "",
+      "brand": "vanilla",
+      "stage": "login",
+      "clientUuid": "9f8e7d6c",
+      "clientUuidKind": "other",
+      "events": [
+        {
+          "t": "2026-12-05T11:50:00Z",
+          "event": "handshake",
+          "command": null,
+          "text": null,
+          "payloadKind": null,
+          "payloadSource": null
+        },
+        {
+          "t": "2026-12-05T11:50:01Z",
+          "event": "login",
+          "command": "login",
+          "text": null,
+          "payloadKind": null,
+          "payloadSource": null
+        }
+      ]
+    },
+    {
+      "sessionId": "00000000-0000-4000-8000-000000000101",
+      "startedAt": "2026-12-05T11:40:00Z",
+      "endedAt": null,
+      "durationMs": null,
+      "protocolVersion": "774",
+      "intent": "login",
+      "serverAddress": "play.example.net",
+      "username": "steve",
+      "brand": "vanilla",
+      "stage": "login",
+      "clientUuid": "1a2b3c4d",
+      "clientUuidKind": "offline",
+      "events": [
+        {
+          "t": "2026-12-05T11:40:00Z",
+          "event": "handshake",
+          "command": null,
+          "text": null,
+          "payloadKind": null,
+          "payloadSource": null
+        },
+        {
+          "t": "2026-12-05T11:40:01Z",
+          "event": "login",
+          "command": "login",
+          "text": null,
+          "payloadKind": null,
+          "payloadSource": null
+        },
+        {
+          "t": "2026-12-05T11:40:04Z",
+          "event": "disconnect",
+          "command": null,
+          "text": null,
+          "payloadKind": null,
+          "payloadSource": null
+        }
+      ]
+    }
+  ]
+}
