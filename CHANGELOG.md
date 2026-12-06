@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.47.1](https://github.com/OneLiteFeatherNET/launchpad/compare/onelitefeather.net-v1.47.0...onelitefeather.net-v1.47.1) (2026-12-06)
+
+
+### Bug Fixes
+
+* **threats:** show login names only for bots that tried to log in ([#739](https://github.com/OneLiteFeatherNET/launchpad/issues/739)) ([dd03aa2](https://github.com/OneLiteFeatherNET/launchpad/commit/dd03aa240d73ffccb10d72b84bfa4e0a58c35c8e))
+
 ## [1.47.0](https://github.com/OneLiteFeatherNET/launchpad/compare/onelitefeather.net-v1.46.1...onelitefeather.net-v1.47.0) (2026-12-06)
 
 
