@@ -95,10 +95,10 @@ const columns = computed<Array<{ label: string, sort?: SortHeader }>>(() => [
                 <span>{{ row.bot.country ?? labels.none }}</span>
               </div>
               <p
+                v-if="row.bot.usernames.length > 0"
                 class="mt-1 flex min-w-0 flex-wrap gap-x-2 text-body-small text-on-surface-variant"
               >
                 <span>{{ labels.loginsAs }}:</span>
-                <span v-if="row.bot.usernames.length === 0">{{ labels.none }}</span>
                 <BotText
                   v-for="(name, index) in row.bot.usernames"
                   :key="index"
@@ -148,9 +148,11 @@ const columns = computed<Array<{ label: string, sort?: SortHeader }>>(() => [
           <span>{{ row.bot.country ?? labels.none }}</span>
           <span>{{ labels.stage }}: {{ row.stage }}</span>
           <span class="tabular-nums">{{ labels.sessions }}: {{ row.bot.sessions }}</span>
-          <span class="flex min-w-0 flex-wrap gap-x-2 text-body-small">
+          <span
+            v-if="row.bot.usernames.length > 0"
+            class="flex min-w-0 flex-wrap gap-x-2 text-body-small"
+          >
             <span>{{ labels.loginsAs }}:</span>
-            <span v-if="row.bot.usernames.length === 0">{{ labels.none }}</span>
             <BotText
               v-for="(name, index) in row.bot.usernames"
               :key="index"
