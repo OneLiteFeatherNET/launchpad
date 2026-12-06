@@ -11,6 +11,9 @@ export type GroupBy = 'asn' | 'country' | 'protocol'
 
 export type GroupSort = 'bots' | 'sessions' | 'last_seen'
 
+/** The kind of a client UUID: derived from the username (offline mode) or the client's own. */
+export type ClientUuidKind = 'offline' | 'other'
+
 export type EventKind = 'handshake' | 'login' | 'client_brand' | 'chat' | 'command' | 'payload' | 'disconnect'
 
 export interface ThreatTotals {
@@ -90,6 +93,9 @@ export interface BotSession {
   intent: string | null
   serverAddress: string | null
   username: string | null
+  /** The first eight characters of the client UUID, as the API sends them; null when absent. */
+  clientUuid: string | null
+  clientUuidKind: ClientUuidKind | null
   brand: string | null
   stage: BotStage | null
   events: BotEvent[]
@@ -109,6 +115,8 @@ export interface ActivityItem {
   intent: string | null
   serverAddress: string | null
   username: string | null
+  clientUuid: string | null
+  clientUuidKind: ClientUuidKind | null
   brand: string | null
   stage: BotStage | null
   ip: string

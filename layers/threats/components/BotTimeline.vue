@@ -1,11 +1,13 @@
 <script setup lang="ts">
-import type { BotSession, BotStage, EventKind } from '../types'
+import type { BotSession, BotStage, ClientUuidKind, EventKind } from '../types'
+import { kindLabel, shortenUuid } from '../utils/clientIdentity'
 import BotText from './BotText.vue'
 
 /**
  * The sessions of one bot, newest first. Each session lists its events in the
  * order they happened. Command, text and payload kind are bot text; the version
- * text comes labelled from the page.
+ * text comes labelled from the page. The session header shows the username the
+ * session logged in with and its client UUID, shortened, with the kind label.
  */
 defineProps<{
   /** `version` is the protocol version as text: a label from the page, or the raw bot text. */
@@ -22,6 +24,10 @@ defineProps<{
     noEvents: string
     startedAt: string
     none: string
+    username: string
+    emptyName: string
+    clientUuid: string
+    kinds: Record<ClientUuidKind, string>
   }
 }>()
 
@@ -54,6 +60,23 @@ const when = (value: string, locale: string) => formatInstant(value, locale, tim
         <span>{{ session.stage ? stageLabels[session.stage] : labels.none }}</span>
         <span v-if="session.version !== null">
           {{ labels.version }}: <BotText :text="session.version" />
+        </span>
+      </p>
+      <p
+        v-if="session.username !== null || session.clientUuid !== null"
+        class="flex flex-wrap items-baseline gap-x-3 text-body-medium"
+      >
+        <span v-if="session.username !== null" class="min-w-0">
+          {{ labels.username }}:
+          <BotText :text="session.username" :empty-label="labels.emptyName" />
+        </span>
+        <span v-if="session.clientUuid !== null" class="flex flex-wrap items-baseline gap-x-2">
+          <span class="text-on-surface-variant">{{ labels.clientUuid }}:</span>
+          <span class="font-mono text-on-surface">{{ shortenUuid(session.clientUuid) }}</span>
+          <span
+            v-if="kindLabel(session.clientUuidKind, labels.kinds) !== null"
+            class="text-on-surface-variant"
+          >({{ kindLabel(session.clientUuidKind, labels.kinds) }})</span>
         </span>
       </p>
       <p

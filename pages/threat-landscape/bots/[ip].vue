@@ -73,6 +73,13 @@ const timelineLabels = computed(() => ({
   noEvents: t('threats.detail.noEvents'),
   startedAt: t('threats.detail.startedAt'),
   none: t('threats.none'),
+  username: t('threats.identity.username'),
+  emptyName: t('threats.identity.emptyName'),
+  clientUuid: t('threats.identity.clientUuid'),
+  kinds: {
+    offline: t('threats.identity.offline'),
+    other: t('threats.identity.own'),
+  },
 }))
 </script>
 

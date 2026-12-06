@@ -1,4 +1,4 @@
-import type { BotSort, BotStage, EventKind, GroupBy, GroupSort, ThreatRange } from '../types'
+import type { BotSort, BotStage, ClientUuidKind, EventKind, GroupBy, GroupSort, ThreatRange } from '../types'
 import { isIpAddress } from './ipAddress'
 
 // Values of the Strix contract and the shape checks shared by every guard.
@@ -14,6 +14,7 @@ export const BOT_STAGES: readonly BotStage[] = ['ping',
 'login',
 'chat_or_command',
 'payload']
+export const CLIENT_UUID_KINDS: readonly ClientUuidKind[] = ['offline', 'other']
 export const GROUP_BYS: readonly GroupBy[] = ['asn',
 'country',
 'protocol']
@@ -49,6 +50,20 @@ export function isPlain(value: unknown): value is Plain {
 /** The object has exactly these keys: no missing key and no unknown one. */
 export function hasExactKeys(value: Plain, keys: readonly string[]): boolean {
   return Object.keys(value).length === keys.length && keys.every(key => Object.hasOwn(value, key))
+}
+
+/**
+ * The object has every required key and no key outside the required and optional
+ * ones. An optional key may be absent; a present one is checked like any other.
+ */
+export function hasKeys(
+  value: Plain,
+  required: readonly string[],
+  optional: readonly string[] = [],
+): boolean {
+  const allowed = [...required, ...optional]
+  return required.every(key => Object.hasOwn(value, key))
+    && Object.keys(value).every(key => allowed.includes(key))
 }
 
 export function isCount(value: unknown): value is number {

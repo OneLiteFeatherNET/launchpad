@@ -24,6 +24,7 @@ const labels = {
   ip: 'Address', asOrg: 'AS organisation', country: 'Country', firstSeen: 'First seen',
   lastSeen: 'Last seen', sessions: 'Sessions', stage: 'Furthest stage', brand: 'Client brand',
   usernames: 'Usernames', open: 'details', justNow: 'just now', none: 'none',
+  loginsAs: 'Logins as', emptyName: '(empty)',
 }
 const stageLabels = { ping: 'ping', login: 'login', chat_or_command: 'chat or command', payload: 'payload' }
 
@@ -98,3 +99,24 @@ describe('BotTable narrow list', () => {
     expect(lines[1]!.textContent).toContain('Example Hosting')
   })
 })
+
+describe('BotTable login names', () => {
+  it('shows the usernames of each address under the label "Logins as"', () => {
+    const wrapper = mountTable()
+    expect(wrapper.findAll('tbody tr').every(row => row.text().includes('Logins as'))).toBe(true)
+    expect(wrapper.text()).toContain('alex')
+  })
+
+  it('shows the empty-name marker for an empty username', () => {
+    const wrapper = mountTable({ bots: [bot({ usernames: ['', 'alex'] })] })
+    expect(wrapper.text()).toContain('(empty)')
+    expect(wrapper.text()).toContain('alex')
+  })
+
+  it('shows the none text under the label when an address has no usernames', () => {
+    const wrapper = mountTable({ bots: [bot({ usernames: [] })] })
+    expect(wrapper.find('tbody tr').text()).toContain('Logins as')
+    expect(wrapper.find('tbody tr').text()).toContain('none')
+  })
+})
+

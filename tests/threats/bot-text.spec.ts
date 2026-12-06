@@ -34,4 +34,27 @@ describe('BotText', () => {
     const wrapper = mount(BotText, { props: { text: null } })
     expect(wrapper.text()).toBe('')
   })
+
+  it('renders the empty-name label, styled apart from a value, for an empty string', () => {
+    const wrapper = mount(BotText, { props: { text: '', emptyLabel: '(empty)' } })
+    const span = wrapper.find('span')
+    expect(span.text()).toBe('(empty)')
+    expect(span.classes()).toEqual(expect.arrayContaining(['italic', 'text-on-surface-variant']))
+  })
+
+  it('renders nothing for an empty string without a label', () => {
+    const wrapper = mount(BotText, { props: { text: '' } })
+    expect(wrapper.text()).toBe('')
+  })
+
+  it('renders nothing for a null value, even with a label', () => {
+    const wrapper = mount(BotText, { props: { text: null, emptyLabel: '(empty)' } })
+    expect(wrapper.text()).toBe('')
+  })
+
+  it('shows a name with a control character in visible form, not as the empty label', () => {
+    const wrapper = mount(BotText, { props: { text: 'a\u0007b', emptyLabel: '(empty)' } })
+    expect(wrapper.text()).not.toContain('(empty)')
+    expect(wrapper.text()).not.toBe('')
+  })
 })

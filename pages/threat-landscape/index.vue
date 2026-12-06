@@ -127,6 +127,8 @@ const tableLabels = computed(() => ({
   stage: t('threats.columns.stage'),
   brand: t('threats.columns.brand'),
   usernames: t('threats.columns.usernames'),
+  loginsAs: t('threats.columns.loginsAs'),
+  emptyName: t('threats.identity.emptyName'),
   open: t('threats.columns.open'),
   justNow: t('threats.time.justNow'),
   none: t('threats.none'),
@@ -142,9 +144,10 @@ const feedUpdated = computed(() => (feed.updatedAt.value
     <header class="mb-8 flex max-w-3xl flex-col gap-3">
       <h1 class="text-display-small text-on-surface">{{ t('threats.overview.title') }}</h1>
       <p class="text-body-large text-on-surface-variant">{{ t('threats.overview.lead') }}</p>
+      <a href="#threat-faq-1" class="text-label-large text-primary underline underline-offset-2">
+        {{ t('threats.faq.honeypot.question') }}
+      </a>
     </header>
-
-    <ThreatFaq />
 
     <div
       class="mb-6 flex flex-wrap items-center gap-2"
@@ -253,14 +256,6 @@ const feedUpdated = computed(() => (feed.updatedAt.value
       </section>
     </template>
 
-    <ThreatFacets
-      class="mb-10"
-      :sections="facetSections"
-      :labels="facetLabels"
-      @select="onFacet"
-      @retry="facets.retry"
-    />
-
     <section class="mb-10 flex flex-col gap-4" aria-labelledby="threat-feed">
       <div class="flex flex-wrap items-baseline justify-between gap-2">
         <h2 id="threat-feed" class="text-title-large text-on-surface">
@@ -312,6 +307,14 @@ const feedUpdated = computed(() => (feed.updatedAt.value
       </template>
     </section>
 
+    <ThreatFacets
+      class="mb-10"
+      :sections="facetSections"
+      :labels="facetLabels"
+      @select="onFacet"
+      @retry="facets.retry"
+    />
+
     <div class="mb-10 flex flex-wrap items-center gap-4">
       <M3Button variant="tonal" :to="`/${locale}/threat-landscape/bots`">
         {{ t('threats.overview.openBots') }}
@@ -322,5 +325,7 @@ const feedUpdated = computed(() => (feed.updatedAt.value
     </div>
 
     <ThreatDbIpCredit />
+
+    <ThreatFaq class="mt-10" />
   </div>
 </template>

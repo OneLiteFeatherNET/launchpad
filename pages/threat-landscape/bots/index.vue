@@ -108,6 +108,8 @@ const tableLabels = computed(() => ({
   stage: t('threats.columns.stage'),
   brand: t('threats.columns.brand'),
   usernames: t('threats.columns.usernames'),
+  loginsAs: t('threats.columns.loginsAs'),
+  emptyName: t('threats.identity.emptyName'),
   open: t('threats.columns.open'),
   justNow: t('threats.time.justNow'),
   none: t('threats.none'),

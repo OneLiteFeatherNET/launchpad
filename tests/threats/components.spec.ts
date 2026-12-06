@@ -24,7 +24,9 @@ const bot = (overrides: Partial<BotSummary>): BotSummary => ({
 const labels = {
   ip: 'Address', asOrg: 'AS organisation', country: 'Country', firstSeen: 'First seen',
   lastSeen: 'Last seen', sessions: 'Sessions', stage: 'Furthest stage', brand: 'Client brand',
-  usernames: 'Usernames', open: 'Details', justNow: 'just now', none: 'none',
+  usernames: 'Usernames',
+  loginsAs: 'Logins as',
+  emptyName: '(empty)', open: 'Details', justNow: 'just now', none: 'none',
 }
 const stageLabels = { ping: 'ping', login: 'login', chat_or_command: 'chat or command', payload: 'payload' }
 

@@ -757,7 +757,7 @@
     "overview": {
       "title": "Bedrohungslage",
       "description": "Was die Honeypot-Anlage von OneLiteFeather auf öffentlichen Serveradressen aufzeichnet: Summen, Zeitverlauf, Rangfolgen und ein Live-Feed.",
-      "lead": "Automatisierter Datenverkehr erreicht jeden öffentlichen Minecraft-Server. Diese Seite zeigt, was eine Serveradresse des OneLiteFeather-Netzwerks aufgezeichnet hat: die Verbindungen, ihre Quellen, was jede Quelle getan hat und wann sie zuletzt online war.",
+      "lead": "Der Honeypot von OneLiteFeather ist ein Minecraft-Server, der nur beobachtet: Er nimmt Verbindungen an und zeichnet auf, was Bots senden. Die Zahlen beschreiben den Verkehr einer einzelnen Serveradresse, nicht des ganzen Internets. Eine aufgeführte Adresse ist die Quelle eines Scans, kein Urteil über ihren Inhaber.",
       "rangeLabel": "Zeitraum",
       "ranges": {
         "24h": "24 Stunden",
@@ -806,7 +806,7 @@
     },
     "feed": {
       "title": "Live-Aktivität",
-      "description": "Die neuesten Sitzungen aller Bots. Neue Aktivität erscheint live, solange diese Seite geöffnet ist; ohne Live-Verbindung wird alle 60 Sekunden abgefragt. Jede Adresse führt zu ihrem Bot.",
+      "description": "Die neuesten Sitzungen aller Bots: live, solange diese Seite offen ist, sonst alle 60 Sekunden abgefragt.",
       "loading": "Die neuesten Sitzungen werden geladen …",
       "stale": "Die letzte Aktualisierung ist fehlgeschlagen. Die Einträge stammen aus der letzten erfolgreichen Aktualisierung.",
       "empty": "Bisher sind keine Sitzungen erfasst.",
@@ -856,7 +856,8 @@
       "stage": "Weitester Schritt",
       "brand": "Client-Marke",
       "usernames": "Benutzernamen",
-      "open": "Details"
+      "open": "Details",
+      "loginsAs": "Login als"
     },
     "groups": {
       "by": "Gruppieren nach",
@@ -968,7 +969,18 @@
       "version": {
         "question": "Was bedeutet die Minecraft-Version?",
         "answer": "Beim Verbinden nennt der Client eine Protokollnummer. Sie entspricht einer Minecraft-Version, zum Beispiel 47 dem Bereich 1.8 bis 1.8.9. Eine unbekannte Nummer wird als Protokoll N angezeigt und nicht geraten."
+      },
+      "identity": {
+        "question": "Was bedeuten Benutzernamen und Client-UUIDs im Offline-Modus?",
+        "answer": "Der Benutzername ist der Name, den der Client beim Anmelden gesendet hat; leer heißt: der Client hat einen leeren Namen gesendet. Bei einer Offline-UUID leitet sich die UUID aus dem Namen ab: Derselbe Name ergibt immer dieselbe UUID. Diese Seite zeigt die ersten acht Zeichen der UUID, das genügt, um Sitzungen zu vergleichen. Steht bei einer Sitzung „eigene UUID“, hat der Client nicht die übliche UUID für seinen Namen verwendet."
       }
+    },
+    "identity": {
+      "emptyName": "(leer)",
+      "username": "Benutzername",
+      "clientUuid": "Client-UUID",
+      "offline": "Offline-UUID passend zum Namen",
+      "own": "eigene UUID"
     }
   }
 }

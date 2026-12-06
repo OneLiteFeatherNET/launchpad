@@ -109,3 +109,48 @@ describe('threat FAQ: answers the notice must agree on', () => {
     expect(answer).toContain(CONTACT)
   })
 })
+
+describe('threat FAQ: login identity entry', () => {
+  it('lists twelve entries, the identity entry last', () => {
+    expect(THREAT_FAQ).toHaveLength(12)
+    expect(THREAT_FAQ.at(-1)?.questionKey).toBe('threats.faq.identity.question')
+  })
+
+  it('keeps the eleven existing question keys in their order', () => {
+    expect(THREAT_FAQ.slice(0, 11).map(item => item.questionKey)).toEqual([
+      'threats.faq.honeypot.question',
+      'threats.faq.rows.question',
+      'threats.faq.listed.question',
+      'threats.faq.passwords.question',
+      'threats.faq.sources.question',
+      'threats.faq.scope.question',
+      'threats.faq.loading.question',
+      'threats.faq.retention.question',
+      'threats.faq.removal.question',
+      'threats.faq.stages.question',
+      'threats.faq.version.question',
+    ])
+  })
+
+  it.each(['de', 'en'] as const)('%s: the identity question and answer exist', (code) => {
+    const dict = messages(code)
+    expect(lookup(dict, 'threats.faq.identity.question')).not.toBe('')
+    expect(lookup(dict, 'threats.faq.identity.answer')).not.toBe('')
+  })
+
+  it.each(['de', 'en'] as const)('%s: the identity answer says offline UUIDs derive from the name', (code) => {
+    const answer = lookup(messages(code), 'threats.faq.identity.answer')
+    expect(answer).toMatch(code === 'de' ? /Offline-UUID.*Namen|Namen.*Offline-UUID/ : /offline UUID.*username|username.*offline UUID/)
+  })
+
+  it.each(['de', 'en'] as const)('%s: the identity answer states that the page shows eight characters', (code) => {
+    const answer = lookup(messages(code), 'threats.faq.identity.answer')
+    expect(answer).toMatch(code === 'de' ? /acht Zeichen/ : /eight characters/)
+  })
+
+  it.each(['de', 'en'] as const)('%s: the identity answer does not say a UUID identifies a person', (code) => {
+    const answer = lookup(messages(code), 'threats.faq.identity.answer')
+    expect(answer).not.toMatch(/identifi/i)
+  })
+})
+

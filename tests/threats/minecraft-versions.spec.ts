@@ -56,12 +56,17 @@ describe('protocolLabel', () => {
     expect(protocolLabel(-1, 'en')).toContain('status ping without version')
   })
 
-  it('shows an unknown number as "Protokoll 999" in German without a release name', () => {
-    expect(protocolLabel(999, 'de')).toBe('Protokoll 999')
+  it('labels an unknown number as "Protokoll 999 (unbekannt)" in German', () => {
+    expect(protocolLabel(999, 'de')).toBe('Protokoll 999 (unbekannt)')
   })
 
-  it('shows an unknown number as "protocol 999" in English without a release name', () => {
-    expect(protocolLabel(999, 'en')).toBe('protocol 999')
+  it('labels an unknown number as "protocol 999 (unknown)" in English', () => {
+    expect(protocolLabel(999, 'en')).toBe('protocol 999 (unknown)')
+  })
+
+  it('never shows an unknown number without its label', () => {
+    expect(protocolLabel(12345, 'en')).toMatch(/unknown/)
+    expect(protocolLabel(12345, 'de')).toMatch(/unbekannt/)
   })
 })
 

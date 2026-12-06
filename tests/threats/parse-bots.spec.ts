@@ -137,3 +137,72 @@ describe('parseBotSummary', () => {
     expect(parseBotSummary(load('bots-asn.json'))).toBeNull()
   })
 })
+
+describe('session client identity', () => {
+  const withSession = (mutate: (session: Doc) => void): Doc => {
+    const body = load('bot-login-identity.json')
+    mutate(body.recentSessions[0])
+    return body
+  }
+
+  it('accepts the identity fixture with an empty, a null and a name as username', () => {
+    expect(parseBotDetail(load('bot-login-identity.json'))).not.toBeNull()
+  })
+
+  it('keeps the username, the client UUID and its kind of each session', () => {
+    const bot = parseBotDetail(load('bot-login-identity.json'))
+    expect(bot?.recentSessions.map(session => [session.username,
+session.clientUuid,
+session.clientUuidKind]))
+      .toEqual([[null,
+null,
+null],
+['',
+'9f8e7d6c',
+'other'],
+['steve',
+'1a2b3c4d',
+'offline']])
+  })
+
+  it('accepts a session that does not carry the identity fields yet', () => {
+    expect(parseBotDetail(load('bot-detail.json'))).not.toBeNull()
+  })
+
+  it('reads a missing identity field as null', () => {
+    const bot = parseBotDetail(load('bot-detail.json'))
+    expect(bot?.recentSessions[0]?.clientUuid).toBeNull()
+    expect(bot?.recentSessions[0]?.clientUuidKind).toBeNull()
+  })
+
+  it('rejects a client UUID of seven characters', () => {
+    expect(parseBotDetail(withSession(s => { s.clientUuid = '1a2b3c4' }))).toBeNull()
+  })
+
+  it('rejects a client UUID of nine characters', () => {
+    expect(parseBotDetail(withSession(s => { s.clientUuid = '1a2b3c4d5' }))).toBeNull()
+  })
+
+  it('rejects a client UUID with a character that is not hexadecimal', () => {
+    expect(parseBotDetail(withSession(s => { s.clientUuid = '1a2b3c4z' }))).toBeNull()
+  })
+
+  it('rejects a client UUID kind the contract does not name', () => {
+    expect(parseBotDetail(withSession(s => { s.clientUuidKind = 'mojang' }))).toBeNull()
+  })
+
+  it('rejects a username that is neither a string nor null', () => {
+    expect(parseBotDetail(withSession(s => { s.username = 5 }))).toBeNull()
+  })
+
+  it('rejects an unknown key on a session next to the identity fields', () => {
+    expect(parseBotDetail(withSession(s => { s.password = 'hunter2' }))).toBeNull()
+  })
+
+  it('rejects an invalid client UUID on an activity item', () => {
+    const body = load('activity.json')
+    body.items[0].clientUuid = 'not-a-uuid'
+    expect(parseActivityFeed(body)).toBeNull()
+  })
+})
+

@@ -33,6 +33,10 @@ export interface BotTableLabels {
   stage: string
   brand: string
   usernames: string
+  /** The label of the usernames an address logged in with, "Logins as". */
+  loginsAs: string
+  /** The marker for a username the bot sent as an empty string. */
+  emptyName: string
   open: string
   justNow: string
   none: string
