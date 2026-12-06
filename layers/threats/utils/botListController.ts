@@ -34,6 +34,8 @@ export interface BotListController {
   reset: (query: BotListQuery) => Promise<void>
   /** The next page is appended to the rows already shown. */
   loadMore: () => Promise<void>
+  /** Changes the rows already shown, e.g. a live row. Requests nothing; ignored while loading. */
+  patch: (transform: (rows: BotSummary[]) => BotSummary[]) => void
 }
 
 const EMPTY: BotListState = { status: 'loading', rows: [], cursor: null, loadingMore: false }
@@ -74,6 +76,11 @@ export function createBotListController(
         cursor: outcome.value.nextCursor,
         loadingMore: false,
       })
+    },
+    patch(transform) {
+      if (current.status !== 'ready' && current.status !== 'empty') return
+      const rows = transform(current.rows)
+      publish({ ...current, status: rows.length > 0 ? 'ready' : 'empty', rows })
     },
     async loadMore() {
       const cursor = current.cursor

@@ -102,6 +102,11 @@ function parseBotRow(value: unknown): BotSummary | null {
   return parseBotFields(value)
 }
 
+/** Accepts one bot row, as the list or a `bot` stream event carries it; null otherwise. */
+export function parseBotSummary(value: unknown): BotSummary | null {
+  return parseBotRow(value)
+}
+
 function parseEvent(value: unknown): BotEvent | null {
   if (!isPlain(value) || !hasExactKeys(value, EVENT_ROW_KEYS)) return null
   if (!isTimestamp(value.t) || !oneOf(value.event, EVENT_KINDS)) return null

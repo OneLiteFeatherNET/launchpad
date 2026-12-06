@@ -2,11 +2,13 @@ import { computed, onBeforeUnmount, onMounted, reactive, ref, shallowRef, useRun
 import { useDebounceFn } from '@vueuse/core'
 import type { BotSummary } from '../types'
 import type { BotListQuery } from '../utils/botListController'
+import { botMatchesFilters } from '../utils/botFilterMatch'
 import { feedRows } from '../utils/feedRows'
-import { createPolling } from '../utils/polling'
+import { mergeStreamBot } from '../utils/streamMerge'
 import { parseBotList } from '../utils/parseBots'
 import { requestJson } from '../utils/requestJson'
-import { FEED_SIZE, botsUrl } from '../utils/urls'
+import { FEED_SIZE, activityStreamUrl, botsUrl } from '../utils/urls'
+import { browserLiveDeps, useLiveStream } from './useLiveStream'
 
 /** The Strix list endpoints are cached for a minute, so a faster poll only repeats an answer. */
 export const FEED_INTERVAL_MS = 60_000
@@ -16,8 +18,9 @@ const SEARCH_DEBOUNCE_MS = 300
 /**
  * The newest bots by last seen: one row per address, from the bot list's first
  * page. The filters (stage, country, search) narrow the feed; the sort is fixed
- * to last seen. Polls every minute while the page is visible. A failed poll
- * keeps the rows of the last success.
+ * to last seen. The rows follow the live stream while the page is visible, and
+ * are polled every minute when there is no stream. A failed request keeps the
+ * rows of the last success.
  */
 export function useActivityFeed() {
   const apiBase = String(useRuntimeConfig().public.threatsApiBase)
@@ -26,8 +29,10 @@ export function useActivityFeed() {
   const failed = ref(false)
   const updatedAt = ref<string | null>(null)
 
-  const polling = createPolling({
-    run: async () => {
+  const live = useLiveStream({
+    streamUrl: activityStreamUrl(apiBase),
+    intervalMs: FEED_INTERVAL_MS,
+    poll: async () => {
       const url = botsUrl(apiBase, {
         sort: 'last_seen',
         stage: filters.stage,
@@ -44,19 +49,14 @@ export function useActivityFeed() {
       failed.value = false
       updatedAt.value = outcome.value.generatedAt
     },
-    intervalMs: FEED_INTERVAL_MS,
-    timers: {
-      set: (callback, ms) => window.setInterval(callback, ms),
-      clear: handle => window.clearInterval(handle as number),
+    apply: (bots) => {
+      const showsStreamed = (candidate: BotSummary) => botMatchesFilters(filters, candidate)
+      items.value = bots.reduce(
+        (rows, bot) => mergeStreamBot(rows, bot, showsStreamed, FEED_SIZE),
+        items.value ?? [],
+      )
     },
-    visibility: {
-      isVisible: () => document.visibilityState === 'visible',
-      subscribe(listener) {
-        document.addEventListener('visibilitychange', listener)
-        return () => document.removeEventListener('visibilitychange', listener)
-      },
-    },
-    clock: { now: () => Date.now() },
+    deps: browserLiveDeps(),
   })
 
   const status = computed<'loading' | 'ready' | 'empty' | 'unavailable'>(() => {
@@ -65,15 +65,12 @@ export function useActivityFeed() {
   })
 
   // A new stage or country is requested at once; the search text waits briefly.
-  const refreshSearch = useDebounceFn(() => polling.refresh(), SEARCH_DEBOUNCE_MS)
-  watch(() => [filters.stage, filters.country], () => polling.refresh())
+  const refreshSearch = useDebounceFn(() => live.refresh(), SEARCH_DEBOUNCE_MS)
+  watch(() => [filters.stage, filters.country], () => live.refresh())
   watch(() => filters.q, () => { void refreshSearch() })
 
-  onMounted(() => {
-    polling.start()
-    polling.refresh()
-  })
-  onBeforeUnmount(() => polling.stop())
+  onMounted(() => live.start())
+  onBeforeUnmount(() => live.stop())
 
   return {
     items,
@@ -85,7 +82,11 @@ export function useActivityFeed() {
     filtered: computed(() => filters.stage !== '' || filters.country !== '' || filters.q !== ''),
     /** True when the newest poll failed and the entries shown are older. */
     stale: computed(() => items.value !== null && failed.value),
+    /** True only while the live stream is connected. */
+    live: live.live,
+    /** True when the rows are polled because the stream failed or is missing. */
+    polling: live.polling,
     updatedAt,
-    retry: () => polling.refresh(),
+    retry: () => live.refresh(),
   }
 }

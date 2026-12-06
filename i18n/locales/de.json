@@ -904,6 +904,10 @@
       "lead": "Land- und AS-Daten von",
       "provider": "DB-IP",
       "license": "Lizenz: CC BY 4.0."
+    },
+    "live": {
+      "label": "Live",
+      "polling": "Aktualisierung per Abfrage alle 60 Sekunden."
     }
   }
 }

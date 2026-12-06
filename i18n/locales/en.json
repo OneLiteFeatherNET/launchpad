@@ -904,6 +904,10 @@
       "lead": "Country and AS data by",
       "provider": "DB-IP",
       "license": "Licensed under CC BY 4.0."
+    },
+    "live": {
+      "label": "Live",
+      "polling": "Updates are checked every minute."
     }
   }
 }

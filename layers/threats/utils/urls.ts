@@ -102,6 +102,11 @@ export function activityUrl(apiBase: string, limit: number = PAGE_SIZE): string 
   return `${base(apiBase)}/v1/activity?limit=${limit}`
 }
 
+/** The live stream of bot events (Server-Sent Events). No filter: the browser filters rows. */
+export function activityStreamUrl(apiBase: string): string {
+  return `${base(apiBase)}/v1/activity/stream`
+}
+
 /**
  * The page path of a bot. The only link the threat pages build from data, and
  * it is built from an address that has passed the IP check.
