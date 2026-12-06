@@ -67,7 +67,8 @@ function sectionsFor(): FacetSection[] {
 }
 
 const FACET_LABELS = {
-  description: 'Click a value to add it to the search.',
+  title: 'Facets',
+  description:'Click a value to add it to the search.',
   empty: 'No values.',
   loading: 'Loading',
   unavailable: 'Unavailable',
@@ -104,7 +105,7 @@ afterEach(() => {
 
 describe('facet values come from the groups URL', () => {
   it('requests country, AS and protocol with sort bots and a limit of eight, on mount', async () => {
-    const fetchMock = vi.fn(async () => ({ ok: true, json: async () => fixture('groups-asn.json') }))
+    const fetchMock = vi.fn(async (_url: string) => ({ ok: true, json: async () => fixture('groups-asn.json') }))
     vi.stubGlobal('fetch', fetchMock)
     let facets!: ReturnType<typeof useFacets>
     mount(defineComponent({

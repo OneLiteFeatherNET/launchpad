@@ -18,6 +18,6 @@ export function useFaqSchema() {
   })
 
   useSchemaOrg(computed(() => [
-    defineWebPage(faqPageData(pageUrl.value, key => t(key))),
+    faqPageData(pageUrl.value, key => t(key)),
   ]))
 }

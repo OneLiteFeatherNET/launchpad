@@ -63,7 +63,12 @@ const NuxtLinkStub = defineComponent({
 
 const mountOverview = () => mount(OverviewPage, {
   global: {
-    stubs: { NuxtLink: NuxtLinkStub },
+    stubs: {
+      NuxtLink: NuxtLinkStub,
+      ThreatStatTiles: true,
+      ThreatSeriesChart: true,
+      ThreatRankList: true,
+    },
     components: {
       M3Button,
       M3Chip,
@@ -71,9 +76,6 @@ const mountOverview = () => mount(OverviewPage, {
       ThreatActivityFeed,
       ThreatDbIpCredit,
       ThreatStatus,
-      ThreatStatTiles: true,
-      ThreatSeriesChart: true,
-      ThreatRankList: true,
     },
   },
 })

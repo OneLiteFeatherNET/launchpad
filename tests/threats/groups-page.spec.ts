@@ -127,7 +127,7 @@ describe('groups page', () => {
 
   it('expands a row with one bots request, and a second opening sends none', async () => {
     showGroups()
-    const fetchMock = vi.fn(async () => new Response(JSON.stringify(fixture('bots-asn.json')), {
+    const fetchMock = vi.fn(async (_url: string) => new Response(JSON.stringify(fixture('bots-asn.json')), {
       status: 200,
       headers: { 'content-type': 'application/json' },
     }))

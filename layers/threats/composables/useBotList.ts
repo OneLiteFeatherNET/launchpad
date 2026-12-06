@@ -1,6 +1,7 @@
 import { onBeforeUnmount, onMounted, reactive, shallowRef, useRuntimeConfig, watch } from '#imports'
 import { useDebounceFn } from '@vueuse/core'
 import type { BotListQuery, BotListState } from '../utils/botListController'
+import type { BotSummary } from '../types'
 import { createBotListController } from '../utils/botListController'
 import { botMatchesFilters } from '../utils/botFilterMatch'
 import { parseBotList } from '../utils/parseBots'
