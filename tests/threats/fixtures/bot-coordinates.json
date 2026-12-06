@@ -1,0 +1,42 @@
+{
+  "withCoordinates": {
+    "ip": "198.51.100.23",
+    "asn": 64500,
+    "asOrg": "Example Hosting",
+    "country": "DE",
+    "firstSeen": "2026-12-05T11:48:00Z",
+    "lastSeen": "2026-12-05T11:57:02Z",
+    "sessions": 3,
+    "maxStage": "login",
+    "lastBrand": "vanilla",
+    "usernames": ["alex"],
+    "lat": 10.5,
+    "lon": 20.5
+  },
+  "nullCoordinates": {
+    "ip": "198.51.100.24",
+    "asn": null,
+    "asOrg": null,
+    "country": null,
+    "firstSeen": "2026-12-05T11:48:00Z",
+    "lastSeen": "2026-12-05T11:57:02Z",
+    "sessions": 1,
+    "maxStage": "ping",
+    "lastBrand": null,
+    "usernames": [],
+    "lat": null,
+    "lon": null
+  },
+  "noCoordinateKeys": {
+    "ip": "198.51.100.25",
+    "asn": 64501,
+    "asOrg": "Example Transit",
+    "country": "NL",
+    "firstSeen": "2026-12-05T10:00:00Z",
+    "lastSeen": "2026-12-05T10:05:00Z",
+    "sessions": 2,
+    "maxStage": "payload",
+    "lastBrand": "vanilla",
+    "usernames": ["steve"]
+  }
+}
