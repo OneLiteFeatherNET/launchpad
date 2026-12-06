@@ -29,7 +29,7 @@ function choose(token: string | null) {
     <h2 id="threat-facets" class="text-title-large text-on-surface">{{ labels.title }}</h2>
     <p class="text-body-medium text-on-surface-variant">{{ labels.description }}</p>
     <div class="grid gap-6 md:grid-cols-2 xl:grid-cols-4">
-      <section v-for="section in sections" :key="section.by" class="flex flex-col gap-2">
+      <section v-for="section in sections" :key="section.by" class="flex min-w-0 flex-col gap-2">
         <h3 class="text-title-small text-on-surface">{{ section.title }}</h3>
         <p
           v-if="section.state === 'loading'"
@@ -55,12 +55,12 @@ function choose(token: string | null) {
           <li v-for="row in section.rows" :key="row.key">
             <M3Button
               variant="text"
-              class="w-full !justify-between text-left"
+              class="w-full min-w-0 !h-auto whitespace-normal py-2 !justify-between text-left"
               :disabled="row.token === null"
               @click="choose(row.token)"
             >
               <span class="flex min-w-0 flex-col items-start text-left">
-                <span class="font-mono">{{ row.title }}</span>
+                <span class="min-w-0 whitespace-normal break-words font-mono">{{ row.title }}</span>
                 <BotText v-if="row.detail !== null" :text="row.detail" class="text-body-small" />
               </span>
               <span

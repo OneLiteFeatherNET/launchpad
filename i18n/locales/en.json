@@ -770,15 +770,6 @@
       "openBots": "Open the bot list",
       "openGroups": "Networks and countries"
     },
-    "method": {
-      "title": "How to read these figures",
-      "honeypot": "A honeypot is a server that only observes. The Minecraft server behind this page accepts connections, records what they send and runs no game for them.",
-      "scope": "The figures describe only what one server address receives. They are not a count of all attacks on the internet, and they are not complete.",
-      "passwords": "Passwords are never recorded. For login attempts only the command name is kept, and text excerpts are cut to 256 characters.",
-      "verdict": "A listed address is the source of a scan. It is not a judgement about the person or organisation behind it, and it is not a verdict that the address is malicious.",
-      "limits": "Outages, rate limits and the seven-day log window can leave gaps. Country and AS data come from a database, not from the owner of the address.",
-      "defaults": "The default range is seven days. Your browser loads the figures and the feed, and the feed refreshes while this page is open."
-    },
     "state": {
       "loading": "Loading …",
       "unavailable": "The figures are currently unavailable. No value is shown in their place. Please try again in a moment.",
@@ -815,7 +806,7 @@
     },
     "feed": {
       "title": "Live activity",
-      "description": "The newest sessions across all bots, refreshed every minute while this page is visible. Each address leads to its bot.",
+      "description": "The newest sessions across all bots. New activity appears live while this page is open; without a live connection, it is polled every 60 seconds. Each address leads to its bot.",
       "loading": "Loading the newest sessions …",
       "stale": "The last refresh failed. The entries below are from the last successful refresh.",
       "empty": "No sessions recorded yet.",
@@ -948,11 +939,19 @@
       },
       "passwords": {
         "question": "Are passwords stored?",
-        "answer": "No. Passwords are not stored. For login commands, only the command name is recorded."
+        "answer": "No. Passwords are not stored. For login commands, only the command name is recorded, and text excerpts are cut to 256 characters."
       },
       "sources": {
         "question": "Where do the country and AS organisation come from?",
-        "answer": "They come from DB-IP Lite, licensed under CC BY 4.0. Source: db-ip.com."
+        "answer": "They come from DB-IP Lite, licensed under CC BY 4.0. Source: db-ip.com. The data comes from a database, not from the owner of the address."
+      },
+      "scope": {
+        "question": "Do the figures count every attack?",
+        "answer": "No. The figures describe only what one server address receives. They are not a count of all attacks on the internet, and they are not complete: outages, rate limits and the seven-day log window can leave gaps."
+      },
+      "loading": {
+        "question": "Where do the figures come from, and which range is shown?",
+        "answer": "The default range is seven days. Your browser loads the figures and the feed, and the feed updates live while this page is open."
       },
       "retention": {
         "question": "How long is data kept?",

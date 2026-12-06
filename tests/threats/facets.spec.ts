@@ -223,6 +223,33 @@ describe('a row click on country, AS, version or stage appends its token', () =>
   })
 })
 
+describe('a long label wraps inside its column', () => {
+  const longVersion: FacetSection = {
+    by: 'protocol',
+    title: 'Versions',
+    state: 'ready',
+    rows: [{ key: '-1', title: 'unbekannt / Status-Ping ohne Version', detail: null, bots: 3, token: null }],
+  }
+
+  it('gives the label element the wrapping classes', () => {
+    const wrapper = mountFacets([longVersion])
+    const label = wrapper.findAll('.font-mono').find(span => span.text() === 'unbekannt / Status-Ping ohne Version')
+    expect(label, 'label element').toBeDefined()
+    const wrapping = [
+      'min-w-0',
+      'whitespace-normal',
+      'break-words',
+    ]
+    expect(label!.classes()).toEqual(expect.arrayContaining(wrapping))
+  })
+
+  it('lets the column shrink below its content width', () => {
+    const wrapper = mountFacets([longVersion])
+    const column = wrapper.find('h3').element.parentElement!
+    expect(column.className).toContain('min-w-0')
+  })
+})
+
 describe('facet states', () => {
   it('shows a loading state and an unavailable state with a retry that names the grouping', async () => {
     const sections: FacetSection[] = [

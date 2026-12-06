@@ -28,6 +28,8 @@ const REQUIRED_QUESTIONS = [
   'threats.faq.removal.question',
   'threats.faq.stages.question',
   'threats.faq.version.question',
+  'threats.faq.scope.question',
+  'threats.faq.loading.question',
 ]
 
 /** vue-i18n writes an at-sign as {'@'}; t() returns the plain character. */
@@ -64,6 +66,30 @@ describe('threat FAQ: coverage', () => {
     for (const item of THREAT_FAQ) {
       expect(lookup(dict, item.answerKey), item.answerKey).not.toBe('')
     }
+  })
+})
+
+describe('threat FAQ: the reading guide lives in the answers', () => {
+  it.each(['de', 'en'] as const)('%s: the scope answer says the figures are not a census', (code) => {
+    const answer = lookup(messages(code), answerKeyOf('threats.faq.scope.question'))
+    expect(answer).toMatch(code === 'de' ? /Serveradresse/ : /server address/)
+    expect(answer).toMatch(code === 'de' ? /noch vollständig/ : /not complete/)
+  })
+
+  it.each(['de', 'en'] as const)('%s: the passwords answer states the 256 character cut', (code) => {
+    const answer = lookup(messages(code), answerKeyOf('threats.faq.passwords.question'))
+    expect(answer).toContain('256')
+  })
+
+  it.each(['de', 'en'] as const)('%s: the loading answer names the 7 day default and the browser', (code) => {
+    const answer = lookup(messages(code), answerKeyOf('threats.faq.loading.question'))
+    expect(answer).toMatch(code === 'de' ? /7 Tage/ : /seven days/)
+    expect(answer).toMatch(code === 'de' ? /Browser/ : /browser/)
+  })
+
+  it.each(['de', 'en'] as const)('%s: the sources answer says the data is not from the address owner', (code) => {
+    const answer = lookup(messages(code), answerKeyOf('threats.faq.sources.question'))
+    expect(answer).toMatch(code === 'de' ? /nicht vom Inhaber/ : /not from the owner/)
   })
 })
 

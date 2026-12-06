@@ -144,20 +144,6 @@ const feedUpdated = computed(() => (feed.updatedAt.value
       <p class="text-body-large text-on-surface-variant">{{ t('threats.overview.lead') }}</p>
     </header>
 
-    <section class="mb-10 flex max-w-3xl flex-col gap-3" aria-labelledby="threat-method">
-      <h2 id="threat-method" class="text-headline-small text-on-surface">
-        {{ t('threats.method.title') }}
-      </h2>
-      <ul class="flex list-disc flex-col gap-2 pl-5 text-body-large text-on-surface-variant">
-        <li>{{ t('threats.method.honeypot') }}</li>
-        <li>{{ t('threats.method.scope') }}</li>
-        <li>{{ t('threats.method.passwords') }}</li>
-        <li>{{ t('threats.method.verdict') }}</li>
-        <li>{{ t('threats.method.limits') }}</li>
-      </ul>
-      <p class="text-body-medium text-on-surface-variant">{{ t('threats.method.defaults') }}</p>
-    </section>
-
     <ThreatFaq />
 
     <div

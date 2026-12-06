@@ -16,6 +16,8 @@ export const THREAT_FAQ: readonly ThreatFaqEntry[] = [
   { questionKey: 'threats.faq.listed.question', answerKey: 'threats.faq.listed.answer' },
   { questionKey: 'threats.faq.passwords.question', answerKey: 'threats.faq.passwords.answer' },
   { questionKey: 'threats.faq.sources.question', answerKey: 'threats.faq.sources.answer' },
+  { questionKey: 'threats.faq.scope.question', answerKey: 'threats.faq.scope.answer' },
+  { questionKey: 'threats.faq.loading.question', answerKey: 'threats.faq.loading.answer' },
   { questionKey: 'threats.faq.retention.question', answerKey: 'threats.faq.retention.answer' },
   { questionKey: 'threats.faq.removal.question', answerKey: 'threats.faq.removal.answer' },
   { questionKey: 'threats.faq.stages.question', answerKey: 'threats.faq.stages.answer' },
