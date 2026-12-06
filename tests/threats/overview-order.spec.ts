@@ -32,7 +32,10 @@ describe('overview section order', () => {
   })
 
   it('places the sections in the order of the spec', () => {
-    const positions = MARKERS.map(marker => template.indexOf(marker))
+    // The credit appears twice: under the globe, and again at the foot of the page.
+    const positions = MARKERS.map(marker => (marker === '<ThreatDbIpCredit'
+      ? template.lastIndexOf(marker)
+      : template.indexOf(marker)))
     const sorted = [...positions].sort((a, b) => a - b)
     expect(positions).toEqual(sorted)
   })

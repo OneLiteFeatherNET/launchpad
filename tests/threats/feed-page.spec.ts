@@ -31,6 +31,9 @@ vi.mock('../../layers/threats/composables/useFacets', () => ({
     retry: vi.fn(),
   }),
 }))
+vi.mock('../../layers/threats/composables/useThreatMap', () => ({
+  useThreatMap: () => ({ state: computed(() => 'empty'), points: computed(() => []), retry: vi.fn() }),
+}))
 vi.mock('../../layers/threats/composables/useThreatStats', () => ({
   useThreatStats: () => ({ state: shallowRef({ kind: 'loading' }), range: ref('7d'), retry: vi.fn() }),
 }))
@@ -51,6 +54,7 @@ function fakeFeed() {
     polling: ref(true),
     updatedAt: ref<string | null>(fixture.generatedAt),
     retry: vi.fn(),
+    onStreamBot: () => () => {},
   }
 }
 

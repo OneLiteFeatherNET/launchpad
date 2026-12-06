@@ -770,6 +770,15 @@
       "openBots": "Zur Bot-Liste",
       "openGroups": "Netze und Länder"
     },
+    "globe": {
+      "title": "Woher die Bots kommen",
+      "caption": "Die Standorte sind ungefähr; jeder Bogen endet am Honeypot in Helsinki.",
+      "empty": "In den letzten 24 Stunden wurden noch keine Quellstandorte erfasst.",
+      "unavailable": "Die Karte ist derzeit nicht verfügbar.",
+      "webgl": "Dieser Browser kann den Globus nicht anzeigen, er braucht WebGL. Stattdessen stehen hier die häufigsten Herkunftsländer.",
+      "listTitle": "Häufigste Herkunftsländer",
+      "summary": "Quellstandorte in den letzten 24 Stunden: {locations}. Live-Bögen: {liveArcs}. Häufigste Länder: {countries}."
+    },
     "state": {
       "loading": "Wird geladen …",
       "unavailable": "Die Zahlen sind im Moment nicht verfügbar. An ihrer Stelle wird kein Wert angezeigt. Bitte versuche es gleich noch einmal.",

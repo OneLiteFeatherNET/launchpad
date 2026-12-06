@@ -770,6 +770,15 @@
       "openBots": "Open the bot list",
       "openGroups": "Networks and countries"
     },
+    "globe": {
+      "title": "Where the bots come from",
+      "caption": "Locations are approximate; each arc ends at the honeypot in Helsinki.",
+      "empty": "No source locations were seen in the last 24 hours yet.",
+      "unavailable": "The map is currently unavailable.",
+      "webgl": "This browser cannot show the globe, which needs WebGL. The top source countries are listed instead.",
+      "listTitle": "Top source countries",
+      "summary": "Source locations in the last 24 hours: {locations}. Live arcs: {liveArcs}. Top countries: {countries}."
+    },
     "state": {
       "loading": "Loading …",
       "unavailable": "The figures are currently unavailable. No value is shown in their place. Please try again in a moment.",

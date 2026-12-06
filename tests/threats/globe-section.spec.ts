@@ -2,6 +2,8 @@
 import { mount } from '@vue/test-utils'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import ThreatGlobe from '../../layers/threats/components/ThreatGlobe.vue'
+import type { ThreatEntry } from '../../layers/threats/types'
+import type { GlobeArc } from '../../layers/threats/utils/globeArcs'
 
 /**
  * The globe section without the canvas: the observer never fires, so the
@@ -32,13 +34,18 @@ describe('ThreatGlobe section', () => {
     vi.unstubAllGlobals()
   })
 
+  const noArcs: GlobeArc[] = []
+  const countries: ThreatEntry[] = [{ key: 'DE', count: 3 }]
+  const TARGET = { lat: 60.17, lon: 24.94 }
+
   const mounted = (state: 'empty' | 'ready' = 'empty') => mount(ThreatGlobe, {
     props: {
       state,
-      arcs: [],
+      arcs: noArcs,
       labels,
       summary: 'Locations seen in the last 24 hours: 0. Live arcs: 0.',
-      countries: [{ key: 'DE', count: 3 }],
+      countries,
+      target: TARGET,
     },
     slots: { credit: '<p>DB-IP credit</p>' },
   })
@@ -70,7 +77,14 @@ describe('ThreatGlobe section', () => {
 
   it('contains no address from the data', () => {
     const wrapper = mount(ThreatGlobe, {
-      props: { state: 'ready', arcs: [], labels, summary: 'Locations seen in the last 24 hours: 0.', countries: [] },
+      props: {
+        state: 'ready',
+        arcs: noArcs,
+        labels,
+        summary: 'Locations seen in the last 24 hours: 0.',
+        countries: [],
+        target: TARGET,
+      },
     })
     expect(wrapper.html()).not.toContain(ADDRESS)
   })

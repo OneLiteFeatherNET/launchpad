@@ -81,6 +81,7 @@
     "@fortawesome/free-brands-svg-icons": "^7.1.0",
     "@fortawesome/free-solid-svg-icons": "^7.1.0",
     "better-sqlite3": "^13.0.0",
+    "globe.gl": "2.46.2",
     "h3": "1.15.11",
     "posthog-js": "^1.298.1",
     "ufo": "^1.6.4"

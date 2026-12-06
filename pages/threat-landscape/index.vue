@@ -7,6 +7,50 @@ const feed = useActivityFeed()
 const facets = useFacets()
 const feedView = ref<{ appendToken: (token: string) => boolean } | null>(null)
 
+// The honeypot in Helsinki: the fixed end of every globe arc. It is not read from the API.
+const GLOBE_TARGET = { lat: 60.17, lon: 24.94 }
+const threatMap = useThreatMap()
+const liveArcTick = ref(0)
+const liveArcs = createLiveArcStore({ onChange: () => { liveArcTick.value += 1 } })
+const unsubscribeBots = feed.onStreamBot(bot => liveArcs.add(bot))
+onBeforeUnmount(() => {
+  unsubscribeBots()
+  liveArcs.dispose()
+})
+const globeArcs = computed(() => {
+  void liveArcTick.value
+  return buildGlobeArcs({
+    now: Date.now(),
+    target: GLOBE_TARGET,
+    points: threatMap.points.value,
+    live: liveArcs.arcs(),
+  })
+})
+const globeLabels = computed(() => ({
+  title: t('threats.globe.title'),
+  caption: t('threats.globe.caption'),
+  empty: t('threats.globe.empty'),
+  unavailable: t('threats.globe.unavailable'),
+  retry: t('threats.state.retry'),
+  webgl: t('threats.globe.webgl'),
+  listTitle: t('threats.globe.listTitle'),
+  none: t('threats.none'),
+}))
+const globeSummary = computed(() => {
+  const summary = summarizeGlobe({
+    now: Date.now(),
+    points: threatMap.points.value,
+    liveArcs: liveArcs.arcs().length,
+    countries: figures.value?.topCountries ?? [],
+  })
+  const countries = summary.topCountries.map(entry => `${entry.key} (${entry.count})`).join(', ')
+  return t('threats.globe.summary', {
+    locations: summary.locations,
+    liveArcs: summary.liveArcs,
+    countries: countries || t('threats.none'),
+  })
+})
+
 const versionLocale = computed(() => (locale.value === 'de' ? 'de' : 'en'))
 
 // A protocol number is shown only through protocolLabel; any other text is bot text.
@@ -148,6 +192,21 @@ const feedUpdated = computed(() => (feed.updatedAt.value
         {{ t('threats.faq.honeypot.question') }}
       </a>
     </header>
+
+    <ThreatGlobe
+      class="mb-10"
+      :state="threatMap.state.value"
+      :arcs="globeArcs"
+      :target="GLOBE_TARGET"
+      :labels="globeLabels"
+      :summary="globeSummary"
+      :countries="figures?.topCountries ?? []"
+      @retry="threatMap.retry"
+    >
+      <template #credit>
+        <ThreatDbIpCredit />
+      </template>
+    </ThreatGlobe>
 
     <div
       class="mb-6 flex flex-wrap items-center gap-2"
