@@ -78,6 +78,28 @@ describe('parseThreatStats', () => {
     expect(parseThreatStats(body)).toBeNull()
   })
 
+  it('accepts the traffic and rate-limit fields that Strix 1.4.0 sends at the top level', () => {
+    const body = sevenDays()
+    body.linkCapacityBitsPerSecond = 1_000_000_000
+    body.peakBitsPerSecond = 52_000_000
+    body.rateLimitedSources = 3
+    body.trafficBasis = 'payload_bytes'
+    expect(parseThreatStats(body)).not.toBeNull()
+  })
+
+  it('accepts the byte totals that Strix 1.4.0 sends inside the totals', () => {
+    const body = sevenDays()
+    body.totals.bytesIn = 1_048_576
+    body.totals.bytesOut = 2_097_152
+    expect(parseThreatStats(body)).not.toBeNull()
+  })
+
+  it('rejects a top-level key that is neither in the contract nor a Strix 1.4.0 field', () => {
+    const body = sevenDays()
+    body.surprise = 1
+    expect(parseThreatStats(body)).toBeNull()
+  })
+
   it('rejects a value that is not an object at all', () => {
     expect(parseThreatStats(null)).toBeNull()
     expect(parseThreatStats('{}')).toBeNull()
