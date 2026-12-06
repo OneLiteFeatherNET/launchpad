@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.48.0](https://github.com/OneLiteFeatherNET/launchpad/compare/onelitefeather.net-v1.47.1...onelitefeather.net-v1.48.0) (2026-12-06)
+
+
+### Features
+
+* **seo:** add official profiles to organization sameAs ([#743](https://github.com/OneLiteFeatherNET/launchpad/issues/743)) ([44125de](https://github.com/OneLiteFeatherNET/launchpad/commit/44125dea02a63b28de2a23bca4963ff260e599b7))
+
+
+### Bug Fixes
+
+* **threats:** accept the traffic and rate-limit fields of the stats api ([#741](https://github.com/OneLiteFeatherNET/launchpad/issues/741)) ([d01abe8](https://github.com/OneLiteFeatherNET/launchpad/commit/d01abe85fe2f8fe57636677bb363c0b900d0a7d1))
+
 ## [1.47.1](https://github.com/OneLiteFeatherNET/launchpad/compare/onelitefeather.net-v1.47.0...onelitefeather.net-v1.47.1) (2026-12-06)
 
 
