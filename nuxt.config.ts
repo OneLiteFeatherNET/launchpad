@@ -108,7 +108,12 @@ export default defineNuxtConfig({
                 'https://opencollective.com/onelitefeather',
                 'https://www.tiktok.com/@onelitefeather.net',
                 'https://www.youtube.com/channel/UCfPUI5tvNVWJeJ-t93fdj0g',
-                'https://www.instagram.com/onelitefeather/'
+                'https://www.instagram.com/onelitefeather/',
+                'https://de.linkedin.com/company/onelitefeather-net',
+                'https://www.youtube.com/@Onelitefeather_Official',
+                'https://linktr.ee/onelitefeather',
+                'https://hangar.papermc.io/OneLiteFeather',
+                'https://discord.me/onelitefeather'
             ]
         })
     },
