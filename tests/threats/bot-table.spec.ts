@@ -101,22 +101,35 @@ describe('BotTable narrow list', () => {
 })
 
 describe('BotTable login names', () => {
-  it('shows the usernames of each address under the label "Logins as"', () => {
-    const wrapper = mountTable()
-    expect(wrapper.findAll('tbody tr').every(row => row.text().includes('Logins as'))).toBe(true)
-    expect(wrapper.text()).toContain('alex')
+  it('shows the usernames of an address under the label "Logins as"', () => {
+    const wrapper = mountTable({ bots: [bot({ usernames: ['alex'] })] })
+    expect(wrapper.find('tbody tr').text()).toContain('Logins as')
+    expect(wrapper.find('tbody tr').text()).toContain('alex')
   })
 
-  it('shows the empty-name marker for an empty username', () => {
+  it('shows no login line in the wide table for an address without usernames', () => {
+    const wrapper = mountTable({ bots: [bot({ usernames: [] })] })
+    expect(wrapper.find('tbody tr').text()).not.toContain('Logins as')
+    expect(wrapper.find('tbody tr').text()).not.toContain('none')
+  })
+
+  it('shows no login line in the narrow list for an address without usernames', () => {
+    const wrapper = mountTable({ bots: [bot({ usernames: [] })] })
+    expect(wrapper.find('ul > li').text()).not.toContain('Logins as')
+    expect(wrapper.find('ul > li').text()).not.toContain('none')
+  })
+
+  it('shows the empty-name marker for a username sent as an empty string', () => {
+    const wrapper = mountTable({ bots: [bot({ usernames: [''] })] })
+    expect(wrapper.find('tbody tr').text()).toContain('Logins as')
+    expect(wrapper.find('tbody tr').text()).toContain('(empty)')
+    expect(wrapper.find('ul > li').text()).toContain('(empty)')
+  })
+
+  it('shows the empty-name marker next to a real username', () => {
     const wrapper = mountTable({ bots: [bot({ usernames: ['', 'alex'] })] })
     expect(wrapper.text()).toContain('(empty)')
     expect(wrapper.text()).toContain('alex')
-  })
-
-  it('shows the none text under the label when an address has no usernames', () => {
-    const wrapper = mountTable({ bots: [bot({ usernames: [] })] })
-    expect(wrapper.find('tbody tr').text()).toContain('Logins as')
-    expect(wrapper.find('tbody tr').text()).toContain('none')
   })
 })
 
