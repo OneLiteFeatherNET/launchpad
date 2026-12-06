@@ -931,6 +931,45 @@
       "unavailable": "Die Werte sind gerade nicht verfügbar.",
       "retry": "Erneut laden",
       "empty": "Keine Werte für diesen Zeitraum."
+    },
+    "faq": {
+      "title": "Häufige Fragen",
+      "honeypot": {
+        "question": "Was ist ein Honeypot?",
+        "answer": "Ein Honeypot ist ein Server, der nur beobachtet. Der Minecraft-Server hinter dieser Seite nimmt Verbindungen an, zeichnet auf, was sie senden, und führt für sie kein Spiel aus."
+      },
+      "rows": {
+        "question": "Was bedeutet eine Zeile?",
+        "answer": "Eine Zeile steht für eine Quell-IP-Adresse. Sie zeigt, wann die Adresse zuletzt gesehen wurde, wie viele Sitzungen sie geöffnet hat und bis zu welcher Stufe sie gekommen ist."
+      },
+      "listed": {
+        "question": "Warum steht eine Adresse hier, und ist das ein Vorwurf?",
+        "answer": "Eine aufgeführte Adresse ist die Quelle eines Scans. Sie ist kein Urteil über die Person oder Organisation dahinter und keine Aussage, dass die Adresse bösartig ist."
+      },
+      "passwords": {
+        "question": "Werden Passwörter gespeichert?",
+        "answer": "Nein. Passwörter werden nicht gespeichert. Bei Anmeldebefehlen wird nur der Befehlsname festgehalten."
+      },
+      "sources": {
+        "question": "Woher stammen Land und AS-Organisation?",
+        "answer": "Land und AS-Organisation stammen aus DB-IP Lite, lizenziert unter CC BY 4.0. Quelle: db-ip.com."
+      },
+      "retention": {
+        "question": "Wie lange werden Daten gespeichert?",
+        "answer": "Ereignisse und Sitzungen werden 365 Tage gespeichert und danach automatisch gelöscht. Bot-Datensätze bleiben erhalten, solange ihnen Sitzungen zugeordnet sind."
+      },
+      "removal": {
+        "question": "Wie wird eine Adresse entfernt?",
+        "answer": "Wenn deine Adresse hier erscheint und du ihre Entfernung wünschst, schreibe an contact{'@'}onelitefeather.net. Die Entfernung löscht die Daten dieser Adresse und schließt sie von künftiger Erfassung aus."
+      },
+      "stages": {
+        "question": "Was bedeuten die Stufen Ping, Anmeldung, Chat oder Befehl und Payload?",
+        "answer": "Die Stufen zeigen, wie weit eine Verbindung kam, von der niedrigsten zur höchsten: Ping (nur der Serverstatus wurde abgefragt), Anmeldung (ein Anmeldeversuch), Chat oder Befehl (Chat-Nachrichten oder Befehle wurden gesendet) und Payload (die Verbindung hat Daten gesendet, die über diese Schritte hinausgehen)."
+      },
+      "version": {
+        "question": "Was bedeutet die Minecraft-Version?",
+        "answer": "Beim Verbinden nennt der Client eine Protokollnummer. Sie entspricht einer Minecraft-Version, zum Beispiel 47 dem Bereich 1.8 bis 1.8.9. Eine unbekannte Nummer wird als Protokoll N angezeigt und nicht geraten."
+      }
     }
   }
 }

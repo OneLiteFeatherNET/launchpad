@@ -931,6 +931,45 @@
       "unavailable": "The values are not available right now.",
       "retry": "Load again",
       "empty": "No values for this period."
+    },
+    "faq": {
+      "title": "Frequently asked questions",
+      "honeypot": {
+        "question": "What is a honeypot?",
+        "answer": "A honeypot is a server that only observes. The Minecraft server behind this page accepts connections, records what they send and runs no game for them."
+      },
+      "rows": {
+        "question": "What does a row mean?",
+        "answer": "A row stands for one source IP address. It shows when the address was last seen, how many sessions it opened and the furthest stage it reached."
+      },
+      "listed": {
+        "question": "Why is an address listed, and is that an accusation?",
+        "answer": "A listed address is the source of a scan. It is not a judgement about the person or organisation behind it, and it is not a verdict that the address is malicious."
+      },
+      "passwords": {
+        "question": "Are passwords stored?",
+        "answer": "No. Passwords are not stored. For login commands, only the command name is recorded."
+      },
+      "sources": {
+        "question": "Where do the country and AS organisation come from?",
+        "answer": "They come from DB-IP Lite, licensed under CC BY 4.0. Source: db-ip.com."
+      },
+      "retention": {
+        "question": "How long is data kept?",
+        "answer": "Events and sessions are kept for 365 days and then deleted automatically. Bot records are kept as long as sessions are linked to them."
+      },
+      "removal": {
+        "question": "How is an address removed?",
+        "answer": "If your address appears here and you want it removed, write to contact{'@'}onelitefeather.net. Removal deletes the data for this address and excludes it from future collection."
+      },
+      "stages": {
+        "question": "What do the stages ping, login, chat or command and payload mean?",
+        "answer": "The stages show how far a connection got, from the lowest to the highest: ping (only the server status was requested), login (a login attempt), chat or command (chat messages or commands were sent) and payload (the connection sent data beyond these steps)."
+      },
+      "version": {
+        "question": "What does the Minecraft version mean?",
+        "answer": "When connecting, the client sends a protocol number. It corresponds to a Minecraft release, for example 47 to 1.8 to 1.8.9. An unknown number is shown as protocol N and is not guessed."
+      }
     }
   }
 }

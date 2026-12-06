@@ -158,6 +158,8 @@ const feedUpdated = computed(() => (feed.updatedAt.value
       <p class="text-body-medium text-on-surface-variant">{{ t('threats.method.defaults') }}</p>
     </section>
 
+    <ThreatFaq />
+
     <div
       class="mb-6 flex flex-wrap items-center gap-2"
       role="group"

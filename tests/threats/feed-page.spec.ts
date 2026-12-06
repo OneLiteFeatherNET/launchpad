@@ -24,6 +24,7 @@ vi.mock('../../layers/base/utils/formatDate', async (importOriginal) => ({
   ...(await importOriginal<typeof import('../../layers/base/utils/formatDate')>()),
   formatInstant: (value: string) => value,
 }))
+vi.mock('../../layers/threats/composables/useFaqSchema', () => ({ useFaqSchema: () => undefined }))
 vi.mock('../../layers/threats/composables/useActivityFeed', () => ({ useActivityFeed: () => fakeFeed() }))
 vi.mock('../../layers/threats/composables/useFacets', () => ({
   useFacets: () => ({
