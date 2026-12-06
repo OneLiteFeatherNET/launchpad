@@ -67,6 +67,9 @@ export interface BotSummary {
   maxStage: BotStage | null
   lastBrand: string | null
   usernames: string[]
+  /** Approximate location, rounded by Strix. Absent or null until Strix sends coordinates. */
+  lat?: number | null
+  lon?: number | null
 }
 
 export interface BotList {
@@ -123,6 +126,9 @@ export interface ActivityItem {
   country: string | null
   asn: number | null
   asOrg: string | null
+  /** Approximate location; absent or null until Strix sends coordinates. */
+  lat?: number | null
+  lon?: number | null
 }
 
 export interface ActivityFeed {
@@ -152,6 +158,22 @@ export interface GroupDocument {
   generatedAt: string
   by: GroupBy
   items: GroupItem[]
+}
+
+/** One point of GET /v1/map?range=24h: a rounded location with its bots and last sighting. */
+export interface ThreatMapPoint {
+  lat: number
+  lon: number
+  bots: number
+  sessions: number
+  lastSeen: string
+}
+
+/** The GET /v1/map document. The range is the only one the contract names. */
+export interface ThreatMap {
+  generatedAt: string
+  range: '24h'
+  points: ThreatMapPoint[]
 }
 
 /**

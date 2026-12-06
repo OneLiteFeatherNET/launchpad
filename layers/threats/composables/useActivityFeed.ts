@@ -28,10 +28,12 @@ export function useActivityFeed() {
   const items = shallowRef<BotSummary[] | null>(null)
   const failed = ref(false)
   const updatedAt = ref<string | null>(null)
+  const botListeners = new Set<(bot: BotSummary) => void>()
 
   const live = useLiveStream({
     streamUrl: activityStreamUrl(apiBase),
     intervalMs: FEED_INTERVAL_MS,
+    onBot: bot => botListeners.forEach(listener => listener(bot)),
     poll: async () => {
       const url = botsUrl(apiBase, {
         sort: 'last_seen',
@@ -82,6 +84,14 @@ export function useActivityFeed() {
     filtered: computed(() => filters.stage !== '' || filters.country !== '' || filters.q !== ''),
     /** True when the newest poll failed and the entries shown are older. */
     stale: computed(() => items.value !== null && failed.value),
+    /**
+     * Subscribes to every bot event of the stream, unfiltered, for the globe. The
+     * stream connection is the feed's own; the returned function removes the listener.
+     */
+    onStreamBot: (listener: (bot: BotSummary) => void) => {
+      botListeners.add(listener)
+      return () => { botListeners.delete(listener) }
+    },
     /** True only while the live stream is connected. */
     live: live.live,
     /** True when the rows are polled because the stream failed or is missing. */

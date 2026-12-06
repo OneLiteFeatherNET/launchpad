@@ -11,8 +11,18 @@ const FIXTURE = join(repoRoot, 'tests/threats/fixtures/bot-coordinates.json')
 const MAP_FIXTURE = join(repoRoot, 'tests/threats/fixtures/map-24h.json')
 
 const ROW_KEYS = [
-  'ip', 'asn', 'asOrg', 'country', 'firstSeen', 'lastSeen', 'sessions',
-  'maxStage', 'lastBrand', 'usernames', 'lat', 'lon',
+  'ip',
+'asn',
+'asOrg',
+'country',
+'firstSeen',
+'lastSeen',
+'sessions',
+  'maxStage',
+'lastBrand',
+'usernames',
+'lat',
+'lon',
 ]
 const ROW_KEYS_WITHOUT_COORDINATES = ROW_KEYS.filter(key => key !== 'lat' && key !== 'lon')
 
@@ -43,7 +53,8 @@ describe('coordinate fixtures', () => {
     for (const row of Object.values(fixture)) {
       for (const key of Object.keys(row!)) expect(ROW_KEYS).toContain(key)
     }
-    expect(Object.keys(fixture.noCoordinateKeys!).sort()).toEqual([...ROW_KEYS_WITHOUT_COORDINATES].sort())
+    const keys = Object.keys(fixture.noCoordinateKeys!).sort()
+    expect(keys).toEqual([...ROW_KEYS_WITHOUT_COORDINATES].sort())
   })
 
   it('uses documentation coordinates only', () => {

@@ -16,8 +16,11 @@ const point = (overrides: Partial<ThreatMapPoint> = {}): ThreatMapPoint => ({
   ...overrides,
 })
 
-const build = (points: ThreatMapPoint[], live: Array<{ lat: number, lon: number, bots: number }> = []) =>
-  buildGlobeArcs({ now: NOW, target: TARGET, points, live })
+type Live = Array<{ lat: number, lon: number, bots: number }>
+const TIME = { now: NOW, target: TARGET }
+const build = (points: ThreatMapPoint[], live: Live = []) => {
+  return buildGlobeArcs({ ...TIME, points, live })
+}
 
 describe('buildGlobeArcs fading', () => {
   it('draws a point seen now at full opacity', () => {
@@ -54,7 +57,10 @@ describe('buildGlobeArcs weight', () => {
 describe('buildGlobeArcs output', () => {
   it('gives each arc exactly the keys lat, lon, weight and opacity', () => {
     const [arc] = build([point()])
-    expect(Object.keys(arc!).sort()).toEqual(['lat', 'lon', 'opacity', 'weight'])
+    expect(Object.keys(arc!).sort()).toEqual(['lat',
+'lon',
+'opacity',
+'weight'])
   })
 
   it('draws no arc for a location equal to the target', () => {
@@ -70,8 +76,10 @@ describe('buildGlobeArcs output', () => {
   })
 
   it('keeps the 200 heaviest arcs when more are due', () => {
-    const points = Array.from({ length: GLOBE_ARC_CAP + 10 }, (_, index) =>
-      point({ lat: index / 10, bots: index + 1 }))
+    const points: ThreatMapPoint[] = []
+    for (let index = 0; index < GLOBE_ARC_CAP + 10; index += 1) {
+      points.push(point({ lat: index / 10, bots: index + 1 }))
+    }
     const arcs = build(points)
     expect(arcs).toHaveLength(GLOBE_ARC_CAP)
     expect(Math.min(...arcs.map(arc => arc.weight))).toBe(11)

@@ -8,9 +8,7 @@ import { repoRoot } from '../helpers/sources'
  * The optional `lat` and `lon` keys of a bot row, a bot detail and an activity
  * item: accepted when absent, null or a pair of numbers; rejected otherwise.
  */
-const fixture = JSON.parse(
-  readFileSync(join(repoRoot, 'tests/threats/fixtures/bot-coordinates.json'), 'utf8'),
-) as Record<string, Record<string, unknown>>
+const fixture = JSON.parse(readFileSync(join(repoRoot, 'tests/threats/fixtures/bot-coordinates.json'), 'utf8'),) as Record<string, Record<string, unknown>>
 
 const withCoordinates = fixture.withCoordinates!
 const nullCoordinates = fixture.nullCoordinates!
