@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.47.0](https://github.com/OneLiteFeatherNET/launchpad/compare/onelitefeather.net-v1.46.1...onelitefeather.net-v1.47.0) (2026-12-06)
+
+
+### Features
+
+* **threats:** lead with the numbers and show login usernames ([#738](https://github.com/OneLiteFeatherNET/launchpad/issues/738)) ([7421e5b](https://github.com/OneLiteFeatherNET/launchpad/commit/7421e5bd41993da4e60846bd01e50aef6aa30683))
+
+
+### Documentation
+
+* **openspec:** propose clarify-threat-landscape ([#736](https://github.com/OneLiteFeatherNET/launchpad/issues/736)) ([e1cc831](https://github.com/OneLiteFeatherNET/launchpad/commit/e1cc831d4baeef7d112334ed562722d72f74af9c))
+
 ## [1.46.1](https://github.com/OneLiteFeatherNET/launchpad/compare/onelitefeather.net-v1.46.0...onelitefeather.net-v1.46.1) (2026-12-06)
 
 
