@@ -55,7 +55,7 @@ function choose(token: string | null) {
           <li v-for="row in section.rows" :key="row.key">
             <M3Button
               variant="text"
-              class="w-full justify-between"
+              class="w-full !justify-between text-left"
               :disabled="row.token === null"
               @click="choose(row.token)"
             >
