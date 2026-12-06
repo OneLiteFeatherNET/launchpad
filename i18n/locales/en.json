@@ -767,7 +767,8 @@
       "freshness": "Figures as of {time}",
       "totalsTitle": "Totals",
       "rankingsTitle": "Rankings",
-      "openBots": "Open the bot list"
+      "openBots": "Open the bot list",
+      "openGroups": "Networks and countries"
     },
     "method": {
       "title": "How to read these figures",
@@ -838,7 +839,21 @@
       "sortLastSeen": "Last seen",
       "sortFirstSeen": "First seen",
       "empty": "No bot matches these filters.",
-      "loadMore": "Load more"
+      "loadMore": "Load more",
+      "openGroups": "Networks and countries",
+      "allNetworks": "All networks",
+      "asnFilter": "Network: AS {asn}"
+    },
+    "query": {
+      "help": "Filter with key:value tokens, for example country:NL asn:33915 stage:payload version:1.8. Other text searches addresses and usernames.",
+      "remove": "Remove filter",
+      "errors": {
+        "unknownKey": "Unknown filter",
+        "malformedValue": "Invalid value",
+        "unknownVersion": "Unknown Minecraft version",
+        "repeatedKey": "Filter given twice",
+        "unterminatedQuote": "Missing closing quote"
+      }
     },
     "columns": {
       "ip": "Address",
@@ -851,6 +866,25 @@
       "brand": "Client brand",
       "usernames": "Usernames",
       "open": "details"
+    },
+    "groups": {
+      "by": "Group by",
+      "asn": "AS",
+      "country": "Country",
+      "group": "Group",
+      "bots": "Bots",
+      "unknown": "unknown",
+      "expand": "Show bots",
+      "noBots": "No bot is recorded in this group.",
+      "showAll": "Show all bots in this group",
+      "truncated": "Only the first {count} groups are shown.",
+      "generatedAt": "As of",
+      "title": "Networks and countries",
+      "description": "The networks and countries the honeypot's bots come from, with their bot and session counts.",
+      "verdict": "A listed network is the source of scans, not a judgement about the organisation behind it. The counts cover every address the honeypot saw, as of the time shown below.",
+      "sort": "Sort by",
+      "sortBots": "Bots",
+      "unknownNote": "This group cannot be filtered in the list; the list shows all bots."
     },
     "time": {
       "justNow": "just now"
@@ -874,12 +908,68 @@
       "startedAt": "Started",
       "command": "Command",
       "text": "Text",
-      "payloadKind": "Payload kind"
+      "payloadKind": "Payload kind",
+      "version": "Protocol version"
     },
     "credit": {
       "lead": "Country and AS data by",
       "provider": "DB-IP",
       "license": "Licensed under CC BY 4.0."
+    },
+    "live": {
+      "label": "Live",
+      "polling": "Updates are checked every minute."
+    },
+    "facets": {
+      "title": "Networks, countries, versions and stages",
+      "description": "Click a value to add it to the search as a filter.",
+      "country": "Countries",
+      "asn": "Networks",
+      "protocol": "Protocol versions",
+      "stage": "Furthest stage",
+      "loading": "Loading …",
+      "unavailable": "The values are not available right now.",
+      "retry": "Load again",
+      "empty": "No values for this period."
+    },
+    "faq": {
+      "title": "Frequently asked questions",
+      "honeypot": {
+        "question": "What is a honeypot?",
+        "answer": "A honeypot is a server that only observes. The Minecraft server behind this page accepts connections, records what they send and runs no game for them."
+      },
+      "rows": {
+        "question": "What does a row mean?",
+        "answer": "A row stands for one source IP address. It shows when the address was last seen, how many sessions it opened and the furthest stage it reached."
+      },
+      "listed": {
+        "question": "Why is an address listed, and is that an accusation?",
+        "answer": "A listed address is the source of a scan. It is not a judgement about the person or organisation behind it, and it is not a verdict that the address is malicious."
+      },
+      "passwords": {
+        "question": "Are passwords stored?",
+        "answer": "No. Passwords are not stored. For login commands, only the command name is recorded."
+      },
+      "sources": {
+        "question": "Where do the country and AS organisation come from?",
+        "answer": "They come from DB-IP Lite, licensed under CC BY 4.0. Source: db-ip.com."
+      },
+      "retention": {
+        "question": "How long is data kept?",
+        "answer": "Events and sessions are kept for 365 days and then deleted automatically. Bot records are kept as long as sessions are linked to them."
+      },
+      "removal": {
+        "question": "How is an address removed?",
+        "answer": "If your address appears here and you want it removed, write to contact{'@'}onelitefeather.net. Removal deletes the data for this address and excludes it from future collection."
+      },
+      "stages": {
+        "question": "What do the stages ping, login, chat or command and payload mean?",
+        "answer": "The stages show how far a connection got, from the lowest to the highest: ping (only the server status was requested), login (a login attempt), chat or command (chat messages or commands were sent) and payload (the connection sent data beyond these steps)."
+      },
+      "version": {
+        "question": "What does the Minecraft version mean?",
+        "answer": "When connecting, the client sends a protocol number. It corresponds to a Minecraft release, for example 47 to 1.8 to 1.8.9. An unknown number is shown as protocol N and is not guessed."
+      }
     }
   }
 }

@@ -1,4 +1,4 @@
-import type { BotSort, BotStage, EventKind, ThreatRange } from '../types'
+import type { BotSort, BotStage, EventKind, GroupBy, GroupSort, ThreatRange } from '../types'
 import { isIpAddress } from './ipAddress'
 
 // Values of the Strix contract and the shape checks shared by every guard.
@@ -14,6 +14,12 @@ export const BOT_STAGES: readonly BotStage[] = ['ping',
 'login',
 'chat_or_command',
 'payload']
+export const GROUP_BYS: readonly GroupBy[] = ['asn',
+'country',
+'protocol']
+export const GROUP_SORTS: readonly GroupSort[] = ['bots',
+'sessions',
+'last_seen']
 export const EVENT_KINDS: readonly EventKind[] = [
   'handshake',
   'login',
@@ -30,6 +36,9 @@ export const MAX_RECENT_SESSIONS = 20
 export const MAX_RANKING_ENTRIES = 10
 export const MAX_EVENTS_PER_SESSION = 200
 export const MAX_BOTS_PER_PAGE = 100
+/** Groups per document and bots per group expansion, as the groups contract states. */
+export const MAX_GROUPS = 50
+export const MAX_GROUP_BOTS = 20
 
 export type Plain = Record<string, unknown>
 

@@ -99,4 +99,20 @@ describe('createBotListController', () => {
     await slow
     expect(list.state().rows.map(r => r.ip)).toEqual(['198.51.100.9'])
   })
+
+  it('applies a patch to the rows shown, without a request', async () => {
+    const source = scripted([{ kind: 'success', value: page(['203.0.113.1'], null) }])
+    const list = createBotListController(source.load)
+    await list.reset(QUERY)
+    list.patch(rows => [row('198.51.100.9'), ...rows])
+    expect(list.state().rows.map(r => r.ip)).toEqual(['198.51.100.9', '203.0.113.1'])
+    expect(source.calls).toHaveLength(1)
+  })
+
+  it('ignores a patch while the list is loading', () => {
+    const source = scripted([])
+    const list = createBotListController(source.load)
+    list.patch(rows => [row('198.51.100.9'), ...rows])
+    expect(list.state().rows).toEqual([])
+  })
 })

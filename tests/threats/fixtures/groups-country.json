@@ -1,0 +1,42 @@
+{
+  "generatedAt": "2026-12-05T12:00:00Z",
+  "by": "country",
+  "items": [
+    {
+      "key": "DE",
+      "asn": null,
+      "asOrg": null,
+      "country": "DE",
+      "protocolVersion": null,
+      "bots": 3,
+      "sessions": 5,
+      "firstSeen": "2026-12-05T10:02:00Z",
+      "lastSeen": "2026-12-05T11:57:02Z",
+      "maxStage": "ping"
+    },
+    {
+      "key": "US",
+      "asn": null,
+      "asOrg": null,
+      "country": "US",
+      "protocolVersion": null,
+      "bots": 2,
+      "sessions": 14,
+      "firstSeen": "2026-12-05T09:10:00Z",
+      "lastSeen": "2026-12-05T11:54:45Z",
+      "maxStage": "login"
+    },
+    {
+      "key": "NL",
+      "asn": null,
+      "asOrg": null,
+      "country": "NL",
+      "protocolVersion": null,
+      "bots": 1,
+      "sessions": 1,
+      "firstSeen": "2026-12-05T11:40:00Z",
+      "lastSeen": "2026-12-05T11:40:01Z",
+      "maxStage": "payload"
+    }
+  ]
+}

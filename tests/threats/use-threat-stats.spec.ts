@@ -35,11 +35,11 @@ describe('threat composables fetch in the browser only', () => {
   })
 
   it('the activity feed requests the overview size, not the bot list page size', () => {
-    expect(source('useActivityFeed.ts')).toMatch(/activityUrl\(apiBase, FEED_SIZE\)/)
+    expect(source('useActivityFeed.ts')).toMatch(/botsUrl\(apiBase, \{\s*sort: 'last_seen',[\s\S]*?limit: FEED_SIZE,?\s*\}\)/)
   })
 
-  it('the activity feed is the only composable that polls', () => {
-    expect(source('useActivityFeed.ts')).toMatch(/createPolling\(/)
-    expect(source('useThreatStats.ts')).not.toMatch(/createPolling\(/)
+  it('the live rows poll through the live stream, and the statistics do not poll', () => {
+    expect(source('useActivityFeed.ts')).toMatch(/useLiveStream\(/)
+    expect(source('useThreatStats.ts')).not.toMatch(/createPolling\(|useLiveStream\(/)
   })
 })

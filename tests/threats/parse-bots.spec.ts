@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { parseActivityFeed, parseBotDetail, parseBotList } from '../../layers/threats/utils/parseBots'
+import { parseActivityFeed, parseBotDetail, parseBotExpansion, parseBotList, parseBotSummary } from '../../layers/threats/utils/parseBots'
 import { repoRoot } from '../helpers/sources'
 
 // The fixtures are untyped JSON on purpose: the tests change single fields to break the contract.
@@ -87,5 +87,53 @@ describe('parseBotList, parseBotDetail and parseActivityFeed', () => {
 
   it('rejects a list whose items are not an array', () => {
     expect(parseBotList({ generatedAt: 'x', items: null, nextCursor: null })).toBeNull()
+  })
+})
+
+describe('parseBotExpansion', () => {
+  it.each(['bots-asn.json', 'bots-country.json'])('accepts %s as an expansion', (name) => {
+    expect(parseBotExpansion(load(name))).not.toBeNull()
+  })
+
+  it('accepts exactly twenty bots in an expansion', () => {
+    const body = load('bots-asn.json')
+    const bot = body.items[0]
+    body.items = Array.from({ length: 20 }, () => structuredClone(bot))
+    expect(parseBotExpansion(body)).not.toBeNull()
+  })
+
+  it('rejects more than twenty bots in an expansion', () => {
+    const body = load('bots-asn.json')
+    const bot = body.items[0]
+    body.items = Array.from({ length: 21 }, () => structuredClone(bot))
+    expect(parseBotExpansion(body)).toBeNull()
+  })
+
+  it('rejects an asn that is a string rather than a number or null', () => {
+    const body = load('bots-asn.json')
+    body.items[0].asn = '64496'
+    expect(parseBotExpansion(body)).toBeNull()
+    expect(parseBotList(body)).toBeNull()
+  })
+})
+
+describe('parseBotSummary', () => {
+  it('accepts one bot row of the list contract', () => {
+    const row = load('bots-asn.json').items[0]
+    expect(parseBotSummary(row)).toEqual(row)
+  })
+
+  it('rejects a row with an extra key, as a stream event must not carry more than a row', () => {
+    const row = { ...load('bots-asn.json').items[0], generatedAt: '2026-12-05T12:00:00Z' }
+    expect(parseBotSummary(row)).toBeNull()
+  })
+
+  it('rejects an address that is not an IP address', () => {
+    const row = { ...load('bots-asn.json').items[0], ip: 'not-an-address' }
+    expect(parseBotSummary(row)).toBeNull()
+  })
+
+  it('rejects a list where one bot is expected', () => {
+    expect(parseBotSummary(load('bots-asn.json'))).toBeNull()
   })
 })

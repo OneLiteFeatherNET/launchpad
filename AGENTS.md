@@ -249,6 +249,9 @@ steered by response headers alone:
   (`layers/threats`, `pages/threat-landscape/`) request the Strix API after mount,
   so the cached HTML carries no figure, address or bot text. Bot-supplied text is
   rendered only through `BotText`, and `v-html` is an error in those paths.
+  The groups page fetches its groups in the browser too, and a `route.query`
+  read in those pages is allowed only inside `onMounted`, where the bot list and
+  the groups page apply their `asn` and `country` filters.
 - **A cached page is shared by everyone who requests that path.** No render
   may read `route.query`, cookies or request headers
   (`tests/architecture/request-independent-render.spec.ts`), and cacheable

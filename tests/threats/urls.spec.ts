@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { FEED_SIZE, activityUrl, botDetailPath, botUrl, botsUrl, statsUrl } from '../../layers/threats/utils/urls'
+import { FEED_SIZE, activityStreamUrl, activityUrl, botDetailPath, botUrl, botsUrl, statsUrl } from '../../layers/threats/utils/urls'
 
 const BASE = 'https://api-lanius.onelitefeather.net'
 
@@ -89,5 +89,15 @@ describe('botDetailPath', () => {
 
   it('returns null for a value that is not an address', () => {
     expect(botDetailPath('en', '<img src=x>')).toBeNull()
+  })
+})
+
+describe('activityStreamUrl', () => {
+  it('builds the stream URL from the base, without any filter', () => {
+    expect(activityStreamUrl(BASE)).toBe(`${BASE}/v1/activity/stream`)
+  })
+
+  it('removes a trailing slash from the configured base', () => {
+    expect(activityStreamUrl(`${BASE}/`)).toBe(`${BASE}/v1/activity/stream`)
   })
 })

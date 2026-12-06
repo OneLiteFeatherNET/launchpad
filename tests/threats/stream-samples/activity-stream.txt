@@ -1,0 +1,12 @@
+retry: 3000
+
+id: 1796515993730
+event: bot
+data: {"ip":"192.0.2.44","asn":64496,"asOrg":"Example Network 64496","country":"DE","firstSeen":"2026-12-05T19:49:13Z","lastSeen":"2026-12-06T00:49:37Z","sessions":31,"maxStage":"ping","lastBrand":null,"usernames":[]}
+
+: ping
+
+id: 1796515998120
+event: bot
+data: {"ip":"198.51.100.7","asn":64497,"asOrg":"Example Transit 64497","country":"US","firstSeen":"2026-12-05T20:02:10Z","lastSeen":"2026-12-06T00:49:58Z","sessions":2,"maxStage":"login","lastBrand":"vanilla","usernames":["example-user"]}
+

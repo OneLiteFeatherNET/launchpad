@@ -1,0 +1,85 @@
+import { readFileSync } from 'node:fs'
+import { join } from 'node:path'
+import { describe, expect, it } from 'vitest'
+import { THREAT_FAQ } from '../../layers/threats/utils/faq'
+import { repoRoot } from '../helpers/sources'
+
+type Messages = Record<string, unknown>
+
+function messages(code: 'de' | 'en'): Messages {
+  return JSON.parse(readFileSync(join(repoRoot, `i18n/locales/${code}.json`), 'utf8'))
+}
+
+function lookup(dict: Messages, key: string): string {
+  const value = key.split('.').reduce<unknown>(
+    (node, part) => (node && typeof node === 'object' ? (node as Messages)[part] : undefined),
+    dict,
+  )
+  return typeof value === 'string' ? value : ''
+}
+
+const REQUIRED_QUESTIONS = [
+  'threats.faq.honeypot.question',
+  'threats.faq.rows.question',
+  'threats.faq.listed.question',
+  'threats.faq.passwords.question',
+  'threats.faq.sources.question',
+  'threats.faq.retention.question',
+  'threats.faq.removal.question',
+  'threats.faq.stages.question',
+  'threats.faq.version.question',
+]
+
+/** vue-i18n writes an at-sign as {'@'}; t() returns the plain character. */
+const renderMessage = (raw: string): string => raw.replace(/\{'@'\}/g, '@')
+
+const CONTACT = 'contact@onelitefeather.net'
+
+function answerKeyOf(questionKey: string): string {
+  const entry = THREAT_FAQ.find(item => item.questionKey === questionKey)
+  if (!entry) throw new Error(`no FAQ entry for ${questionKey}`)
+  return entry.answerKey
+}
+
+describe('threat FAQ: coverage', () => {
+  it('lists every required question of the threat-faq spec', () => {
+    const keys = THREAT_FAQ.map(item => item.questionKey)
+    expect(keys).toEqual(expect.arrayContaining(REQUIRED_QUESTIONS))
+  })
+
+  it('lists each question once', () => {
+    const keys = THREAT_FAQ.map(item => item.questionKey)
+    expect(new Set(keys).size).toBe(keys.length)
+  })
+
+  it.each(['de', 'en'] as const)('%s: every question has text', (code) => {
+    const dict = messages(code)
+    for (const item of THREAT_FAQ) {
+      expect(lookup(dict, item.questionKey), item.questionKey).not.toBe('')
+    }
+  })
+
+  it.each(['de', 'en'] as const)('%s: every question has an answer', (code) => {
+    const dict = messages(code)
+    for (const item of THREAT_FAQ) {
+      expect(lookup(dict, item.answerKey), item.answerKey).not.toBe('')
+    }
+  })
+})
+
+describe('threat FAQ: answers the notice must agree on', () => {
+  it.each(['de', 'en'] as const)('%s: the passwords answer says passwords are not stored', (code) => {
+    const answer = lookup(messages(code), answerKeyOf('threats.faq.passwords.question'))
+    expect(answer).toMatch(code === 'de' ? /nicht gespeichert/ : /not stored/)
+  })
+
+  it.each(['de', 'en'] as const)('%s: the retention answer says 365 days', (code) => {
+    const answer = lookup(messages(code), answerKeyOf('threats.faq.retention.question'))
+    expect(answer).toMatch(code === 'de' ? /365 Tage/ : /365 days/)
+  })
+
+  it.each(['de', 'en'] as const)('%s: the removal answer names the contact address', (code) => {
+    const answer = renderMessage(lookup(messages(code), answerKeyOf('threats.faq.removal.question')))
+    expect(answer).toContain(CONTACT)
+  })
+})

@@ -1,0 +1,42 @@
+{
+  "generatedAt": "2026-12-05T12:00:00Z",
+  "items": [
+    {
+      "ip": "192.0.2.10",
+      "asn": 64496,
+      "asOrg": "Example Network 64496",
+      "country": "DE",
+      "firstSeen": "2026-12-05T10:02:00Z",
+      "lastSeen": "2026-12-05T11:57:02Z",
+      "sessions": 2,
+      "maxStage": "chat_or_command",
+      "lastBrand": "vanilla",
+      "usernames": ["example-user-1"]
+    },
+    {
+      "ip": "192.0.2.11",
+      "asn": 64496,
+      "asOrg": "Example Network 64496",
+      "country": "DE",
+      "firstSeen": "2026-12-05T10:30:00Z",
+      "lastSeen": "2026-12-05T10:31:00Z",
+      "sessions": 1,
+      "maxStage": "ping",
+      "lastBrand": null,
+      "usernames": []
+    },
+    {
+      "ip": "2001:db8::10",
+      "asn": 64496,
+      "asOrg": "Example Network 64496",
+      "country": "DE",
+      "firstSeen": "2026-12-05T10:05:00Z",
+      "lastSeen": "2026-12-05T10:05:01Z",
+      "sessions": 1,
+      "maxStage": "login",
+      "lastBrand": null,
+      "usernames": ["example-user-2", "example-user-3"]
+    }
+  ],
+  "nextCursor": null
+}

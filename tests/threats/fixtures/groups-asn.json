@@ -1,0 +1,42 @@
+{
+  "generatedAt": "2026-12-05T12:00:00Z",
+  "by": "asn",
+  "items": [
+    {
+      "key": "64496",
+      "asn": 64496,
+      "asOrg": "Example Network 64496",
+      "country": null,
+      "protocolVersion": null,
+      "bots": 3,
+      "sessions": 4,
+      "firstSeen": "2026-12-05T10:02:00Z",
+      "lastSeen": "2026-12-05T11:57:02Z",
+      "maxStage": "ping"
+    },
+    {
+      "key": "64497",
+      "asn": 64497,
+      "asOrg": "Example Network 64497",
+      "country": null,
+      "protocolVersion": null,
+      "bots": 2,
+      "sessions": 12,
+      "firstSeen": "2026-12-05T09:10:00Z",
+      "lastSeen": "2026-12-05T11:54:45Z",
+      "maxStage": "login"
+    },
+    {
+      "key": "64498",
+      "asn": 64498,
+      "asOrg": "Example Network 64498",
+      "country": null,
+      "protocolVersion": null,
+      "bots": 1,
+      "sessions": 1,
+      "firstSeen": "2026-12-05T11:40:00Z",
+      "lastSeen": "2026-12-05T11:40:01Z",
+      "maxStage": "payload"
+    }
+  ]
+}

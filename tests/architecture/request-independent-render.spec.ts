@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { join } from 'node:path'
+import { blankCalls } from '../helpers/onMounted'
 import { collectSourceFiles, relativeToRepo, repoRoot } from '../helpers/sources'
 
 /**
@@ -42,6 +43,18 @@ const files = [
   ...collectSourceFiles(APP_DIRS, ['.vue', '.ts']), ...APP_FILES.map(file => join(repoRoot, file)),
 ]
 
+/**
+ * The threat pages may read the query after mount, for the bot list and the
+ * groups filter (design D5). Inside them only the query reads are excused, and
+ * only inside an `onMounted` call; every other check applies unchanged.
+ */
+const THREAT_PATH = /^(layers\/threats\/|pages\/threat-landscape\/)/
+const QUERY_LABELS = new Set([
+  'route.query',
+  'useRoute().query',
+  '$route.query',
+])
+
 describe('cached renders do not depend on the request', () => {
   it('finds the app sources', () => {
     // Guards against a path typo turning this into a test of nothing.
@@ -52,8 +65,11 @@ describe('cached renders do not depend on the request', () => {
     const violations: string[] = []
     for (const file of files) {
       const source = readFileSync(file, 'utf8')
+      const relative = relativeToRepo(file)
+      const afterMount = THREAT_PATH.test(relative) ? blankCalls(source, 'onMounted') : source
       for (const [pattern, label] of FORBIDDEN) {
-        if (pattern.test(source)) violations.push(`${relativeToRepo(file)}: ${label}`)
+        const subject = QUERY_LABELS.has(label) ? afterMount : source
+        if (pattern.test(subject)) violations.push(`${relative}: ${label}`)
       }
     }
     expect(violations).toEqual([])

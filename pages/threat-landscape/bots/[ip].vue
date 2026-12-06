@@ -5,6 +5,18 @@ const address = computed(() => String(route.params.ip ?? ''))
 const detail = useBotDetail(address)
 const now = ref(0)
 
+const versionLocale = computed(() => (locale.value === 'de' ? 'de' : 'en'))
+
+// A protocol number is shown only through protocolLabel; any other text is bot text.
+const versionText = (raw: string | null) => {
+  if (raw === null) return null
+  return /^-?\d+$/.test(raw) ? protocolLabel(Number(raw), versionLocale.value) : raw
+}
+
+const timelineSessions = computed(() => (detail.state.value.kind === 'ready'
+  ? detail.state.value.bot.recentSessions
+  : []).map(session => ({ ...session, version: versionText(session.protocolVersion) })))
+
 // One page per address. The HTML carries no address (the data is fetched in the
 // browser), and the page itself is kept out of search results.
 usePageSeo({
@@ -56,6 +68,7 @@ const timelineLabels = computed(() => ({
   command: t('threats.detail.command'),
   text: t('threats.detail.text'),
   payloadKind: t('threats.detail.payloadKind'),
+  version: t('threats.detail.version'),
   noSessions: t('threats.detail.noSessions'),
   noEvents: t('threats.detail.noEvents'),
   startedAt: t('threats.detail.startedAt'),
@@ -108,7 +121,7 @@ const timelineLabels = computed(() => ({
         </h2>
         <p class="text-body-medium text-on-surface-variant">{{ t('threats.detail.recentNote') }}</p>
         <BotTimeline
-          :sessions="detail.state.value.bot.recentSessions"
+          :sessions="timelineSessions"
           :locale="locale"
           :stage-labels="stageLabels"
           :event-labels="eventLabels"

@@ -45,6 +45,8 @@ const BUTTON_EXCEPTIONS: Record<string, string> = {
     'slide dots of the sponsor carousel; like the home carousel\'s, no MD3 counterpart',
   'layers/navigation/components/LanguageSelector.vue':
     'menu trigger among the navigation links; shares their look (NAV_ITEM_DESKTOP), not a button\'s',
+  'layers/threats/components/BotSortHeader.vue':
+    'sort control inside a table header; a text button that takes the column\'s look, MD3 has no table-header sort control',
 }
 
 function checkedFiles(): string[] {
