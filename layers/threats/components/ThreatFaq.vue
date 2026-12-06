@@ -2,7 +2,6 @@
 import { THREAT_FAQ } from '../utils/faq'
 
 const { t } = useI18n()
-useFaqSchema()
 </script>
 
 <template>

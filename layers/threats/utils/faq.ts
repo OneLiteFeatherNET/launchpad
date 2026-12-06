@@ -1,7 +1,8 @@
 /**
  * The questions the overview answers, in reading order. Keys only: the copy
- * lives in i18n/locales, and ThreatFaq (visible) and faqSchema (FAQPage data)
- * both read these keys, so the two cannot drift apart.
+ * lives in i18n/locales. No FAQPage markup: Google retired FAQ rich results
+ * (tests/seo/retired-rich-results.spec.ts), so the visible disclosures are the
+ * whole FAQ.
  */
 
 export interface ThreatFaqEntry {

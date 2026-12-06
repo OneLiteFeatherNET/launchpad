@@ -9,15 +9,6 @@ import { collectSourceFiles, relativeToRepo, repoRoot } from '../helpers/sources
 
 const FAQ_PAGE_LITERAL = /['"]FAQPage['"]/
 
-/**
- * The one exception: the threat overview's FAQ (openspec add-threat-grouping,
- * design D9). Its FAQPage node has its own @id and links to the WebPage by
- * `#webpage`, so it adds no page node beside the WebPage. The maintainer
- * decides whether D9 keeps it; drop this entry together with the schema file
- * if not.
- */
-const ALLOWED_FAQ_PAGE_SOURCES = ['layers/threats/utils/faqSchema.ts']
-
 const sourceFiles = [
   ...collectSourceFiles(
     [
@@ -39,17 +30,10 @@ describe('retired FAQPage markup', () => {
     expect(sourceFiles.length).toBeGreaterThan(0)
   })
 
-  it('registers no FAQPage in any source file outside the threat FAQ', () => {
+  it('registers no FAQPage in any source file', () => {
     const offenders = sourceFiles
       .filter((file) => FAQ_PAGE_LITERAL.test(readFileSync(file, 'utf8')))
       .map(relativeToRepo)
-      .filter((file) => !ALLOWED_FAQ_PAGE_SOURCES.includes(file))
     expect(offenders).toEqual([])
-  })
-
-  it('the threat FAQ exception still names a file that registers a FAQPage', () => {
-    for (const file of ALLOWED_FAQ_PAGE_SOURCES) {
-      expect(FAQ_PAGE_LITERAL.test(readFileSync(`${repoRoot}/${file}`, 'utf8')), file).toBe(true)
-    }
   })
 })
