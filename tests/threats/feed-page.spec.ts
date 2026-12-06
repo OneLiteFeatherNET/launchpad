@@ -109,9 +109,25 @@ describe('overview feed', () => {
     expect(wrapper.find('a[href="/en/threat-landscape/groups"]').exists()).toBe(true)
   })
 
-  it('keeps the explanation and the method text', () => {
+  it('no longer repeats a reading guide above the FAQ', () => {
     const wrapper = setup()
-    expect(wrapper.text()).toContain('threats.method.title')
-    expect(wrapper.text()).toContain('threats.method.verdict')
+    expect(wrapper.text()).not.toContain('threats.method.title')
+    expect(wrapper.text()).not.toContain('threats.method.verdict')
+  })
+
+
+})
+
+describe('feed description copy', () => {
+  const feedDescription = (code: 'de' | 'en') => {
+    const dict = JSON.parse(readFileSync(join(repoRoot, `i18n/locales/${code}.json`), 'utf8'))
+    return String(dict.threats.feed.description)
+  }
+
+  it.each(['de', 'en'] as const)('%s: says the feed is live and polls only as the fallback', (code) => {
+    const text = feedDescription(code)
+    expect(text).not.toMatch(code === 'de' ? /jede Minute/ : /every minute/)
+    expect(text).toMatch(/live/)
+    expect(text).toMatch(code === 'de' ? /alle 60 Sekunden/ : /60 seconds/)
   })
 })

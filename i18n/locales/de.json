@@ -770,15 +770,6 @@
       "openBots": "Zur Bot-Liste",
       "openGroups": "Netze und Länder"
     },
-    "method": {
-      "title": "So liest du die Zahlen",
-      "honeypot": "Ein Honeypot ist ein Server, der nur beobachtet. Der Minecraft-Server hinter dieser Seite nimmt Verbindungen an, zeichnet auf, was sie senden, und führt für sie kein Spiel aus.",
-      "scope": "Die Zahlen beschreiben nur, was eine Serveradresse empfängt. Sie sind weder eine Zählung aller Angriffe im Internet noch vollständig.",
-      "passwords": "Passwörter werden nie gespeichert. Bei Anmeldeversuchen bleibt nur der Befehlsname erhalten, Textauszüge werden auf 256 Zeichen gekürzt.",
-      "verdict": "Eine aufgeführte Adresse ist die Quelle eines Scans. Sie ist kein Urteil über die Person oder Organisation dahinter und keine Aussage, dass die Adresse bösartig ist.",
-      "limits": "Ausfälle, Ratenbegrenzungen und das siebentägige Log-Fenster können Lücken lassen. Land- und AS-Daten stammen aus einer Datenbank, nicht vom Inhaber der Adresse.",
-      "defaults": "Der Standardzeitraum ist 7 Tage. Zahlen und Feed lädt dein Browser; der Feed aktualisiert sich, solange diese Seite geöffnet ist."
-    },
     "state": {
       "loading": "Wird geladen …",
       "unavailable": "Die Zahlen sind im Moment nicht verfügbar. An ihrer Stelle wird kein Wert angezeigt. Bitte versuche es gleich noch einmal.",
@@ -815,7 +806,7 @@
     },
     "feed": {
       "title": "Live-Aktivität",
-      "description": "Die neuesten Sitzungen aller Bots, jede Minute aktualisiert, solange diese Seite sichtbar ist. Jede Adresse führt zu ihrem Bot.",
+      "description": "Die neuesten Sitzungen aller Bots. Neue Aktivität erscheint live, solange diese Seite geöffnet ist; ohne Live-Verbindung wird alle 60 Sekunden abgefragt. Jede Adresse führt zu ihrem Bot.",
       "loading": "Die neuesten Sitzungen werden geladen …",
       "stale": "Die letzte Aktualisierung ist fehlgeschlagen. Die Einträge stammen aus der letzten erfolgreichen Aktualisierung.",
       "empty": "Bisher sind keine Sitzungen erfasst.",
@@ -948,11 +939,19 @@
       },
       "passwords": {
         "question": "Werden Passwörter gespeichert?",
-        "answer": "Nein. Passwörter werden nicht gespeichert. Bei Anmeldebefehlen wird nur der Befehlsname festgehalten."
+        "answer": "Nein. Passwörter werden nicht gespeichert. Bei Anmeldebefehlen wird nur der Befehlsname festgehalten, Textauszüge werden auf 256 Zeichen gekürzt."
       },
       "sources": {
         "question": "Woher stammen Land und AS-Organisation?",
-        "answer": "Land und AS-Organisation stammen aus DB-IP Lite, lizenziert unter CC BY 4.0. Quelle: db-ip.com."
+        "answer": "Land und AS-Organisation stammen aus DB-IP Lite, lizenziert unter CC BY 4.0. Quelle: db-ip.com. Die Angaben stammen aus einer Datenbank, nicht vom Inhaber der Adresse."
+      },
+      "scope": {
+        "question": "Erfassen die Zahlen alle Angriffe?",
+        "answer": "Nein. Die Zahlen beschreiben nur, was eine Serveradresse empfängt. Sie sind weder eine Zählung aller Angriffe im Internet noch vollständig: Ausfälle, Ratenbegrenzungen und das siebentägige Log-Fenster können Lücken lassen."
+      },
+      "loading": {
+        "question": "Woher kommen die Zahlen, und welcher Zeitraum wird gezeigt?",
+        "answer": "Der Standardzeitraum ist 7 Tage. Zahlen und Feed lädt dein Browser; der Feed aktualisiert sich live, solange diese Seite geöffnet ist."
       },
       "retention": {
         "question": "Wie lange werden Daten gespeichert?",
