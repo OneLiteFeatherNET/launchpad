@@ -21,14 +21,40 @@ export interface ProtocolVersion {
 
 export const VERSIONS: readonly ProtocolVersion[] = [
   { protocol: 3, range: '1.7-1.7.1', releases: ['1.7', '1.7.1'] },
-  { protocol: 4, range: '1.7.2-1.7.5', releases: ['1.7.2', '1.7.3', '1.7.4', '1.7.5'] },
-  { protocol: 5, range: '1.7.6-1.7.10', releases: ['1.7.6', '1.7.7', '1.7.8', '1.7.9', '1.7.10'] },
-  { protocol: 47, range: '1.8-1.8.9', releases: ['1.8', '1.8.1', '1.8.2', '1.8.3', '1.8.4', '1.8.5', '1.8.6', '1.8.7', '1.8.8', '1.8.9'] },
+  {
+ protocol: 4, range: '1.7.2-1.7.5', releases: ['1.7.2',
+'1.7.3',
+'1.7.4',
+'1.7.5']
+},
+  {
+ protocol: 5, range: '1.7.6-1.7.10', releases: ['1.7.6',
+'1.7.7',
+'1.7.8',
+'1.7.9',
+'1.7.10']
+},
+  {
+ protocol: 47, range: '1.8-1.8.9', releases: ['1.8',
+'1.8.1',
+'1.8.2',
+'1.8.3',
+'1.8.4',
+'1.8.5',
+'1.8.6',
+'1.8.7',
+'1.8.8',
+'1.8.9']
+},
   { protocol: 107, range: '1.9', releases: ['1.9'] },
   { protocol: 108, range: '1.9.1', releases: ['1.9.1'] },
   { protocol: 109, range: '1.9.2', releases: ['1.9.2'] },
   { protocol: 110, range: '1.9.3-1.9.4', releases: ['1.9.3', '1.9.4'] },
-  { protocol: 210, range: '1.10-1.10.2', releases: ['1.10', '1.10.1', '1.10.2'] },
+  {
+ protocol: 210, range: '1.10-1.10.2', releases: ['1.10',
+'1.10.1',
+'1.10.2']
+},
   { protocol: 315, range: '1.11', releases: ['1.11'] },
   { protocol: 316, range: '1.11.1-1.11.2', releases: ['1.11.1', '1.11.2'] },
   { protocol: 335, range: '1.12', releases: ['1.12'] },
@@ -70,7 +96,11 @@ export const VERSIONS: readonly ProtocolVersion[] = [
   { protocol: 772, range: '1.21.7-1.21.8', releases: ['1.21.7', '1.21.8'] },
   { protocol: 773, range: '1.21.9-1.21.10', releases: ['1.21.9', '1.21.10'] },
   { protocol: 774, range: '1.21.11', releases: ['1.21.11'] },
-  { protocol: 775, range: '26.1-26.1.2', releases: ['26.1', '26.1.1', '26.1.2'] },
+  {
+ protocol: 775, range: '26.1-26.1.2', releases: ['26.1',
+'26.1.1',
+'26.1.2']
+},
   { protocol: 776, range: '26.2', releases: ['26.2'] },
   { protocol: 777, range: '26.3', releases: ['26.3'] },
 ]
