@@ -8,21 +8,40 @@ import {
 
 describe('protocolLabel', () => {
   it.each([
+    [3, '1.7-1.7.1'],
+    [4, '1.7.2-1.7.5'],
+    [5, '1.7.6-1.7.10'],
     [47, '1.8-1.8.9'],
+    [107, '1.9'],
+    [110, '1.9.3-1.9.4'],
+    [210, '1.10-1.10.2'],
+    [315, '1.11'],
+    [316, '1.11.1-1.11.2'],
+    [335, '1.12'],
     [340, '1.12.2'],
+    [393, '1.13'],
+    [477, '1.14'],
+    [573, '1.15'],
+    [735, '1.16'],
     [754, '1.16.4-1.16.5'],
     [763, '1.20-1.20.1'],
     [765, '1.20.3-1.20.4'],
     [767, '1.21-1.21.1'],
+    [768, '1.21.2-1.21.3'],
     [769, '1.21.4'],
-    [770, '1.21.5'],
-    [771, '1.21.6'],
-    [772, '1.21.7-1.21.8'],
     [773, '1.21.9-1.21.10'],
     [774, '1.21.11'],
-  ])('shows protocol %i with its release name %s', (protocol, release) => {
-    expect(protocolLabel(protocol, 'en')).toContain(release)
-    expect(protocolLabel(protocol, 'de')).toContain(release)
+    [775, '26.1-26.1.2'],
+    [776, '26.2'],
+    [777, '26.3'],
+  ])('shows protocol %i with its release range %s', (protocol, range) => {
+    expect(protocolLabel(protocol, 'en')).toContain(range)
+    expect(protocolLabel(protocol, 'de')).toContain(range)
+  })
+
+  it('labels the live protocol 776 as release 26.2, not as an unknown number', () => {
+    expect(protocolLabel(776, 'en')).toBe('26.2 (776)')
+    expect(protocolLabel(776, 'de')).toBe('26.2 (776)')
   })
 
   it('shows the protocol number next to its release name', () => {
@@ -58,6 +77,22 @@ describe('VERSIONS table', () => {
     const numbers = VERSIONS.map(entry => entry.protocol)
     expect(new Set(numbers).size).toBe(numbers.length)
   })
+
+  it('covers every release from 1.7 (protocol 3) to 26.3 (protocol 777) in numeric order', () => {
+    const numbers = VERSIONS.map(entry => entry.protocol)
+    expect(numbers[0]).toBe(3)
+    expect(numbers.at(-1)).toBe(777)
+    expect(numbers).toEqual([...numbers].sort((a, b) => a - b))
+  })
+
+  it('states each range with the first and the last release of its protocol number', () => {
+    for (const entry of VERSIONS) {
+      const first = entry.releases[0]
+      const last = entry.releases.at(-1)
+      const expected = first === last ? first : `${first}-${last}`
+      expect(entry.range, `protocol ${entry.protocol}`).toBe(expected)
+    }
+  })
 })
 
 describe('resolveVersion', () => {
@@ -67,6 +102,20 @@ describe('resolveVersion', () => {
 
   it('resolves a later point release of a range to its protocol number', () => {
     expect(resolveVersion('1.8.9')).toBe(47)
+  })
+
+  it('resolves the release 1.7.2 to protocol 4 and 1.7.10 to protocol 5', () => {
+    expect(resolveVersion('1.7.2')).toBe(4)
+    expect(resolveVersion('1.7.10')).toBe(5)
+  })
+
+  it('resolves the release 26.2 to protocol 776', () => {
+    expect(resolveVersion('26.2')).toBe(776)
+  })
+
+  it('does not resolve a snapshot or pre-release name', () => {
+    expect(resolveVersion('1.12.2-pre2')).toBeNull()
+    expect(resolveVersion('26.2-snapshot-1')).toBeNull()
   })
 
   it('does not resolve an unknown release name', () => {
