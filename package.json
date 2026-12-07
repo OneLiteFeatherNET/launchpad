@@ -45,7 +45,7 @@
     "@nuxtjs/i18n": "10.8.0",
     "@nuxtjs/robots": "7.1.0",
     "@nuxtjs/seo": "6.1.0",
-    "@nuxtjs/sitemap": "9.2.1",
+    "@nuxtjs/sitemap": "9.3.0",
     "@resvg/resvg-wasm": "2.6.2",
     "@tailwindcss/vite": "^4.1.17",
     "@unhead/vue": "^3.5.2",
