@@ -99,16 +99,16 @@ export function resetView(): GlobeView {
   return { ...DEFAULT_VIEW }
 }
 
-/**
- * Whether the globe turns on its own at `now`: never under reduced motion,
- * otherwise once RESUME_AFTER_MS have passed since the last interaction.
- */
 export interface RotationClock {
   now: number
   lastInteraction: number
   reducedMotion: boolean
 }
 
+/**
+ * Whether the globe turns on its own at `now`: never under reduced motion,
+ * otherwise once RESUME_AFTER_MS have passed since the last interaction.
+ */
 export function autoRotateActive(input: RotationClock): boolean {
   if (input.reducedMotion) return false
   return input.now - input.lastInteraction >= RESUME_AFTER_MS
