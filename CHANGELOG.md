@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.50.0](https://github.com/OneLiteFeatherNET/launchpad/compare/onelitefeather.net-v1.49.0...onelitefeather.net-v1.50.0) (2026-12-07)
+
+
+### Features
+
+* **threats:** let visitors turn and zoom the threat globe ([#757](https://github.com/OneLiteFeatherNET/launchpad/issues/757)) ([a8e30b5](https://github.com/OneLiteFeatherNET/launchpad/commit/a8e30b5ff60fb6c813a1de3ef61621c3d29ad12d))
+
+
+### Documentation
+
+* **openspec:** propose make-threat-globe-interactive ([#756](https://github.com/OneLiteFeatherNET/launchpad/issues/756)) ([36a804f](https://github.com/OneLiteFeatherNET/launchpad/commit/36a804f7ed66cc35912f520f5714c2ab710bf905))
+
 ## [1.49.0](https://github.com/OneLiteFeatherNET/launchpad/compare/onelitefeather.net-v1.48.0...onelitefeather.net-v1.49.0) (2026-12-07)
 
 
