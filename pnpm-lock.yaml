@@ -223,7 +223,7 @@ importers:
         version: 1.15.11
       posthog-js:
         specifier: ^1.298.1
-        version: 1.457.6
+        version: 1.457.11
       topojson-client:
         specifier: 3.1.0
         version: 3.1.0
@@ -5991,8 +5991,8 @@ packages:
     resolution: {integrity: sha512-P1Qzj0XXZjMda74C7qiVnBG90UKNbyNUAOeQRBW8X63RsIMV57gevRqjnkELdwtZ/S2/uQFksJhmwuN8xShLPw==}
     engines: {node: ^10 || ^12 || >=14}
 
-  posthog-js@1.457.6:
-    resolution: {integrity: sha512-2AXsqVVfiv0BZdlB1JZF+o4KUpQ1k818+DY1FUsO9FtDyvuRsXijP1g+O+bpO6McZP+cyOX2GrZSdsf329qXkw==}
+  posthog-js@1.457.11:
+    resolution: {integrity: sha512-HaNIvdm4eVt1DYwQ7HsBcPNncLqR/w+yzL9RorWSGzxQI/cQ+09x91tacTSNK9idpQdIPS5CO08R6dMxXC10wg==}
     peerDependencies:
       '@types/react': '>=16.8.0'
       react: '>=16.8.0'
@@ -13417,7 +13417,7 @@ snapshots:
     dependencies:
       '@nuxt/kit': 3.21.11(magicast@0.5.5)
       defu: 6.1.7
-      posthog-js: 1.457.6
+      posthog-js: 1.457.11
       posthog-node: 6.1.0(rxjs@7.8.2)
     transitivePeerDependencies:
       - '@opentelemetry/api'
@@ -14211,7 +14211,7 @@ snapshots:
       picocolors: 1.1.1
       source-map-js: 1.2.4
 
-  posthog-js@1.457.6:
+  posthog-js@1.457.11:
     dependencies:
       '@posthog/browser-common': 0.15.5
       '@posthog/core': 1.71.5
