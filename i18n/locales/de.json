@@ -775,7 +775,8 @@
       "caption": "Die Standorte sind ungefähr; jeder Bogen endet am Honeypot in Helsinki.",
       "empty": "In den letzten 24 Stunden wurden noch keine Quellstandorte erfasst.",
       "unavailable": "Die Karte ist derzeit nicht verfügbar.",
-      "webgl": "Dieser Browser kann den Globus nicht anzeigen, er braucht WebGL. Stattdessen stehen hier die häufigsten Herkunftsländer.",
+      "canvas": "Dieser Browser kann den Globus nicht zeichnen; stattdessen stehen hier die häufigsten Herkunftsländer.",
+      "noscript": "Der Globus braucht JavaScript und ein Canvas. Ohne beides werden keine Quellstandorte angezeigt.",
       "listTitle": "Häufigste Herkunftsländer",
       "summary": "Quellstandorte in den letzten 24 Stunden: {locations}. Live-Bögen: {liveArcs}. Häufigste Länder: {countries}."
     },

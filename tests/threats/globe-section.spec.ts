@@ -16,7 +16,8 @@ const labels = {
   empty: 'No source locations were seen in the last 24 hours yet.',
   unavailable: 'The map is unavailable.',
   retry: 'Try again',
-  webgl: 'The globe needs WebGL.',
+  canvas: 'The globe needs a canvas.',
+  noscript: 'The globe needs JavaScript.',
   listTitle: 'Top countries',
   none: 'none',
 }
@@ -87,5 +88,17 @@ describe('ThreatGlobe section', () => {
       },
     })
     expect(wrapper.html()).not.toContain(ADDRESS)
+  })
+
+  it('renders no summary sentence while the figures are still loading', () => {
+    const wrapper = mount(ThreatGlobe, {
+      props: { state: 'loading', arcs: noArcs, labels, summary: null, countries: [], target: TARGET },
+    })
+    expect(wrapper.text()).not.toContain('Locations seen')
+    expect(wrapper.find('p.text-body-medium.text-on-surface').exists()).toBe(false)
+  })
+
+  it('states in a noscript element that the globe needs JavaScript', () => {
+    expect(mounted('ready').find('noscript').text()).toContain('The globe needs JavaScript.')
   })
 })

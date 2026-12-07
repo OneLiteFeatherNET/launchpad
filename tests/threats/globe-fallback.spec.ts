@@ -2,12 +2,12 @@ import { describe, expect, it } from 'vitest'
 import { globeMotion, globeRenderMode } from '../../layers/threats/utils/globeFallback'
 
 describe('globeRenderMode', () => {
-  it('renders the canvas when WebGL works', () => {
-    expect(globeRenderMode({ webgl: true })).toBe('canvas')
+  it('renders the canvas when a 2D canvas works', () => {
+    expect(globeRenderMode({ canvas: true })).toBe('canvas')
   })
 
-  it('renders the list when WebGL fails', () => {
-    expect(globeRenderMode({ webgl: false })).toBe('list')
+  it('renders the list when no canvas is available', () => {
+    expect(globeRenderMode({ canvas: false })).toBe('list')
   })
 })
 

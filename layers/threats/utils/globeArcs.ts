@@ -19,12 +19,16 @@ export interface GlobeLocation {
   bots: number
 }
 
-/** One arc of the globe. It carries a location and a weight, never an address. */
+/**
+ * One arc of the globe. It carries a location and a weight, never an address.
+ * A live arc has a travelling head while it is on the globe; a 24-hour arc is drawn whole.
+ */
 export interface GlobeArc {
   lat: number
   lon: number
   weight: number
   opacity: number
+  live: boolean
 }
 
 const SAME_PLACE = 1e-9
@@ -53,7 +57,7 @@ export function buildGlobeArcs(input: {
   const arcs: GlobeArc[] = []
   for (const row of input.live) {
     if (samePlace(row, input.target)) continue
-    arcs.push({ lat: row.lat, lon: row.lon, weight: Math.max(1, row.bots), opacity: 1 })
+    arcs.push({ lat: row.lat, lon: row.lon, weight: Math.max(1, row.bots), opacity: 1, live: true })
   }
   for (const point of input.points) {
     const age = input.now - Date.parse(point.lastSeen)
@@ -64,6 +68,7 @@ export function buildGlobeArcs(input: {
       lon: point.lon,
       weight: Math.max(1, point.bots),
       opacity: fadedOpacity(age),
+      live: false,
     })
   }
   return arcs

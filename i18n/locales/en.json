@@ -775,7 +775,8 @@
       "caption": "Locations are approximate; each arc ends at the honeypot in Helsinki.",
       "empty": "No source locations were seen in the last 24 hours yet.",
       "unavailable": "The map is currently unavailable.",
-      "webgl": "This browser cannot show the globe, which needs WebGL. The top source countries are listed instead.",
+      "canvas": "This browser cannot draw the globe, so the top source countries are listed instead.",
+      "noscript": "The globe needs JavaScript and a canvas. Without them, no source location is shown.",
       "listTitle": "Top source countries",
       "summary": "Source locations in the last 24 hours: {locations}. Live arcs: {liveArcs}. Top countries: {countries}."
     },

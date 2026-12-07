@@ -1,6 +1,6 @@
-/** The globe is drawn on a canvas, or replaced by a list of countries when WebGL is missing. */
-export function globeRenderMode(input: { webgl: boolean }): 'canvas' | 'list' {
-  return input.webgl ? 'canvas' : 'list'
+/** The globe is drawn on a 2D canvas, or replaced by a country list when no canvas exists. */
+export function globeRenderMode(input: { canvas: boolean }): 'canvas' | 'list' {
+  return input.canvas ? 'canvas' : 'list'
 }
 
 /** Reduced motion stops the rotation and the arc animation; the arcs stay where they are. */

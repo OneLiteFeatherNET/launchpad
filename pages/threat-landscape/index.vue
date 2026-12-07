@@ -32,11 +32,15 @@ const globeLabels = computed(() => ({
   empty: t('threats.globe.empty'),
   unavailable: t('threats.globe.unavailable'),
   retry: t('threats.state.retry'),
-  webgl: t('threats.globe.webgl'),
+  canvas: t('threats.globe.canvas'),
+  noscript: t('threats.globe.noscript'),
   listTitle: t('threats.globe.listTitle'),
   none: t('threats.none'),
 }))
+// Null until the map is loaded in the browser: the server HTML carries no figure.
 const globeSummary = computed(() => {
+  if (threatMap.state.value === 'loading') return null
+  void liveArcTick.value
   const summary = summarizeGlobe({
     now: Date.now(),
     points: threatMap.points.value,

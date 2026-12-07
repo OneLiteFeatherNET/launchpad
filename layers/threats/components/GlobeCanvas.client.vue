@@ -1,15 +1,17 @@
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, ref, watch } from 'vue'
-import type { GlobeInstance } from 'globe.gl'
+import type { GeoPath, GeoPermissibleObjects, GeoProjection } from 'd3-geo'
 import type { GlobeArc, GlobeTarget } from '../utils/globeArcs'
-import { GLOBE_TOKENS, globeColorSet, withAlpha, type GlobeColorSet, type GlobeToken } from '../utils/globeColors'
+import { GLOBE_TOKENS, globeColorSet, type GlobeColorSet, type GlobeToken } from '../utils/globeColors'
 import { globeMotion } from '../utils/globeFallback'
 
 /**
- * The canvas of the globe. Client only; the library is imported here and nowhere
- * else, so it is a chunk of its own. Colours come from the theme tokens and are
- * read again when the colour scheme changes. Any failure asks the parent for the
- * list fallback.
+ * The globe on a 2D canvas: an orthographic projection (d3-geo) with the sphere,
+ * a graticule and the land outline from world-atlas. Arcs are great circles
+ * (d3.geoInterpolate); the back side is hidden by the projection's clip angle.
+ * Client only, and loaded in its own chunk: the drawing code is imported here
+ * and nowhere else. Colours come from the theme tokens and are read again when
+ * the colour scheme changes. Any failure asks the parent for the list fallback.
  */
 const props = defineProps<{
   arcs: GlobeArc[]
@@ -18,29 +20,43 @@ const props = defineProps<{
 }>()
 
 const emit = defineEmits<{ fallback: [] }>()
-const host = ref<HTMLElement | null>(null)
-let globe: GlobeInstance | null = null
-let colors: GlobeColorSet | null = null
-let scheme: MediaQueryList | null = null
-let themeObserver: MutationObserver | null = null
 
-/** The arc as globe.gl hands it back to the accessors. */
+/** Auto-rotation in degrees per second: a full turn takes about four minutes. */
+const SPIN_DEG_PER_MS = 360 / 240_000
+/** A travelling head crosses its arc in this many milliseconds, then starts again. */
+const HEAD_PERIOD_MS = 2_400
+/** Positions along an arc, from its source (0) to the target (1). */
+const ARC_SHARES = Array.from({ length: 49 }, (_, step) => step / 48)
+
 interface DrawnArc {
   weight: number
   opacity: number
+  live: boolean
 }
 
-function webglAvailable(): boolean {
-  try {
-    const canvas = document.createElement('canvas')
-    const context = canvas.getContext('webgl2') ?? canvas.getContext('webgl')
-    if (!context) return false
-    context.getExtension('WEBGL_lose_context')?.loseContext()
-    return true
-  } catch {
-    return false
-  }
+interface Drawing {
+  geo: typeof import('d3-geo')
+  projection: GeoProjection
+  path: GeoPath
+  sphere: GeoPermissibleObjects
+  graticule: GeoPermissibleObjects
+  land: GeoPermissibleObjects
 }
+
+const host = ref<HTMLElement | null>(null)
+const canvas = ref<HTMLCanvasElement | null>(null)
+let context: CanvasRenderingContext2D | null = null
+let drawing: Drawing | null = null
+let colors: GlobeColorSet | null = null
+let size = { width: 0, height: 0 }
+let spin = 0
+let lastTime: number | null = null
+let frame: number | null = null
+let visible = true
+let scheme: MediaQueryList | null = null
+let themeObserver: MutationObserver | null = null
+let resizeObserver: ResizeObserver | null = null
+let viewObserver: IntersectionObserver | null = null
 
 /** The token values as the browser resolves them for this colour scheme. */
 function readColors(): GlobeColorSet {
@@ -55,81 +71,188 @@ function readColors(): GlobeColorSet {
   return globeColorSet(values)
 }
 
-function drawArcs(): void {
-  if (!globe || !colors) return
-  const arcColor = colors.arc
-  globe
-    .arcsData(props.arcs.map(arc => ({
-      startLat: arc.lat,
-      startLng: arc.lon,
-      endLat: props.target.lat,
-      endLng: props.target.lon,
-      weight: arc.weight,
-      opacity: arc.opacity,
-    })))
-    .arcColor((datum: object) => {
-      const { opacity } = datum as DrawnArc
-      return [withAlpha(arcColor, opacity * 0.3), withAlpha(arcColor, opacity)]
-    })
-    .arcStroke((datum: object) => Math.min(2, 0.3 + (datum as DrawnArc).weight * 0.2))
+/** Loads the drawing code, the projection data and the land outline; one chunk. */
+async function loadDrawing(): Promise<Drawing> {
+  const [geo,
+topology,
+atlas] = await Promise.all([
+    import('d3-geo'),
+    import('topojson-client'),
+    import('world-atlas/land-110m.json'),
+  ])
+  const data = atlas.default as unknown as { objects: { land: never } }
+  const land = topology.feature(data as never, data.objects.land)
+  const projection = geo.geoOrthographic().clipAngle(90)
+  return {
+    geo,
+    projection,
+    path: geo.geoPath(projection, context ?? undefined),
+    sphere: { type: 'Sphere' },
+    graticule: geo.geoGraticule10(),
+    land,
+  }
 }
 
-function applyMotion(): void {
-  if (!globe) return
-  const motion = globeMotion({ reducedMotion: props.reducedMotion })
-  globe.controls().autoRotate = motion.autoRotate
-  globe.arcDashAnimateTime(motion.animate ? 2000 : 0)
+function resize(): void {
+  if (!host.value || !canvas.value) return
+  const rect = host.value.getBoundingClientRect()
+  const ratio = Math.min(window.devicePixelRatio || 1, 2)
+  size = { width: rect.width, height: rect.height }
+  canvas.value.width = Math.round(rect.width * ratio)
+  canvas.value.height = Math.round(rect.height * ratio)
+  context?.setTransform(ratio, 0, 0, ratio, 0, 0)
+  requestDraw()
+}
+
+/** One frame. `time` is the frame time in milliseconds; a static frame passes the same value. */
+function draw(time: number): void {
+  if (!context || !drawing || !colors) return
+  const { geo, projection, path, sphere, graticule, land } = drawing
+  const radius = Math.min(size.width, size.height) / 2 * 0.92
+  projection
+    .translate([size.width / 2, size.height / 2])
+    .scale(radius)
+    .rotate([-props.target.lon + spin, -props.target.lat])
+  context.clearRect(0, 0, size.width, size.height)
+  context.globalAlpha = 1
+  context.beginPath()
+  path(sphere)
+  context.fillStyle = colors.globe
+  context.fill()
+  context.beginPath()
+  path(graticule)
+  context.strokeStyle = colors.grid
+  context.globalAlpha = 0.18
+  context.lineWidth = 0.5
+  context.stroke()
+  context.beginPath()
+  path(land)
+  context.fillStyle = colors.grid
+  context.globalAlpha = 0.3
+  context.fill()
+  const target: [number, number] = [props.target.lon, props.target.lat]
+  for (const arc of props.arcs) drawArc(arc, time, geo, projection, target)
+  const honeypot = projection(target)
+  if (honeypot !== null) {
+    context.beginPath()
+    context.arc(honeypot[0], honeypot[1], 3, 0, Math.PI * 2)
+    context.fillStyle = colors.arc
+    context.globalAlpha = 1
+    context.fill()
+  }
+  context.globalAlpha = 1
+}
+
+function drawArc(
+  arc: DrawnArc & { lat: number, lon: number },
+  time: number,
+  geo: typeof import('d3-geo'),
+  projection: GeoProjection,
+  target: [number, number],
+): void {
+  if (!context || !drawing || !colors) return
+  const interpolate = geo.geoInterpolate([arc.lon, arc.lat], target)
+  const animated = arc.live && globeMotion({ reducedMotion: props.reducedMotion }).animate
+  const fraction = animated ? (time % HEAD_PERIOD_MS) / HEAD_PERIOD_MS : 1
+  const coordinates = ARC_SHARES.map(share => interpolate(share * fraction))
+  context.beginPath()
+  drawing.path({ type: 'LineString', coordinates })
+  context.strokeStyle = colors.arc
+  context.globalAlpha = arc.opacity
+  context.lineWidth = Math.min(2, 0.5 + arc.weight * 0.15)
+  context.stroke()
+  if (!animated) return
+  const head = projection(interpolate(fraction))
+  if (head === null) return
+  context.beginPath()
+  context.arc(head[0], head[1], 2.2, 0, Math.PI * 2)
+  context.fillStyle = colors.arc
+  context.globalAlpha = 1
+  context.fill()
+}
+
+/** The loop runs only while the globe turns or a head travels, and only while it is in view. */
+function needsLoop(): boolean {
+  const { autoRotate } = globeMotion({ reducedMotion: props.reducedMotion })
+  return visible && autoRotate && drawing !== null
+}
+
+function step(now: number): void {
+  frame = null
+  if (lastTime !== null && globeMotion({ reducedMotion: props.reducedMotion }).autoRotate) {
+    spin += (now - lastTime) * SPIN_DEG_PER_MS
+  }
+  lastTime = now
+  draw(now)
+  if (needsLoop()) frame = requestAnimationFrame(step)
+}
+
+/** Draws now when nothing is animating; otherwise the running loop picks the change up. */
+function requestDraw(): void {
+  if (frame !== null) return
+  if (needsLoop()) {
+    lastTime = null
+    frame = requestAnimationFrame(step)
+  } else {
+    draw(performance.now())
+  }
 }
 
 function refreshColors(): void {
-  if (!globe) return
   colors = readColors()
-  globe.pointsData([{ lat: props.target.lat, lng: props.target.lon }])
-    .pointColor(() => colors?.arc ?? '')
-    .pointAltitude(0.01)
-    .atmosphereColor(colors.grid)
-  drawArcs()
+  requestDraw()
 }
 
 onMounted(async () => {
-  if (!host.value || !webglAvailable()) {
+  if (!canvas.value || !host.value) {
+    emit('fallback')
+    return
+  }
+  context = canvas.value.getContext('2d')
+  if (!context) {
     emit('fallback')
     return
   }
   try {
-    const { default: Globe } = await import('globe.gl')
-    if (!host.value) return
-    globe = new Globe(host.value)
-      .width(host.value.clientWidth)
-      .height(host.value.clientHeight)
-      .backgroundColor('rgba(0, 0, 0, 0)')
-      .arcDashLength(0.4)
-      .arcDashGap(0.2)
-      .arcAltitudeAutoScale(0.3)
-      .pointOfView({ lat: props.target.lat, lng: props.target.lon, altitude: 2 }, 0)
-    refreshColors()
-    applyMotion()
+    drawing = await loadDrawing()
+    if (!canvas.value) return
+    colors = readColors()
+    resize()
     scheme = window.matchMedia('(prefers-color-scheme: dark)')
     scheme.addEventListener('change', refreshColors)
     themeObserver = new MutationObserver(refreshColors)
     themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] })
+    resizeObserver = new ResizeObserver(resize)
+    resizeObserver.observe(host.value)
+    viewObserver = new IntersectionObserver((entries) => {
+      visible = entries.some(entry => entry.isIntersecting)
+      requestDraw()
+    })
+    viewObserver.observe(host.value)
+    requestDraw()
   } catch {
-    globe = null
+    drawing = null
     emit('fallback')
   }
 })
 
-watch(() => props.arcs, drawArcs)
-watch(() => props.reducedMotion, applyMotion)
+watch(() => props.arcs, requestDraw)
+watch(() => props.reducedMotion, requestDraw)
 
 onBeforeUnmount(() => {
+  if (frame !== null) cancelAnimationFrame(frame)
+  frame = null
   scheme?.removeEventListener('change', refreshColors)
   themeObserver?.disconnect()
-  globe?._destructor()
-  globe = null
+  resizeObserver?.disconnect()
+  viewObserver?.disconnect()
+  drawing = null
+  context = null
 })
 </script>
 
 <template>
-  <div ref="host" class="h-full w-full" />
+  <div ref="host" class="h-full w-full">
+    <canvas ref="canvas" class="h-full w-full" />
+  </div>
 </template>

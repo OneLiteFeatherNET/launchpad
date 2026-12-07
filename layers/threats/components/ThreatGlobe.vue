@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { defineAsyncComponent, onBeforeUnmount, onMounted, ref, computed } from 'vue'
+import { computed, defineAsyncComponent, onBeforeUnmount, onMounted, ref } from 'vue'
 import type { ThreatEntry } from '../types'
 import type { GlobeArc, GlobeTarget } from '../utils/globeArcs'
 import type { GlobeMapState } from '../utils/globeState'
@@ -8,8 +8,10 @@ import ThreatStatus from './ThreatStatus.vue'
 
 /**
  * The globe section: heading, caption, the globe (or its list fallback), the text
- * summary and the credit slot. The canvas, and with it the globe library, is
+ * summary and the credit slot. The canvas, and with it the drawing code, is
  * requested only when the section comes within 200 pixels of the viewport.
+ * The summary is null until the figures are loaded in the browser, so the cached
+ * HTML never carries a figure.
  */
 const GlobeCanvas = defineAsyncComponent(() => import('./GlobeCanvas.client.vue'))
 
@@ -23,11 +25,12 @@ defineProps<{
     empty: string
     unavailable: string
     retry: string
-    webgl: string
+    canvas: string
+    noscript: string
     listTitle: string
     none: string
   }
-  summary: string
+  summary: string | null
   countries: ThreatEntry[]
 }>()
 
@@ -35,9 +38,9 @@ const emit = defineEmits<{ retry: [] }>()
 
 const section = ref<HTMLElement | null>(null)
 const loadRequested = ref(false)
-const webglMissing = ref(false)
+const canvasMissing = ref(false)
 const reducedMotion = ref(false)
-const renderMode = computed(() => globeRenderMode({ webgl: !webglMissing.value }))
+const renderMode = computed(() => globeRenderMode({ canvas: !canvasMissing.value }))
 let observer: IntersectionObserver | null = null
 let motionQuery: MediaQueryList | null = null
 
@@ -85,16 +88,17 @@ onBeforeUnmount(() => {
         aria-hidden="true"
         class="relative aspect-square w-full max-w-[560px] self-center overflow-hidden"
       >
+        <noscript>{{ labels.noscript }}</noscript>
         <GlobeCanvas
           v-if="loadRequested"
           :arcs="arcs"
           :target="target"
           :reduced-motion="reducedMotion"
-          @fallback="webglMissing = true"
+          @fallback="canvasMissing = true"
         />
       </div>
       <div v-else class="flex flex-col gap-2 rounded-large bg-surface-container-low p-6">
-        <p class="text-body-medium text-on-surface-variant">{{ labels.webgl }}</p>
+        <p class="text-body-medium text-on-surface-variant">{{ labels.canvas }}</p>
         <h3 class="text-title-small text-on-surface">{{ labels.listTitle }}</h3>
         <ol v-if="countries.length > 0" class="list-decimal ps-6 text-body-medium text-on-surface">
           <li v-for="entry in countries" :key="entry.key">{{ entry.key }}: {{ entry.count }}</li>
@@ -106,7 +110,7 @@ onBeforeUnmount(() => {
       </p>
     </template>
 
-    <p class="text-body-medium text-on-surface">{{ summary }}</p>
+    <p v-if="summary !== null" class="text-body-medium text-on-surface">{{ summary }}</p>
     <slot name="credit" />
   </section>
 </template>

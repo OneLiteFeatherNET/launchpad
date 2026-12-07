@@ -55,9 +55,10 @@ describe('buildGlobeArcs weight', () => {
 })
 
 describe('buildGlobeArcs output', () => {
-  it('gives each arc exactly the keys lat, lon, weight and opacity', () => {
+  it('gives each arc exactly the keys lat, live, lon, weight and opacity', () => {
     const [arc] = build([point()])
     expect(Object.keys(arc!).sort()).toEqual(['lat',
+'live',
 'lon',
 'opacity',
 'weight'])
@@ -69,6 +70,13 @@ describe('buildGlobeArcs output', () => {
 
   it('draws an arc for each live row with coordinates', () => {
     expect(build([], [{ lat: 10.5, lon: 20.5, bots: 1 }])).toHaveLength(1)
+  })
+
+  it('marks a live arc as live and a map point as not live', () => {
+    const [live] = build([], [{ lat: 10.5, lon: 20.5, bots: 1 }])
+    const [fading] = build([point({ lat: 11.5 })])
+    expect(live?.live).toBe(true)
+    expect(fading?.live).toBe(false)
   })
 
   it('draws a live arc at full opacity', () => {
