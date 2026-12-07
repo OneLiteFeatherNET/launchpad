@@ -372,7 +372,7 @@ onBeforeUnmount(() => {
     <canvas
       ref="canvas"
       aria-hidden="true"
-      class="h-full w-full"
+      class="h-full w-full cursor-grab active:cursor-grabbing"
       style="touch-action: pan-y"
       @pointerdown="onPointerDown"
       @pointermove="onPointerMove"

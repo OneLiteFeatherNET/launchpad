@@ -117,8 +117,9 @@ export function autoRotateActive(input: RotationClock): boolean {
 /** What a key does while the globe has focus, or null for keys the globe ignores. */
 export function keyAction(key: string): KeyAction | null {
   switch (key) {
-    case 'ArrowLeft': return { kind: 'rotate', dLon: -KEY_ROTATE_DEG, dLat: 0 }
-    case 'ArrowRight': return { kind: 'rotate', dLon: KEY_ROTATE_DEG, dLat: 0 }
+    // Like a map: ArrowRight brings the east into view, so the surface moves left.
+    case 'ArrowLeft': return { kind: 'rotate', dLon: KEY_ROTATE_DEG, dLat: 0 }
+    case 'ArrowRight': return { kind: 'rotate', dLon: -KEY_ROTATE_DEG, dLat: 0 }
     case 'ArrowUp': return { kind: 'rotate', dLon: 0, dLat: KEY_ROTATE_DEG }
     case 'ArrowDown': return { kind: 'rotate', dLon: 0, dLat: -KEY_ROTATE_DEG }
     case '+':

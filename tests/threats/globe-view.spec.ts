@@ -131,9 +131,9 @@ describe('globe view', () => {
   })
 
   describe('keyAction', () => {
-    it('rotates by the key step for each arrow key', () => {
-      expect(keyAction('ArrowLeft')).toEqual({ kind: 'rotate', dLon: -KEY_ROTATE_DEG, dLat: 0 })
-      expect(keyAction('ArrowRight')).toEqual({ kind: 'rotate', dLon: KEY_ROTATE_DEG, dLat: 0 })
+    it('brings the east into view for ArrowRight and the west for ArrowLeft', () => {
+      expect(keyAction('ArrowLeft')).toEqual({ kind: 'rotate', dLon: KEY_ROTATE_DEG, dLat: 0 })
+      expect(keyAction('ArrowRight')).toEqual({ kind: 'rotate', dLon: -KEY_ROTATE_DEG, dLat: 0 })
     })
 
     it('tilts north for ArrowUp and south for ArrowDown', () => {
