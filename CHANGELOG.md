@@ -1,5 +1,18 @@
 # Changelog
 
+## [1.49.0](https://github.com/OneLiteFeatherNET/launchpad/compare/onelitefeather.net-v1.48.0...onelitefeather.net-v1.49.0) (2026-12-07)
+
+
+### Features
+
+* **threats:** show bot sources on a globe ([#752](https://github.com/OneLiteFeatherNET/launchpad/issues/752)) ([d2f1099](https://github.com/OneLiteFeatherNET/launchpad/commit/d2f10990f69a26e824b28f2cc28649bdfa1a4bce))
+
+
+### Documentation
+
+* **openspec:** propose add-threat-globe ([#744](https://github.com/OneLiteFeatherNET/launchpad/issues/744)) ([1313a57](https://github.com/OneLiteFeatherNET/launchpad/commit/1313a57574b8bd3ce70355ed16422eb93fe44c9e))
+* **openspec:** switch add-threat-globe to d3-geo ([#746](https://github.com/OneLiteFeatherNET/launchpad/issues/746)) ([b82a766](https://github.com/OneLiteFeatherNET/launchpad/commit/b82a766a3c1306abd71977a6e981b96198e50639))
+
 ## [1.48.0](https://github.com/OneLiteFeatherNET/launchpad/compare/onelitefeather.net-v1.47.1...onelitefeather.net-v1.48.0) (2026-12-06)
 
 
