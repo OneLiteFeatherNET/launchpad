@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import { computed, defineAsyncComponent, onBeforeUnmount, onMounted, ref } from 'vue'
+import { faArrowsRotate, faMinus, faPlus } from '@fortawesome/free-solid-svg-icons'
+import M3IconButton from '../../base/components/M3IconButton.vue'
 import type { ThreatEntry } from '../types'
 import type { GlobeArc, GlobeTarget } from '../utils/globeArcs'
 import type { GlobeMapState } from '../utils/globeState'
@@ -15,6 +17,14 @@ import ThreatStatus from './ThreatStatus.vue'
  */
 const GlobeCanvas = defineAsyncComponent(() => import('./GlobeCanvas.client.vue'))
 
+/** What the parent calls on the canvas: the buttons and the keys of the focused container. */
+interface GlobeHandle {
+  zoomIn: () => void
+  zoomOut: () => void
+  reset: () => void
+  handleKey: (key: string) => boolean
+}
+
 defineProps<{
   state: GlobeMapState
   arcs: GlobeArc[]
@@ -29,6 +39,10 @@ defineProps<{
     noscript: string
     listTitle: string
     none: string
+    interact: string
+    zoomIn: string
+    zoomOut: string
+    reset: string
   }
   summary: string | null
   countries: ThreatEntry[]
@@ -37,12 +51,18 @@ defineProps<{
 const emit = defineEmits<{ retry: [] }>()
 
 const section = ref<HTMLElement | null>(null)
+const globe = ref<GlobeHandle | null>(null)
 const loadRequested = ref(false)
 const canvasMissing = ref(false)
 const reducedMotion = ref(false)
 const renderMode = computed(() => globeRenderMode({ canvas: !canvasMissing.value }))
 let observer: IntersectionObserver | null = null
 let motionQuery: MediaQueryList | null = null
+
+/** Keys go to the globe while its container has focus; a key it uses does not scroll the page. */
+function onKey(event: KeyboardEvent): void {
+  if (globe.value?.handleKey(event.key)) event.preventDefault()
+}
 
 const onMotionChange = () => { reducedMotion.value = motionQuery?.matches ?? false }
 
@@ -82,20 +102,45 @@ onBeforeUnmount(() => {
       @retry="emit('retry')"
     />
     <template v-else>
+      <!-- eslint-disable-next-line vuejs-accessibility/no-static-element-interactions -->
       <div
         v-if="renderMode === 'canvas'"
         data-globe-host
-        aria-hidden="true"
-        class="relative aspect-square w-full max-w-[560px] self-center overflow-hidden"
+        tabindex="0"
+        role="group"
+        :aria-label="labels.interact"
+        class="focus-ring relative aspect-square w-full max-w-[560px] self-center overflow-hidden"
+        @keydown="onKey"
       >
         <noscript>{{ labels.noscript }}</noscript>
         <GlobeCanvas
           v-if="loadRequested"
+          ref="globe"
           :arcs="arcs"
           :target="target"
           :reduced-motion="reducedMotion"
           @fallback="canvasMissing = true"
         />
+        <div v-if="loadRequested" class="absolute end-3 bottom-3 flex flex-col gap-2">
+          <M3IconButton
+            variant="tonal"
+            :icon="faPlus"
+            :label="labels.zoomIn"
+            @click="globe?.zoomIn()"
+          />
+          <M3IconButton
+            variant="tonal"
+            :icon="faMinus"
+            :label="labels.zoomOut"
+            @click="globe?.zoomOut()"
+          />
+          <M3IconButton
+            variant="tonal"
+            :icon="faArrowsRotate"
+            :label="labels.reset"
+            @click="globe?.reset()"
+          />
+        </div>
       </div>
       <div v-else class="flex flex-col gap-2 rounded-large bg-surface-container-low p-6">
         <p class="text-body-medium text-on-surface-variant">{{ labels.canvas }}</p>

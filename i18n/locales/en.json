@@ -778,6 +778,10 @@
       "canvas": "This browser cannot draw the globe, so the top source countries are listed instead.",
       "noscript": "The globe needs JavaScript and a canvas. Without them, no source location is shown.",
       "listTitle": "Top source countries",
+      "interact": "Globe: drag to turn, Ctrl/⌘ + wheel or pinch to zoom, arrow keys turn, plus and minus zoom, 0 resets the view",
+      "zoomIn": "Zoom in",
+      "zoomOut": "Zoom out",
+      "reset": "Reset view",
       "summary": "Source locations in the last 24 hours: {locations}. Live arcs: {liveArcs}. Top countries: {countries}."
     },
     "state": {
