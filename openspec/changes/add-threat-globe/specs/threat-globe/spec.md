@@ -2,7 +2,7 @@
 
 ## Purpose
 
-The overview of the threat landscape page opens with a globe that shows where the honeypot's bots were seen: live arcs for new sessions and fading arcs for the last 24 hours, all flying to the honeypot in Helsinki. The globe shows rounded locations only, never an address, works without motion or WebGL, and states the same facts as text.
+The overview of the threat landscape page opens with a globe that shows where the honeypot's bots were seen: live arcs for new sessions and fading arcs for the last 24 hours, all flying to the honeypot in Helsinki. The globe shows rounded locations only, never an address, works without motion or a canvas, and states the same facts as text.
 
 ## ADDED Requirements
 
@@ -22,7 +22,7 @@ THE overview SHALL show a globe section directly after the lead and before the r
 
 ### Requirement: The globe draws each source as an arc to the honeypot
 
-THE globe SHALL draw one arc from each source location to the honeypot target, a fixed point at about 60.17 N, 24.94 E (Helsinki). The target SHALL be a constant defined in the page and passed to the globe; it SHALL NOT be read from the API. The weight of an arc SHALL be the number of bots at that location.
+THE globe SHALL draw one great-circle arc from each source location to the honeypot target, a fixed point at about 60.17 N, 24.94 E (Helsinki), on the visible hemisphere only. The globe SHALL be an orthographic projection drawn on a 2D canvas. The target SHALL be a constant defined in the page and passed to the globe; it SHALL NOT be read from the API. The weight of an arc SHALL be the number of bots at that location.
 
 #### Scenario: Fixed target
 
@@ -104,14 +104,19 @@ WHEN the map has no points, or the map endpoint answers 404, THE globe SHALL sho
 - **WHEN** the map request fails with a server error
 - **THEN** the globe shows the unavailable state with a retry control, and the figures below still load
 
-### Requirement: Without WebGL the globe becomes a list
+### Requirement: Without a canvas the globe becomes a list
 
-WHEN the browser cannot create a WebGL context, THE globe section SHALL replace the canvas with a list of the top source countries from the stats API, with their counts, and a sentence that the globe needs WebGL. The text summary SHALL remain.
+WHEN the browser cannot create a 2D canvas context, or JavaScript has not run, THE globe section SHALL show no canvas and a list of the top source countries from the stats API, with their counts, and a sentence that the globe needs a canvas. The heading, the caption, the fallback sentence and the fixed words of the text summary SHALL be in the server-rendered HTML; the countries and the numbers SHALL be filled in the browser after mount, because the cached HTML carries no figure.
 
-#### Scenario: No WebGL
+#### Scenario: No canvas
 
-- **WHEN** the WebGL probe fails
+- **WHEN** the canvas probe fails
 - **THEN** no canvas is shown and the top countries are listed in order of count
+
+#### Scenario: No JavaScript
+
+- **WHEN** the page is read without JavaScript
+- **THEN** the heading, the caption and the sentence about the canvas are readable, and no figure is shown
 
 ### Requirement: Reduced motion removes the movement
 
