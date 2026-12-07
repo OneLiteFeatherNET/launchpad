@@ -223,7 +223,7 @@ importers:
         version: 1.15.11
       posthog-js:
         specifier: ^1.298.1
-        version: 1.456.7
+        version: 1.457.6
       topojson-client:
         specifier: 3.1.0
         version: 3.1.0
@@ -2387,23 +2387,17 @@ packages:
   '@poppinss/exception@1.2.3':
     resolution: {integrity: sha512-dCED+QRChTVatE9ibtoaxc+WkdzOSjYTKi/+uacHWIsfodVfpsueo3+DKpgU5Px8qXjgmXkSvhXvSCz3fnP9lw==}
 
-  '@posthog/browser-common@0.15.2':
-    resolution: {integrity: sha512-3TSsoODYdTQzdcVtIiUfDaorCu4Z2eoZHcuPNHJz7lHFbqpX9qkMc2vBcs4JxY6xSvBvohQJHAhgDjZMYaoK3w==}
+  '@posthog/browser-common@0.15.5':
+    resolution: {integrity: sha512-Dvh6Tr4mHyGxHr7DYjvrJA1tdMx2Eg2SZplzTzAtslLWuU3+/AjE1xUs6EVCeEO19OPQtG7C7P18p2kSCgILUA==}
 
   '@posthog/core@1.69.2':
     resolution: {integrity: sha512-toMfPKklwLW+a4ZY3/EzM3GNMVXmk2ylGb8NPJXRH4igXMoI8wgNL2jqXOiglWAXqFBLZGYFN1oQx6LVmUTxTg==}
 
-  '@posthog/core@1.69.9':
-    resolution: {integrity: sha512-MX4mYFHDSd7axg10IqcK3ZNrFis2U+ESdEupM+aGxhYgUhf/gNKdWzZWEbkl4oqJhx1rZBF+/rmt+exuqx/cKQ==}
-
-  '@posthog/core@1.70.0':
-    resolution: {integrity: sha512-WA3e+gq2+HTGkNAZIFVsk377JBUaUYXRbk/im31OJPzftRaiTCAj8LRNCml/pNBCfbssocwJ5+t+pP6HbqSb8Q==}
+  '@posthog/core@1.71.5':
+    resolution: {integrity: sha512-Pb4naVWUO6EwdlB1PkBp0sQxQVCTFPCYD1uHIktlIOWbsiwxz85KyHjrGMaj80evf6H4dC7IJXXMQMXi0jInSQ==}
 
   '@posthog/types@1.427.2':
     resolution: {integrity: sha512-86GJtdFt7zkk6tDpCFKfxyTtuXyLpiWPmTn5nlLDGlxGeky4s4l2fiWSRvYi6Lfn5MRrjiHE24RgKR4A75K+xA==}
-
-  '@posthog/types@1.428.0':
-    resolution: {integrity: sha512-L/sVni5NqCy1bgXvHPQo5bQiTRY5OHMxKU2m4dN8GyrjoHn1+c/zpQXauS7kBhVjVgr4F6kHfBTx3WKSnQnfrQ==}
 
   '@posthog/types@1.428.1':
     resolution: {integrity: sha512-Aq35UVDX/fUIlsfIYtau18Rn10ZCcNy9fEwkED6GfsvCjYn+VGE1EtXj/qZN+3RmBkltBxRAzNw2XTXgxuXD7Q==}
@@ -5997,8 +5991,8 @@ packages:
     resolution: {integrity: sha512-P1Qzj0XXZjMda74C7qiVnBG90UKNbyNUAOeQRBW8X63RsIMV57gevRqjnkELdwtZ/S2/uQFksJhmwuN8xShLPw==}
     engines: {node: ^10 || ^12 || >=14}
 
-  posthog-js@1.456.7:
-    resolution: {integrity: sha512-8DYCMyrELfOtU2+48lBpx/SzkUzL/cGQNOKSaWAqKDqYLYcUOod7XYFFtluhcf2JD3k6kzK8lQzAWutPhwgFNQ==}
+  posthog-js@1.457.6:
+    resolution: {integrity: sha512-2AXsqVVfiv0BZdlB1JZF+o4KUpQ1k818+DY1FUsO9FtDyvuRsXijP1g+O+bpO6McZP+cyOX2GrZSdsf329qXkw==}
     peerDependencies:
       '@types/react': '>=16.8.0'
       react: '>=16.8.0'
@@ -9791,9 +9785,9 @@ snapshots:
 
   '@poppinss/exception@1.2.3': {}
 
-  '@posthog/browser-common@0.15.2':
+  '@posthog/browser-common@0.15.5':
     dependencies:
-      '@posthog/core': 1.70.0
+      '@posthog/core': 1.71.5
       '@posthog/types': 1.428.1
       dompurify: 3.5.0
       fflate: 0.4.9
@@ -9805,17 +9799,11 @@ snapshots:
     dependencies:
       '@posthog/types': 1.427.2
 
-  '@posthog/core@1.69.9':
-    dependencies:
-      '@posthog/types': 1.428.0
-
-  '@posthog/core@1.70.0':
+  '@posthog/core@1.71.5':
     dependencies:
       '@posthog/types': 1.428.1
 
   '@posthog/types@1.427.2': {}
-
-  '@posthog/types@1.428.0': {}
 
   '@posthog/types@1.428.1': {}
 
@@ -13429,7 +13417,7 @@ snapshots:
     dependencies:
       '@nuxt/kit': 3.21.11(magicast@0.5.5)
       defu: 6.1.7
-      posthog-js: 1.456.7
+      posthog-js: 1.457.6
       posthog-node: 6.1.0(rxjs@7.8.2)
     transitivePeerDependencies:
       - '@opentelemetry/api'
@@ -14223,11 +14211,11 @@ snapshots:
       picocolors: 1.1.1
       source-map-js: 1.2.4
 
-  posthog-js@1.456.7:
+  posthog-js@1.457.6:
     dependencies:
-      '@posthog/browser-common': 0.15.2
-      '@posthog/core': 1.69.9
-      '@posthog/types': 1.428.0
+      '@posthog/browser-common': 0.15.5
+      '@posthog/core': 1.71.5
+      '@posthog/types': 1.428.1
       core-js: 3.51.0
       dompurify: 3.5.0
       fflate: 0.4.9
