@@ -22,7 +22,7 @@ Repository facts (launchpad, checked 2026-12-06):
 - A globe at the top of the overview that shows where the bots are, live and over 24 hours, without showing any address.
 - A globe that does not cost the first load: a separate chunk, fetched when the section becomes visible.
 - Parsers that accept the new optional coordinates today, and reject any malformed `/v1/map` document, with the same strictness as every other parser.
-- Every state designed: no coordinates yet, no WebGL, reduced motion, outage, loading.
+- Every state designed: no coordinates yet, no canvas, reduced motion, outage, loading.
 - The same information in text for screen readers.
 
 **Non-Goals**
@@ -58,7 +58,7 @@ Each decision follows the MADR 4.0 shape used in `add-threat-landscape-page/desi
 - The arc builder is a pure function of (live events, map points, now, target). It takes the clock as a parameter, so the tests need no timers beyond fake ones.
 - A live event repeated with the same `lastSeen` draws nothing new; the builder dedupes by address internally and never exposes the address.
 
-### D2. Library: globe.gl, with an alternative kept ready
+### D2. Library: d3-geo on a 2D canvas (amended from globe.gl)
 
 **Context and problem statement:** the maintainer asked for a 3D globe with arcs and points, and a comparably small alternative if one exists. The library is a new runtime dependency, so it needs a justification (`AGENTS.md`).
 
@@ -67,23 +67,23 @@ Each decision follows the MADR 4.0 shape used in `add-threat-landscape-page/desi
 - Arcs and points out of the box, with weight, colour and altitude per arc.
 - Size of the lazy chunk, and whether it can stay out of the first load.
 - Licence compatible with the repository (MIT or comparable).
-- Works without an external texture or script (the default texture of the library's examples is fetched from a CDN, which the site does not allow).
-- No WebGL means no globe: the fallback is needed in every option.
+- Works without an external texture or script: the land outline comes from data the site serves itself (no CDN texture).
+- Canvas 2D is the drawing surface: no WebGL, no three.js, so the fallback is a text list for browsers without canvas or without JavaScript.
 
 **Considered options:**
 
-- **A. globe.gl** (npm `globe.gl`, MIT, 2.46.x at the time of writing; built on three.js and `three-globe`). Arcs, points, auto-rotation, pointer control; the umbrella bundle is large because it includes three.js, which cannot be trimmed to the globe's parts. Chosen, with a size gate (see below).
-- **B. three-globe** (npm, MIT, 2.45.x). The same rendering core without the convenience layer. Smaller API surface, same three.js weight, more code on our side for the controls. Rejected for now: no size gain worth the extra code.
-- **C. A flat or orthographic SVG globe with d3-geo** (npm `d3-geo`, ISC, plus a simplified land dataset). No WebGL, no three.js, server-renderable outline, reduced motion is trivial. Arcs need clipping at the horizon and our own great-circle path code. Kept as the fallback plan if the size gate fails.
+- **A. globe.gl** (npm `globe.gl`, MIT, 2.46.2; built on three.js and `three-globe`). Arcs, points, auto-rotation, pointer control. **Rejected after measurement:** the lazy chunk (globe.gl with the whole of three.js it bundles, no texture) is 2,047,787 B raw and **569,332 B gzip** (gzip -9), above the 250 KB gate by more than twice. The umbrella bundle cannot be trimmed to the globe's parts.
+- **B. three-globe** (npm, MIT, 2.45.x). The same rendering core without the convenience layer. Same three.js weight; rejected with A, because it draws with WebGL and the chosen option needs no WebGL at all.
+- **C. An orthographic globe on a 2D canvas with d3-geo** (npm `d3-geo`, ISC; `topojson-client`, ISC; land outlines from `world-atlas` `land-110m.json`, public domain). No WebGL and no three.js. The sphere, graticule and land outline are drawn with `d3.geoOrthographic` (`clipAngle` 90, so the back side is hidden); arcs are great circles from `d3.geoInterpolate`, drawn with a travelling head for live arcs. Canvas rather than SVG so that 200 moving arcs stay smooth. **Chosen.**
 - **D. A static image with markers.** Cheapest, but no arcs and no motion; does not meet the request.
 
-**Decision outcome:** A, with a gate. The code pull request measures the gzip size of the lazy chunk (globe.gl plus its dependencies, without the texture). **Gate:** the lazy chunk must be at most 250 KB gzip and must not appear in the initial JavaScript of `/en/threat-landscape` or `/de/threat-landscape`. If the gate fails, the code pull request is not opened; the maintainer chooses between option C and a raised budget, and this design is amended first.
+**Decision outcome:** C. The maintainer chose it after the measurement of option A. The code pull request measures the gzip size of the lazy chunk (d3-geo, topojson-client and the land data, without any texture). **Gate, unchanged:** the lazy chunk must be at most 250 KB gzip and must not appear in the initial JavaScript of `/en/threat-landscape` or `/de/threat-landscape`. If the gate fails, the code pull request is not opened and the design is amended again.
 
 **Consequences:**
 
-- A runtime dependency is added; the justification is this section.
-- The texture (Earth map image) is self-hosted under `public/` and passes `scripts/check-image-assets.mjs`; its size is part of the same budget (at most 300 KB).
-- The library's default texture URL and any CDN script are not used.
+- Runtime dependencies added: `d3-geo` and `topojson-client`. `world-atlas` supplies the land outline `land-110m.json`; the file is either bundled into the lazy chunk or served self-hosted from `public/`. Its size is part of the same gate.
+- No texture image is used: the sphere is a flat canvas fill and the land is a vector outline.
+- No CDN script or data is loaded.
 
 ### D3. Loading: a client-only chunk, imported when the section becomes visible
 
@@ -106,7 +106,7 @@ Each decision follows the MADR 4.0 shape used in `add-threat-landscape-page/desi
 **Consequences:**
 
 - Lighthouse on the overview is measured before and after; the change must not lower the performance score (the overview is not in the current URL list, so the code pull request adds it to the measurement without changing `.lighthouserc.json` thresholds).
-- An architecture test forbids a static import of `globe.gl` or `three` outside `GlobeCanvas.client.vue`.
+- An architecture test forbids a static import of `d3-geo`, `topojson-client` or `world-atlas` outside `GlobeCanvas.client.vue`.
 
 ### D4. One stream connection for the feed and the globe
 
@@ -132,14 +132,15 @@ Each decision follows the MADR 4.0 shape used in `add-threat-landscape-page/desi
 
 - **No coordinates yet (empty).** The globe shows the target and a sentence: no source locations in the last 24 hours yet. No error.
 - **`/v1/map` returns 404.** Read as "not yet available": the same empty state. Any other failure (network, 5xx, malformed document) shows the unavailable state with a retry, and the rest of the overview is unaffected.
-- **No WebGL.** Detected by a failed context request in the canvas. The globe is replaced by a list of the top source countries from `topCountries`, with their counts, and the sentence that the view needs WebGL.
+- **No canvas or no JavaScript.** The canvas is 2D and needs no WebGL. Without JavaScript, or where the canvas cannot be created, the globe is replaced by a list of the top source countries from `topCountries`, with their counts, and a sentence that the view needs a canvas. The heading, the caption, the sentence about the fallback and the summary's fixed words are in the server-rendered HTML. The countries and the numbers are filled in the browser after mount, because the cached HTML carries no figure (`AGENTS.md`).
 - **`prefers-reduced-motion: reduce`.** No auto-rotation, no arc animation, no fly-in. Arcs are drawn at their final opacity, and a change is a plain update.
 - **Screen readers.** A text summary sits under the heading and is always present (not only in the fallback): the number of source locations in the last 24 hours, the number of live arcs, and the top three countries. The canvas has `aria-hidden="true"` because it carries no information that the summary does not.
+- **Drawing.** The arcs are great circles on the visible hemisphere only; the back side is clipped by the projection (`clipAngle` 90). A live arc draws a travelling head along its path while it stays; a 24-hour arc is drawn whole.
 - **Keyboard.** The globe is not interactive (no tooltips, no clicks), so there is nothing to focus.
 
 **Consequences:**
 
-- The arc builder and the summary are pure functions; the fallback choice is a pure function of the WebGL probe and the media query.
+- The arc builder and the summary are pure functions; the fallback choice is a pure function of the canvas probe and the media query.
 
 ### D6. Colours from the theme tokens
 
@@ -184,10 +185,10 @@ Steps 2 and 3 must be complete before step 4. The reverse order breaks the page 
 
 ## Risks
 
-- **Bundle size.** The library may exceed the gate. Mitigation: the measurement is part of the code pull request, with the fallback option C.
-- **Texture weight.** A large texture image slows the lazy chunk. Mitigation: a 300 KB budget and a lower resolution.
+- **Bundle size.** The first library (globe.gl) exceeded the gate at 569 KB gzip. Option C is expected to be far smaller; the measurement is still part of the code pull request.
+- **Land data weight.** `land-110m.json` may need simplification or a subset. Mitigation: it is inside the same gate, and only the land outline is used.
 - **Coordinates are approximate.** A bot's location is a city-level guess from a database, not a fact. Mitigation: the text says "approximate" in the caption; no city names are shown.
-- **Browser GPU issues.** WebGL can exist and still fail to render. Mitigation: the probe creates and disposes a context and the canvas catches render errors; a failure switches to the list.
+- **Canvas failures.** A 2D context can be refused, or drawing can fail. Mitigation: the probe creates the context and the drawing catches errors; a failure switches to the list.
 - **Mobile performance.** Two hundred arcs on a phone can drop frames. Mitigation: the arc cap of 200 and a check at 360 pixels in the browser task.
 
 ## Migration Plan
