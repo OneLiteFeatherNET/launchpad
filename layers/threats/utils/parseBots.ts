@@ -44,8 +44,13 @@ const RATE_LIMIT_KEYS = [
   'rateLimitedUntil',
   'rateLimitOffenses',
 ]
+// Strix sends the approximate location of a bot once `add-bot-coordinates` is deployed.
+// A bot row, a bot detail and an activity item may carry the pair; it is absent until then.
+const COORDINATE_KEYS = ['lat', 'lon']
 // The optional keys a bot row and a bot detail may carry beyond the contract.
-const BOT_OPTIONAL_KEYS = [...TRAFFIC_KEYS, ...RATE_LIMIT_KEYS]
+const BOT_OPTIONAL_KEYS = [...TRAFFIC_KEYS,
+...RATE_LIMIT_KEYS,
+...COORDINATE_KEYS]
 const SESSION_OPTIONAL_KEYS = [...IDENTITY_KEYS, ...TRAFFIC_KEYS]
 
 // The bot keys are shared by a list row and a detail; the detail adds its sessions.
@@ -92,9 +97,36 @@ const ACTIVITY_ITEM_KEYS = [...SESSION_KEYS,
 'country',
 'asn',
 'asOrg']
+const ACTIVITY_ITEM_OPTIONAL_KEYS = [...SESSION_OPTIONAL_KEYS, ...COORDINATE_KEYS]
+
+interface Coordinates {
+  lat?: number | null
+  lon?: number | null
+}
+
+function isCoordinate(value: unknown, limit: number): value is number {
+  return typeof value === 'number' && Number.isFinite(value) && Math.abs(value) <= limit
+}
+
+/**
+ * The optional location of a row. Both keys absent gives no location; both null
+ * gives a null location; one key alone, a key out of range, or a text value is a
+ * contract violation and returns null, which rejects the whole row.
+ */
+function parseCoordinates(value: Plain): Coordinates | null {
+  const present = COORDINATE_KEYS.filter(key => Object.hasOwn(value, key))
+  if (present.length === 0) return {}
+  if (present.length === 1) return null
+  const { lat, lon } = value
+  if (lat === null && lon === null) return { lat: null, lon: null }
+  if (!isCoordinate(lat, 90) || !isCoordinate(lon, 180)) return null
+  return { lat, lon }
+}
 
 function parseBotFields(value: Plain): BotSummary | null {
   if (!isAddress(value.ip) || !isNullableAsn(value.asn) || !isNullableText(value.asOrg)) return null
+  const coordinates = parseCoordinates(value)
+  if (coordinates === null) return null
   if (!isNullableText(value.country) || !isTimestamp(value.firstSeen)) return null
   if (!isTimestamp(value.lastSeen) || !isCount(value.sessions)) return null
   if (!nullableOneOf(value.maxStage, BOT_STAGES) || !isNullableText(value.lastBrand)) return null
@@ -111,6 +143,7 @@ function parseBotFields(value: Plain): BotSummary | null {
     maxStage: value.maxStage,
     lastBrand: value.lastBrand,
     usernames,
+    ...coordinates,
   }
 }
 
@@ -183,17 +216,22 @@ function isNullableClientUuid(value: unknown): value is string | null {
 }
 
 function parseActivityItem(value: unknown): ActivityItem | null {
-  if (!isPlain(value) || !hasKeys(value, ACTIVITY_ITEM_KEYS, SESSION_OPTIONAL_KEYS)) return null
+  if (!isPlain(value) || !hasKeys(value, ACTIVITY_ITEM_KEYS, ACTIVITY_ITEM_OPTIONAL_KEYS)) {
+    return null
+  }
   const session = parseSessionFields(value)
   if (session === null || !isAddress(value.ip)) return null
   if (!isNullableText(value.country) || !isNullableAsn(value.asn)) return null
   if (!isNullableText(value.asOrg)) return null
+  const coordinates = parseCoordinates(value)
+  if (coordinates === null) return null
   return {
     ...session,
     ip: value.ip,
     country: value.country,
     asn: value.asn,
     asOrg: value.asOrg,
+    ...coordinates,
   }
 }
 

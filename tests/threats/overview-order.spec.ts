@@ -32,7 +32,10 @@ describe('overview section order', () => {
   })
 
   it('places the sections in the order of the spec', () => {
-    const positions = MARKERS.map(marker => template.indexOf(marker))
+    // The credit appears twice: under the globe, and again at the foot of the page.
+    const positions = MARKERS.map(marker => (marker === '<ThreatDbIpCredit'
+      ? template.lastIndexOf(marker)
+      : template.indexOf(marker)))
     const sorted = [...positions].sort((a, b) => a - b)
     expect(positions).toEqual(sorted)
   })
@@ -51,5 +54,22 @@ describe('overview section order', () => {
 
   it('uses no v-html', () => {
     expect(source).not.toContain('v-html')
+  })
+})
+
+describe('globe section position', () => {
+  it('places the globe after the lead and before the range chips', () => {
+    const globe = template.indexOf('<ThreatGlobe')
+    expect(globe).toBeGreaterThan(template.indexOf('threats.overview.lead'))
+    expect(globe).toBeLessThan(template.indexOf('<M3Chip'))
+  })
+
+  it('defines the fixed target of the globe in the page, at Helsinki', () => {
+    expect(source).toContain('60.17')
+    expect(source).toContain('24.94')
+  })
+
+  it('takes the target from no API response', () => {
+    expect(source).not.toMatch(/target\s*=\s*(stats|feed|figures)/)
   })
 })

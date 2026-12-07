@@ -106,6 +106,11 @@ export function groupBotsUrl(apiBase: string, by: 'asn' | 'country', key: string
   return botsUrl(apiBase, { sort: 'last_seen', country: key, limit: GROUP_BOTS_SIZE })
 }
 
+/** The 24-hour map of source locations. Nothing else is appended: the contract names the range. */
+export function threatMapUrl(apiBase: string): string {
+  return `${base(apiBase)}/v1/map?range=24h`
+}
+
 export function activityUrl(apiBase: string, limit: number = PAGE_SIZE): string {
   return `${base(apiBase)}/v1/activity?limit=${limit}`
 }

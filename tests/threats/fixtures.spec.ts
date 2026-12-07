@@ -99,6 +99,15 @@ const KEYS_BY_FILE: Record<string, string[]> = {
   'bots-country.json': ['generatedAt',
 'items',
 'nextCursor'],
+  'bot-coordinates.json': ['withCoordinates',
+'nullCoordinates',
+'noCoordinateKeys'],
+  'map-24h.json': ['generatedAt',
+'range',
+'points'],
+  'map-24h-empty.json': ['generatedAt',
+'range',
+'points'],
 }
 
 const IPV4_DOCUMENTATION = [/^192\.0\.2\.\d{1,3}$/,

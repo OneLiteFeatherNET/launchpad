@@ -27,6 +27,8 @@ export interface LiveStreamOptions {
   poll: () => Promise<unknown>
   /** Applies parsed bot events in arrival order. */
   apply: (bots: BotSummary[]) => void
+  /** Sees every parsed bot event at once, unfiltered: the globe's arcs. */
+  onBot?: (bot: BotSummary) => void
   deps: LiveStreamDeps
 }
 
@@ -109,7 +111,9 @@ export function useLiveStream(options: LiveStreamOptions): LiveStream {
     source.addEventListener('bot', (event) => {
       if (stream !== source) return
       const bot = parseEventBot(event.data)
-      if (bot !== null) queue(bot)
+      if (bot === null) return
+      options.onBot?.(bot)
+      queue(bot)
     })
     source.addEventListener('error', () => {
       if (stream === source) switchToPolling()

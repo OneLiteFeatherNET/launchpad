@@ -86,6 +86,9 @@ const EXEMPT = [
   /^layers\/events\/components\/EventGuides?\.vue$/,
   /^layers\/content-core\/components\/Download\.vue$/,
   /^layers\/content-core\/components\/Bluemap\.vue$/,
+  // The globe canvas is loaded by `defineAsyncComponent(() => import(...))` in ThreatGlobe,
+  // so the library stays out of the first bundle. A dynamic import is not a static import.
+  /^layers\/threats\/components\/GlobeCanvas\.client\.vue$/,
 ]
 
 function kebab(name: string): string {
