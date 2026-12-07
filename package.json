@@ -1,6 +1,6 @@
 {
   "name": "onelitefeather.net",
-  "version": "1.48.0",
+  "version": "1.49.0",
   "description": "OneLiteFeather blog sharing network updates and engineering stories",
   "private": true,
   "type": "module",
@@ -48,8 +48,6 @@
     "@nuxtjs/sitemap": "9.3.0",
     "@resvg/resvg-wasm": "2.6.2",
     "@tailwindcss/vite": "^4.1.17",
-    "@types/d3-geo": "3.1.1",
-    "@types/topojson-client": "3.1.5",
     "@unhead/vue": "^3.5.2",
     "@vue/test-utils": "^2.4.11",
     "@vueuse/core": "^15.0.0",
@@ -83,11 +81,8 @@
     "@fortawesome/free-brands-svg-icons": "^7.1.0",
     "@fortawesome/free-solid-svg-icons": "^7.1.0",
     "better-sqlite3": "^13.0.0",
-    "d3-geo": "3.1.2",
     "h3": "1.15.11",
     "posthog-js": "^1.298.1",
-    "topojson-client": "3.1.0",
-    "ufo": "^1.6.4",
-    "world-atlas": "2.0.2"
+    "ufo": "^1.6.4"
   }
 }
