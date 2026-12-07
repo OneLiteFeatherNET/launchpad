@@ -36,6 +36,10 @@ const globeLabels = computed(() => ({
   noscript: t('threats.globe.noscript'),
   listTitle: t('threats.globe.listTitle'),
   none: t('threats.none'),
+  interact: t('threats.globe.interact'),
+  zoomIn: t('threats.globe.zoomIn'),
+  zoomOut: t('threats.globe.zoomOut'),
+  reset: t('threats.globe.reset'),
 }))
 // Null until the map is loaded in the browser: the server HTML carries no figure.
 const globeSummary = computed(() => {

@@ -4,6 +4,19 @@ import type { GeoPath, GeoPermissibleObjects, GeoProjection } from 'd3-geo'
 import type { GlobeArc, GlobeTarget } from '../utils/globeArcs'
 import { GLOBE_TOKENS, globeColorSet, type GlobeColorSet, type GlobeToken } from '../utils/globeColors'
 import { globeMotion } from '../utils/globeFallback'
+import {
+  autoRotateActive,
+  DEFAULT_VIEW,
+  dragDelta,
+  keyAction,
+  pinchZoom,
+  resetView,
+  rotateBy,
+  sphereRadius,
+  zoomFromWheel,
+  zoomStep,
+  type GlobeView,
+} from '../utils/globeView'
 
 /**
  * The globe on a 2D canvas: an orthographic projection (d3-geo) with the sphere,
@@ -50,6 +63,10 @@ let drawing: Drawing | null = null
 let colors: GlobeColorSet | null = null
 let size = { width: 0, height: 0 }
 let spin = 0
+/** The visitor's turn, zoom and reset, as offsets from the default view. */
+let view: GlobeView = { ...DEFAULT_VIEW }
+/** Auto-rotation waits for RESUME_AFTER_MS after this; -Infinity lets it run from the start. */
+let lastInteraction = -Infinity
 let lastTime: number | null = null
 let frame: number | null = null
 let visible = true
@@ -57,6 +74,10 @@ let scheme: MediaQueryList | null = null
 let themeObserver: MutationObserver | null = null
 let resizeObserver: ResizeObserver | null = null
 let viewObserver: IntersectionObserver | null = null
+
+/** Active pointers by id; one pointer drags, two pinch. */
+const pointers = new Map<number, { x: number, y: number, touch: boolean }>()
+let pinch: { startZoom: number, startDistance: number } | null = null
 
 /** The token values as the browser resolves them for this colour scheme. */
 function readColors(): GlobeColorSet {
@@ -108,11 +129,10 @@ function resize(): void {
 function draw(time: number): void {
   if (!context || !drawing || !colors) return
   const { geo, projection, path, sphere, graticule, land } = drawing
-  const radius = Math.min(size.width, size.height) / 2 * 0.92
   projection
     .translate([size.width / 2, size.height / 2])
-    .scale(radius)
-    .rotate([-props.target.lon + spin, -props.target.lat])
+    .scale(sphereRadius(size.width, size.height, view.zoom))
+    .rotate([-props.target.lon + spin + view.lambda, -props.target.lat - view.phi])
   context.clearRect(0, 0, size.width, size.height)
   context.globalAlpha = 1
   context.beginPath()
@@ -179,7 +199,8 @@ function needsLoop(): boolean {
 
 function step(now: number): void {
   frame = null
-  if (lastTime !== null && globeMotion({ reducedMotion: props.reducedMotion }).autoRotate) {
+  const turning = autoRotateActive({ now, lastInteraction, reducedMotion: props.reducedMotion })
+  if (lastTime !== null && turning) {
     spin += (now - lastTime) * SPIN_DEG_PER_MS
   }
   lastTime = now
@@ -203,6 +224,99 @@ function refreshColors(): void {
   requestDraw()
 }
 
+/** Any interaction pauses the auto-rotation and redraws the frame. */
+function interact(): void {
+  lastInteraction = performance.now()
+  requestDraw()
+}
+
+function pointerDistance(): number {
+  const [a, b] = [...pointers.values()]
+  return a && b ? Math.hypot(a.x - b.x, a.y - b.y) : 0
+}
+
+/** A pinch starts or restarts with the current pointers; a lone pointer drags from where it is. */
+function restartGesture(): void {
+  pinch = pointers.size === 2 ? { startZoom: view.zoom, startDistance: pointerDistance() } : null
+}
+
+function onPointerDown(event: PointerEvent): void {
+  if (event.pointerType === 'mouse' && event.button !== 0) return
+  pointers.set(event.pointerId, { x: event.clientX, y: event.clientY, touch: event.pointerType === 'touch' })
+  canvas.value?.setPointerCapture(event.pointerId)
+  restartGesture()
+  interact()
+}
+
+function onPointerMove(event: PointerEvent): void {
+  const pointer = pointers.get(event.pointerId)
+  if (!pointer) return
+  const dx = event.clientX - pointer.x
+  const dy = event.clientY - pointer.y
+  pointer.x = event.clientX
+  pointer.y = event.clientY
+  if (pinch !== null && pointers.size === 2) {
+    view = pinchZoom(view, pinch.startZoom, pinch.startDistance, pointerDistance())
+    interact()
+    return
+  }
+  const scale = sphereRadius(size.width, size.height, view.zoom)
+  if (pointers.size !== 1 || scale <= 0) return
+  // A one-finger touch drag turns the globe sideways only; the page keeps its vertical scroll.
+  const delta = dragDelta(dx, dy, scale)
+  view = rotateBy(view, delta.dLon, pointer.touch ? 0 : delta.dLat, props.target.lat)
+  interact()
+}
+
+function onPointerEnd(event: PointerEvent): void {
+  if (!pointers.delete(event.pointerId)) return
+  restartGesture()
+}
+
+function onWheel(event: WheelEvent): void {
+  const next = zoomFromWheel(view, event.deltaY, event.ctrlKey || event.metaKey)
+  if (next === null) return
+  event.preventDefault()
+  view = next
+  interact()
+}
+
+function zoomIn(): void {
+  view = zoomStep(view, 1)
+  interact()
+}
+
+function zoomOut(): void {
+  view = zoomStep(view, -1)
+  interact()
+}
+
+/** Back to the default view: centred on the target, zoom 1, and the spin starts again from zero. */
+function reset(): void {
+  view = resetView()
+  spin = 0
+  interact()
+}
+
+/** Keys the parent forwards while the globe container has focus. True when the key was used. */
+function handleKey(key: string): boolean {
+  const action = keyAction(key)
+  if (action === null) return false
+  if (action.kind === 'reset') {
+    reset()
+    return true
+  }
+  if (action.kind === 'zoom') {
+    view = zoomStep(view, action.direction)
+  } else {
+    view = rotateBy(view, action.dLon, action.dLat, props.target.lat)
+  }
+  interact()
+  return true
+}
+
+defineExpose({ zoomIn, zoomOut, reset, handleKey })
+
 onMounted(async () => {
   if (!canvas.value || !host.value) {
     emit('fallback')
@@ -213,6 +327,7 @@ onMounted(async () => {
     emit('fallback')
     return
   }
+  canvas.value.addEventListener('wheel', onWheel, { passive: false })
   try {
     drawing = await loadDrawing()
     if (!canvas.value) return
@@ -240,6 +355,7 @@ watch(() => props.arcs, requestDraw)
 watch(() => props.reducedMotion, requestDraw)
 
 onBeforeUnmount(() => {
+  canvas.value?.removeEventListener('wheel', onWheel)
   if (frame !== null) cancelAnimationFrame(frame)
   frame = null
   scheme?.removeEventListener('change', refreshColors)
@@ -253,6 +369,15 @@ onBeforeUnmount(() => {
 
 <template>
   <div ref="host" class="h-full w-full">
-    <canvas ref="canvas" class="h-full w-full" />
+    <canvas
+      ref="canvas"
+      aria-hidden="true"
+      class="h-full w-full cursor-grab active:cursor-grabbing"
+      style="touch-action: pan-y"
+      @pointerdown="onPointerDown"
+      @pointermove="onPointerMove"
+      @pointerup="onPointerEnd"
+      @pointercancel="onPointerEnd"
+    />
   </div>
 </template>

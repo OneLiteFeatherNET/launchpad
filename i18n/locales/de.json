@@ -778,6 +778,10 @@
       "canvas": "Dieser Browser kann den Globus nicht zeichnen; stattdessen stehen hier die häufigsten Herkunftsländer.",
       "noscript": "Der Globus braucht JavaScript und ein Canvas. Ohne beides werden keine Quellstandorte angezeigt.",
       "listTitle": "Häufigste Herkunftsländer",
+      "interact": "Globus: ziehen zum Drehen, Strg + Mausrad oder Pinch zum Zoomen, Pfeiltasten drehen, Plus und Minus zoomen, 0 setzt zurück",
+      "zoomIn": "Hineinzoomen",
+      "zoomOut": "Herauszoomen",
+      "reset": "Ansicht zurücksetzen",
       "summary": "Quellstandorte in den letzten 24 Stunden: {locations}. Live-Bögen: {liveArcs}. Häufigste Länder: {countries}."
     },
     "state": {

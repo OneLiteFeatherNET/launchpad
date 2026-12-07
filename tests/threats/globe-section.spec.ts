@@ -9,6 +9,12 @@ import type { GlobeArc } from '../../layers/threats/utils/globeArcs'
  * The globe section without the canvas: the observer never fires, so the
  * library chunk is not requested. The section states the same facts as text.
  */
+// The canvas is replaced by an empty component: happy-dom has no 2D context to draw on.
+vi.mock('../../layers/threats/components/GlobeCanvas.client.vue', () => ({
+  __esModule: true,
+  default: { name: 'GlobeCanvas', render: () => null },
+}))
+
 const ADDRESS = '198.51.100.23'
 const labels = {
   title: 'Where the bots come from',
@@ -20,6 +26,10 @@ const labels = {
   noscript: 'The globe needs JavaScript.',
   listTitle: 'Top countries',
   none: 'none',
+  interact: 'Globe: drag to turn, Ctrl or Cmd with the wheel or a pinch to zoom, arrow keys turn, plus and minus zoom, 0 resets the view',
+  zoomIn: 'Zoom in',
+  zoomOut: 'Zoom out',
+  reset: 'Reset view',
 }
 
 describe('ThreatGlobe section', () => {
@@ -63,9 +73,30 @@ describe('ThreatGlobe section', () => {
     expect(mounted('ready').find('canvas').exists()).toBe(false)
   })
 
-  it('hides the canvas host from assistive technology', () => {
+  it('makes the globe container focusable with its translated label', () => {
     const host = mounted('ready').find('[data-globe-host]')
-    expect(host.attributes('aria-hidden')).toBe('true')
+    expect(host.attributes('tabindex')).toBe('0')
+    expect(host.attributes('role')).toBe('group')
+    expect(host.attributes('aria-label')).toBe(labels.interact)
+  })
+
+  it('does not hide the globe container from assistive technology', () => {
+    const host = mounted('ready').find('[data-globe-host]')
+    expect(host.attributes('aria-hidden')).toBeUndefined()
+  })
+
+  it('renders the three zoom and reset buttons with their names once the canvas is requested', async () => {
+    vi.stubGlobal('IntersectionObserver', undefined)
+    const wrapper = mounted('ready')
+    await wrapper.vm.$nextTick()
+    const names = wrapper.findAll('button').map(button => button.attributes('aria-label'))
+    expect(names).toEqual(['Zoom in',
+'Zoom out',
+'Reset view'])
+  })
+
+  it('renders no zoom or reset buttons before the canvas is requested', () => {
+    expect(mounted('ready').findAll('button')).toHaveLength(0)
   })
 
   it('shows the empty sentence in the empty state', () => {
