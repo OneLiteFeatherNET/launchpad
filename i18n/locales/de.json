@@ -809,6 +809,27 @@
       "time": "Zeit",
       "timeZone": "Zeiten in Europe/Berlin"
     },
+    "simulation": {
+      "title": "Simulierter Server",
+      "caption": "Die Spieler sind generiert und keine echten Personen.",
+      "playersNow": "Simulierte Spieler jetzt",
+      "playersPeak": "Spitze im Zeitraum",
+      "noCurrentValue": "– kein aktueller Wert",
+      "ageJustNow": "Stand: gerade eben",
+      "ageMinutes": "Stand: vor {minutes} Min.",
+      "curve": "Simulierte Spieler im gewählten Zeitraum",
+      "players": "Spieler",
+      "noSample": "keine Messung",
+      "interactionsTitle": "Interaktionen mit dem simulierten Server",
+      "interactions": {
+        "mention": "Chat-Erwähnungen eines Fake-Spielers",
+        "whisper": "Private Nachrichten an einen Fake-Spieler",
+        "reply": "Antworten von Fake-Spielern",
+        "plugins": "Plugin-Abfragen",
+        "version": "Versionsabfragen",
+        "op_command": "Versuche, Operator-Befehle auszuführen"
+      }
+    },
     "rank": {
       "countries": "Top-Länder",
       "brands": "Client-Marken",
@@ -987,6 +1008,10 @@
       "identity": {
         "question": "Was bedeuten Benutzernamen und Client-UUIDs im Offline-Modus?",
         "answer": "Der Benutzername ist der Name, den der Client beim Anmelden gesendet hat; leer heißt: der Client hat einen leeren Namen gesendet. Bei einer Offline-UUID leitet sich die UUID aus dem Namen ab: Derselbe Name ergibt immer dieselbe UUID. Diese Seite zeigt die ersten acht Zeichen der UUID, das genügt, um Sitzungen zu vergleichen. Steht bei einer Sitzung „eigene UUID“, hat der Client nicht die übliche UUID für seinen Namen verwendet."
+      },
+      "simulation": {
+        "question": "Was ist der simulierte Server?",
+        "answer": "Der Honeypot gibt sich als belebter Paper-Server aus, damit Bots generierte Spieler sehen und sich so verhalten, wie sie es auf einem echten Server täten. Diese Spieler sind keine echten Personen; ihre Namen sind generiert und werden auf dieser Seite nie angezeigt. Die Zahlen zeigen, wie viele Spieler gerade vorgetäuscht werden, wie sich die Anzahl im Zeitraum entwickelt hat und wie oft Bots darauf reagiert haben."
       }
     },
     "identity": {

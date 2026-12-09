@@ -105,3 +105,109 @@ describe('parseThreatStats', () => {
     expect(parseThreatStats('{}')).toBeNull()
   })
 })
+
+describe('parseThreatStats: simulation', () => {
+  const withSimulation = (simulation: unknown) => ({ ...sevenDays(), simulation })
+  const fixture = () => load('stats-simulation.json').simulation
+
+  it('accepts a document without a simulation key and reads it as null', () => {
+    expect(parseThreatStats(sevenDays())?.simulation).toBeNull()
+  })
+
+  it('accepts "simulation": null and reads it as null', () => {
+    expect(parseThreatStats(withSimulation(null))?.simulation).toBeNull()
+  })
+
+  it('accepts the fixture with its values', () => {
+    const parsed = parseThreatStats(load('stats-simulation.json'))
+    expect(parsed?.simulation?.playersNow).toBe(47)
+    expect(parsed?.simulation?.playersPeak).toBe(98)
+    expect(parsed?.simulation?.points).toHaveLength(4)
+    expect(parsed?.simulation?.interactions).toHaveLength(6)
+  })
+
+  it('accepts a playersNow of null while the object is present', () => {
+    const body = fixture()
+    body.playersNow = null
+    expect(parseThreatStats(withSimulation(body))?.simulation?.playersNow).toBeNull()
+  })
+
+  it('accepts a point with players of null as a gap', () => {
+    const body = fixture()
+    body.points[1].players = null
+    expect(parseThreatStats(withSimulation(body))?.simulation?.points[1]?.players).toBeNull()
+  })
+
+  it('rejects an extra key inside the simulation', () => {
+    const body = fixture()
+    body.name = 'Steve'
+    expect(parseThreatStats(withSimulation(body))).toBeNull()
+  })
+
+  it('rejects a missing key inside the simulation', () => {
+    const body = fixture()
+    delete body.interactions
+    expect(parseThreatStats(withSimulation(body))).toBeNull()
+  })
+
+  it('rejects five interaction entries', () => {
+    const body = fixture()
+    body.interactions.pop()
+    expect(parseThreatStats(withSimulation(body))).toBeNull()
+  })
+
+  it('rejects seven interaction entries', () => {
+    const body = fixture()
+    body.interactions.push({ key: 'mention', count: 1 })
+    expect(parseThreatStats(withSimulation(body))).toBeNull()
+  })
+
+  it('rejects the six interaction keys out of their fixed order', () => {
+    const body = fixture()
+    ;[body.interactions[0], body.interactions[1]] = [body.interactions[1], body.interactions[0]]
+    expect(parseThreatStats(withSimulation(body))).toBeNull()
+  })
+
+  it('rejects an interaction key outside the six named kinds', () => {
+    const body = fixture()
+    body.interactions[0].key = 'chat'
+    expect(parseThreatStats(withSimulation(body))).toBeNull()
+  })
+
+  it('rejects an interaction count sent as a string', () => {
+    const body = fixture()
+    body.interactions[0].count = '12'
+    expect(parseThreatStats(withSimulation(body))).toBeNull()
+  })
+
+  it('rejects a playersPeak that is not an integer count', () => {
+    const body = fixture()
+    body.playersPeak = '98'
+    expect(parseThreatStats(withSimulation(body))).toBeNull()
+  })
+
+  it('rejects a playersNow that is a string', () => {
+    const body = fixture()
+    body.playersNow = '47'
+    expect(parseThreatStats(withSimulation(body))).toBeNull()
+  })
+
+  it('rejects a point whose players is a string', () => {
+    const body = fixture()
+    body.points[0].players = '52'
+    expect(parseThreatStats(withSimulation(body))).toBeNull()
+  })
+
+  it('rejects more than 1000 points', () => {
+    const body = fixture()
+    body.points = Array.from({ length: 1001 }, (_, i) => ({
+      t: `2026-11-28T00:${String(i % 60).padStart(2, '0')}:00Z`,
+      players: 1,
+    }))
+    expect(parseThreatStats(withSimulation(body))).toBeNull()
+  })
+
+  it('still rejects an unknown top-level key next to a valid simulation', () => {
+    expect(parseThreatStats({ ...withSimulation(fixture()), surprise: 1 })).toBeNull()
+  })
+})

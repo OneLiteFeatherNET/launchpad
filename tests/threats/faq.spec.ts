@@ -110,11 +110,28 @@ describe('threat FAQ: answers the notice must agree on', () => {
   })
 })
 
-describe('threat FAQ: login identity entry', () => {
-  it('lists twelve entries, the identity entry last', () => {
-    expect(THREAT_FAQ).toHaveLength(12)
-    expect(THREAT_FAQ.at(-1)?.questionKey).toBe('threats.faq.identity.question')
+describe('threat FAQ: simulated server entry', () => {
+  it('lists thirteen entries, the simulated server entry last', () => {
+    expect(THREAT_FAQ).toHaveLength(13)
+    expect(THREAT_FAQ.at(-1)?.questionKey).toBe('threats.faq.simulation.question')
+    expect(THREAT_FAQ.at(-1)?.answerKey).toBe('threats.faq.simulation.answer')
   })
+
+  it.each(['de', 'en'] as const)('%s: the simulation question and answer exist', (code) => {
+    const dict = messages(code)
+    expect(lookup(dict, 'threats.faq.simulation.question')).not.toBe('')
+    expect(lookup(dict, 'threats.faq.simulation.answer')).not.toBe('')
+  })
+
+  it.each(['de', 'en'] as const)('%s: the simulation answer says the players are generated, not real, and never named', (code) => {
+    const answer = lookup(messages(code), 'threats.faq.simulation.answer')
+    expect(answer).toMatch(code === 'de' ? /Paper-Server/ : /Paper server/)
+    expect(answer).toMatch(code === 'de' ? /generiert/ : /generated/)
+    expect(answer).toMatch(code === 'de' ? /keine echten Personen/ : /not real people/)
+  })
+})
+
+describe('threat FAQ: login identity entry', () => {
 
   it('keeps the eleven existing question keys in their order', () => {
     expect(THREAT_FAQ.slice(0, 11).map(item => item.questionKey)).toEqual([

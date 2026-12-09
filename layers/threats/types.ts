@@ -43,6 +43,29 @@ export interface ThreatEntry {
   count: number
 }
 
+/** The six bot reactions to the simulated players, in the order the contract lists them. */
+export type SimulationInteractionKey = 'mention' | 'whisper' | 'reply' | 'plugins' | 'version' | 'op_command'
+
+export interface ThreatSimulationPoint {
+  t: string
+  /** null is a step without a sample: a gap in the curve, not a zero. */
+  players: number | null
+}
+
+export interface ThreatSimulationInteraction {
+  key: SimulationInteractionKey
+  count: number
+}
+
+/** The honeypot's generated players. Only counts and timestamps: no name, address or session id. */
+export interface ThreatSimulation {
+  /** null when no sample exists in the last five minutes: "no current value", never zero. */
+  playersNow: number | null
+  playersPeak: number
+  points: ThreatSimulationPoint[]
+  interactions: ThreatSimulationInteraction[]
+}
+
 export interface ThreatStats {
   generatedAt: string
   range: ThreatRange
@@ -53,6 +76,8 @@ export interface ThreatStats {
   topCommands: ThreatEntry[]
   protocolVersions: ThreatEntry[]
   payloadKinds: ThreatEntry[]
+  /** null when the honeypot's simulation is off or Strix does not send it. */
+  simulation: ThreatSimulation | null
 }
 
 /** One row of the bot list, and the facts of a bot detail. */

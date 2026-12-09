@@ -15,6 +15,7 @@ const MARKERS = [
   'threats.overview.lead',
   '<M3Chip',
   '<ThreatStatTiles',
+  '<ThreatSimulation',
   '<ThreatSeriesChart',
   '<ThreatRankList',
   '<ThreatActivityFeed',
@@ -50,6 +51,17 @@ describe('overview section order', () => {
 
   it('links the lead to the first FAQ question', () => {
     expect(template).toContain('href="#threat-faq-1"')
+  })
+
+  it('places the simulated server section after the totals and before the time series', () => {
+    expect(template.indexOf('<ThreatSimulation')).toBeGreaterThan(template.indexOf('<ThreatStatTiles'))
+    expect(template.indexOf('<ThreatSimulation')).toBeLessThan(template.indexOf('<ThreatSeriesChart'))
+  })
+
+  it('renders the simulated server section only when the stats carry a simulation', () => {
+    const start = template.indexOf('<ThreatSimulation')
+    const tag = template.slice(start, template.indexOf('>', start) + 1)
+    expect(tag).toContain('v-if="figures.simulation"')
   })
 
   it('uses no v-html', () => {

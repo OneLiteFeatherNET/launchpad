@@ -1,0 +1,119 @@
+{
+  "generatedAt": "2026-12-05T12:00:00Z",
+  "range": "7d",
+  "totals": {
+    "handshakes": 1234,
+    "statusPings": 1000,
+    "loginAttempts": 150,
+    "commands": 40,
+    "chatMessages": 20,
+    "payloads": 3,
+    "uniqueSources": 321
+  },
+  "series": {
+    "step": "6h",
+    "points": [
+      {
+        "t": "2026-11-28T12:00:00Z",
+        "statusPings": 10,
+        "logins": 2
+      },
+      {
+        "t": "2026-11-28T18:00:00Z",
+        "statusPings": 12,
+        "logins": 0
+      },
+      {
+        "t": "2026-11-29T00:00:00Z",
+        "statusPings": 0,
+        "logins": 0
+      }
+    ]
+  },
+  "topCountries": [
+    {
+      "key": "US",
+      "count": 500
+    },
+    {
+      "key": "DE",
+      "count": 300
+    }
+  ],
+  "topClientBrands": [
+    {
+      "key": "vanilla",
+      "count": 400
+    }
+  ],
+  "topCommands": [
+    {
+      "key": "login",
+      "count": 30
+    },
+    {
+      "key": "other",
+      "count": 10
+    }
+  ],
+  "protocolVersions": [
+    {
+      "key": "774",
+      "count": 900
+    }
+  ],
+  "payloadKinds": [
+    {
+      "key": "jndi",
+      "count": 3
+    }
+  ],
+  "simulation": {
+    "playersNow": 47,
+    "playersPeak": 98,
+    "points": [
+      {
+        "t": "2026-11-28T12:00:00Z",
+        "players": 52
+      },
+      {
+        "t": "2026-11-28T18:00:00Z",
+        "players": 61
+      },
+      {
+        "t": "2026-11-29T00:00:00Z",
+        "players": 98
+      },
+      {
+        "t": "2026-11-29T06:00:00Z",
+        "players": 47
+      }
+    ],
+    "interactions": [
+      {
+        "key": "mention",
+        "count": 12
+      },
+      {
+        "key": "whisper",
+        "count": 3
+      },
+      {
+        "key": "reply",
+        "count": 5
+      },
+      {
+        "key": "plugins",
+        "count": 9
+      },
+      {
+        "key": "version",
+        "count": 14
+      },
+      {
+        "key": "op_command",
+        "count": 2
+      }
+    ]
+  }
+}
