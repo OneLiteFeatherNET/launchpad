@@ -20,11 +20,11 @@ const labels = {
   time: 'Time',
   players: 'Players',
   noSample: 'no sample',
-  interactionsTitle: 'Bot reactions',
+  interactionsTitle: 'Interactions with the simulated server',
   interactions: {
     mention: 'Chat mentions of a fake player',
     whisper: 'Private messages to a fake player',
-    reply: 'Replies to fake players',
+    reply: 'Replies sent by fake players',
     plugins: 'Plugin list requests',
     version: 'Version queries',
     op_command: 'Operator command attempts',

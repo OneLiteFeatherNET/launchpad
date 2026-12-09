@@ -820,11 +820,11 @@
       "curve": "Simulierte Spieler im gewählten Zeitraum",
       "players": "Spieler",
       "noSample": "keine Messung",
-      "interactionsTitle": "Reaktionen der Bots",
+      "interactionsTitle": "Interaktionen mit dem simulierten Server",
       "interactions": {
         "mention": "Chat-Erwähnungen eines Fake-Spielers",
         "whisper": "Private Nachrichten an einen Fake-Spieler",
-        "reply": "Antworten an Fake-Spieler",
+        "reply": "Antworten von Fake-Spielern",
         "plugins": "Plugin-Abfragen",
         "version": "Versionsabfragen",
         "op_command": "Versuche, Operator-Befehle auszuführen"
