@@ -1,4 +1,13 @@
-import type { BotSort, BotStage, ClientUuidKind, EventKind, GroupBy, GroupSort, ThreatRange } from '../types'
+import type {
+  BotSort,
+  BotStage,
+  ClientUuidKind,
+  EventKind,
+  GroupBy,
+  GroupSort,
+  SimulationInteractionKey,
+  ThreatRange,
+} from '../types'
 import { isIpAddress } from './ipAddress'
 
 // Values of the Strix contract and the shape checks shared by every guard.
@@ -21,6 +30,15 @@ export const GROUP_BYS: readonly GroupBy[] = ['asn',
 export const GROUP_SORTS: readonly GroupSort[] = ['bots',
 'sessions',
 'last_seen']
+/** The six reactions of bots to the simulated players, in the fixed order of the contract. */
+export const SIMULATION_INTERACTION_KEYS: readonly SimulationInteractionKey[] = [
+  'mention',
+  'whisper',
+  'reply',
+  'plugins',
+  'version',
+  'op_command',
+]
 export const EVENT_KINDS: readonly EventKind[] = [
   'handshake',
   'login',

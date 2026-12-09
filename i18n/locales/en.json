@@ -809,6 +809,27 @@
       "time": "Time",
       "timeZone": "Times in Europe/Berlin"
     },
+    "simulation": {
+      "title": "Simulated server",
+      "caption": "The players are generated and are not real people.",
+      "playersNow": "Simulated players now",
+      "playersPeak": "Peak in range",
+      "noCurrentValue": "– no current value",
+      "ageJustNow": "as of less than a minute ago",
+      "ageMinutes": "as of {minutes} min ago",
+      "curve": "Simulated players over the selected range",
+      "players": "Players",
+      "noSample": "no sample",
+      "interactionsTitle": "Bot reactions",
+      "interactions": {
+        "mention": "Chat mentions of a fake player",
+        "whisper": "Private messages to a fake player",
+        "reply": "Replies to fake players",
+        "plugins": "Plugin list requests",
+        "version": "Version queries",
+        "op_command": "Operator command attempts"
+      }
+    },
     "rank": {
       "countries": "Top countries",
       "brands": "Client brands",
@@ -987,6 +1008,10 @@
       "identity": {
         "question": "What do usernames and client UUIDs mean in offline mode?",
         "answer": "The username is the name the client sent when logging in; an empty one means the client sent an empty name. An offline UUID is derived from the username: the same name always gives the same UUID. The page shows the first eight characters of the UUID, which is enough to compare sessions. An own UUID means the client did not use the usual UUID for its name."
+      },
+      "simulation": {
+        "question": "What is the simulated server?",
+        "answer": "The honeypot pretends to be a busy Paper server, so bots see generated players and behave as they would on a real server. These players are not real people; their names are generated and never shown on this page. The figures show how many players are being simulated, how that number moved over the range, and how often bots reacted to them."
       }
     },
     "identity": {

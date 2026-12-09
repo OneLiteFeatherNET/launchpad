@@ -3,7 +3,8 @@ import { computed } from 'vue'
 
 /** Totals as tiles. A null value is shown as "not available", never as a zero. */
 const props = defineProps<{
-  tiles: Array<{ key: string, label: string, value: number | null }>
+  /** note: an optional line under the value, such as the age of a current count. */
+  tiles: Array<{ key: string, label: string, value: number | null, note?: string }>
   locale: string
   notAvailable: string
 }>()
@@ -24,6 +25,9 @@ const numbers = computed(() => new Intl.NumberFormat(props.locale))
       </p>
       <p v-else class="text-headline-small tabular-nums text-on-surface">
         {{ numbers.format(tile.value) }}
+      </p>
+      <p v-if="tile.note && tile.value !== null" class="text-label-medium text-on-surface-variant">
+        {{ tile.note }}
       </p>
     </li>
   </ul>

@@ -1,5 +1,7 @@
 <script setup lang="ts">
-import type { ThreatRange } from '#layers/threats'
+import type { SimulationInteractionKey, ThreatRange } from '#layers/threats'
+import { SIMULATION_INTERACTION_KEYS } from '../../layers/threats/utils/contract'
+import { INTERACTION_LABEL_KEYS } from '../../layers/threats/utils/simulation'
 
 const { t, locale } = useI18n()
 const stats = useThreatStats()
@@ -124,6 +126,30 @@ const tiles = computed(() => {
     { key: 'uniqueSources', label: t('threats.totals.uniqueSources'), value: totals.uniqueSources },
   ]
 })
+
+const simulationNow = computed(() => (figures.value ? Date.now() : 0))
+
+const interactionLabels = computed(() => {
+  const labels = {} as Record<SimulationInteractionKey, string>
+  for (const kind of SIMULATION_INTERACTION_KEYS) labels[kind] = t(INTERACTION_LABEL_KEYS[kind])
+  return labels
+})
+
+const simulationLabels = computed(() => ({
+  title: t('threats.simulation.title'),
+  caption: t('threats.simulation.caption'),
+  playersNow: t('threats.simulation.playersNow'),
+  playersPeak: t('threats.simulation.playersPeak'),
+  noCurrentValue: t('threats.simulation.noCurrentValue'),
+  ageJustNow: t('threats.simulation.ageJustNow'),
+  ageMinutes: (minutes: number) => t('threats.simulation.ageMinutes', { minutes }),
+  curve: t('threats.simulation.curve'),
+  time: t('threats.series.time'),
+  players: t('threats.simulation.players'),
+  noSample: t('threats.simulation.noSample'),
+  interactionsTitle: t('threats.simulation.interactionsTitle'),
+  interactions: interactionLabels.value,
+}))
 
 const stageLabels = computed(() => ({
   ping: t('threats.stage.ping'),
@@ -258,6 +284,16 @@ const feedUpdated = computed(() => (feed.updatedAt.value
         :tiles="tiles"
         :locale="locale"
         :not-available="t('threats.totals.notAvailable')"
+        class="mb-10"
+      />
+
+      <ThreatSimulation
+        v-if="figures.simulation"
+        :simulation="figures.simulation"
+        :generated-at="figures.generatedAt"
+        :now="simulationNow"
+        :locale="locale"
+        :labels="simulationLabels"
         class="mb-10"
       />
 
