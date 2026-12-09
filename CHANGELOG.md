@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.51.0](https://github.com/OneLiteFeatherNET/launchpad/compare/onelitefeather.net-v1.50.0...onelitefeather.net-v1.51.0) (2026-12-09)
+
+
+### Features
+
+* **threats:** show the simulated server ([#764](https://github.com/OneLiteFeatherNET/launchpad/issues/764)) ([4b3a6cd](https://github.com/OneLiteFeatherNET/launchpad/commit/4b3a6cd77e34403a76390b7362dc460d33e5e377))
+
+
+### Documentation
+
+* **openspec:** propose show-simulated-server ([#762](https://github.com/OneLiteFeatherNET/launchpad/issues/762)) ([1099689](https://github.com/OneLiteFeatherNET/launchpad/commit/10996891d27b18808e2a3ac5489153ea6925a99c))
+
 ## [1.50.0](https://github.com/OneLiteFeatherNET/launchpad/compare/onelitefeather.net-v1.49.0...onelitefeather.net-v1.50.0) (2026-12-07)
 
 
