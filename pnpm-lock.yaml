@@ -257,7 +257,7 @@ importers:
         version: 7.3.1(6e154bc66a89bebb156ab86a74a7914e)
       '@nuxtjs/seo':
         specifier: 6.2.1
-        version: 6.2.1(78da7954c97802444462bb24c8a02916)
+        version: 6.2.1(f7608e241dc105a8b4ebd4ddd436b408)
       '@nuxtjs/sitemap':
         specifier: 9.4.1
         version: 9.4.1(f9450376d7be8556cf269af8f02fa76c)
@@ -308,7 +308,7 @@ importers:
         version: 4.7.1(@babel/plugin-syntax-jsx@7.29.17(@babel/core@7.29.20(supports-color@10.2.2)))(@babel/plugin-syntax-typescript@7.29.17(@babel/core@7.29.20(supports-color@10.2.2)))(@oxc-project/types@0.163.0)(@types/node@26.6.12)(@vue/compiler-sfc@3.5.48)(acorn@8.19.2)(bare-buffer@3.7.4)(better-sqlite3@13.2.0)(confbox@0.3.2)(db0@0.3.4(better-sqlite3@13.2.0))(dotenv@17.4.2)(esbuild@0.28.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@10.2.2))(giget@3.3.2)(lightningcss@1.33.0)(mlly@1.8.2)(nitro@3.0.261103-rc)(optionator@0.9.4)(oxc-parser@0.163.0)(rolldown@1.5.1)(rollup-plugin-visualizer@7.3.0(rolldown@1.5.1)(rollup@4.71.1))(rollup@4.71.1)(srvx@1.0.10)(supports-color@10.2.2)(terser@5.51.4)(typescript@6.0.3)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))(vue-tsc@3.4.4(typescript@6.0.3))(yaml@2.9.1)
       nuxt-og-image:
         specifier: 7.4.1
-        version: 7.4.1(400086e20382261e943248f14d3450b1)
+        version: 7.4.1(069bd58b70b219c64d35e28967b6be2c)
       nuxt-posthog:
         specifier: 1.6.3
         version: 1.6.3(@opentelemetry/api@1.9.1)(magicast@0.5.5)(rxjs@7.8.2)
@@ -322,8 +322,8 @@ importers:
         specifier: 1.66.1
         version: 1.66.1
       satori:
-        specifier: 0.66.1
-        version: 0.66.1
+        specifier: 0.67.1
+        version: 0.67.1
       tailwindcss:
         specifier: ^4.1.17
         version: 4.3.5
@@ -6296,8 +6296,8 @@ packages:
   safer-buffer@2.1.2:
     resolution: {integrity: sha512-YZo3K82SD7Riyi0E1EQPojLz7kpepnSQI9IyPbHHg1XXXevb5dJI7tpyN2ADxGcQbHG7vcyRHk0cbwqcQriUtg==}
 
-  satori@0.66.1:
-    resolution: {integrity: sha512-A5xkc8bi2JPSqWZHTHflSotJWJeTSD4lwri0w+3sNrq1d6iHprNyxQOd/gyG/zjZC/hxmASctOrYRoMFb4hF5g==}
+  satori@0.67.1:
+    resolution: {integrity: sha512-i3DW4mMm7dBmHpMQHVztnhrrXZ5uBJVYToOJitUHHgCM1G3MMRVCb9FMvlX2H66TrhuBTOa7ETk7aHmpCokMLQ==}
     engines: {node: '>=16'}
 
   scslre@0.3.0:
@@ -9236,7 +9236,7 @@ snapshots:
       - unplugin
       - vue
 
-  '@nuxtjs/seo@6.2.1(78da7954c97802444462bb24c8a02916)':
+  '@nuxtjs/seo@6.2.1(f7608e241dc105a8b4ebd4ddd436b408)':
     dependencies:
       '@nuxt/kit': 4.7.1(@nuxt/schema@4.7.1)(confbox@0.3.2)(dotenv@17.4.2)(giget@3.3.2)(jiti@2.7.0)(magic-string@1.5.1)(mlly@1.8.2)(oxc-parser@0.163.0)(rolldown@1.5.1)(unplugin@3.8.0(esbuild@0.28.2)(rolldown@1.5.1)(rollup@4.71.1)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1)))
       '@nuxtjs/robots': 7.3.1(6e154bc66a89bebb156ab86a74a7914e)
@@ -9244,7 +9244,7 @@ snapshots:
       nuxt: 4.7.1(@babel/plugin-syntax-jsx@7.29.17(@babel/core@7.29.20(supports-color@10.2.2)))(@babel/plugin-syntax-typescript@7.29.17(@babel/core@7.29.20(supports-color@10.2.2)))(@oxc-project/types@0.163.0)(@types/node@26.6.12)(@vue/compiler-sfc@3.5.48)(acorn@8.19.2)(bare-buffer@3.7.4)(better-sqlite3@13.2.0)(confbox@0.3.2)(db0@0.3.4(better-sqlite3@13.2.0))(dotenv@17.4.2)(esbuild@0.28.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@10.2.2))(giget@3.3.2)(lightningcss@1.33.0)(mlly@1.8.2)(nitro@3.0.261103-rc)(optionator@0.9.4)(oxc-parser@0.163.0)(rolldown@1.5.1)(rollup-plugin-visualizer@7.3.0(rolldown@1.5.1)(rollup@4.71.1))(rollup@4.71.1)(srvx@1.0.10)(supports-color@10.2.2)(terser@5.51.4)(typescript@6.0.3)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))(vue-tsc@3.4.4(typescript@6.0.3))(yaml@2.9.1)
       nuxt-ai-ready: 3.7.1(595596b08e15a47c1618ce38ba63b74a)
       nuxt-link-checker: 6.1.0(eca4856c2a23664cbd69f5f4e69ed6fb)
-      nuxt-og-image: 7.4.1(400086e20382261e943248f14d3450b1)
+      nuxt-og-image: 7.4.1(069bd58b70b219c64d35e28967b6be2c)
       nuxt-schema-org: 7.2.0(a7fe98f5fc40749ed020ec1b3731b13a)
       nuxt-seo-utils: 9.2.1(fe2183cc3e2fb5fa99f704b17aac9145)
       nuxt-site-config: 5.2.0(6e154bc66a89bebb156ab86a74a7914e)
@@ -13221,7 +13221,7 @@ snapshots:
       - vue
       - zod
 
-  nuxt-og-image@7.4.1(400086e20382261e943248f14d3450b1):
+  nuxt-og-image@7.4.1(069bd58b70b219c64d35e28967b6be2c):
     dependencies:
       '@clack/prompts': 1.9.0
       '@nuxt/kit': 4.7.1(@nuxt/schema@4.7.1)(confbox@0.3.2)(dotenv@17.4.2)(giget@3.3.2)(jiti@2.7.0)(magic-string@1.5.1)(mlly@1.8.2)(oxc-parser@0.163.0)(rolldown@1.5.1)(unplugin@3.8.0(esbuild@0.28.2)(rolldown@1.5.1)(rollup@4.71.1)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1)))
@@ -13258,7 +13258,7 @@ snapshots:
     optionalDependencies:
       '@resvg/resvg-wasm': 2.6.2
       playwright-core: 1.66.1
-      satori: 0.66.1
+      satori: 0.67.1
       sharp: 0.35.6(@types/node@26.6.12)
       tailwindcss: 4.3.5
       zod: 4.6.7
@@ -14425,7 +14425,7 @@ snapshots:
 
   safer-buffer@2.1.2: {}
 
-  satori@0.66.1:
+  satori@0.67.1:
     dependencies:
       '@shuding/opentype.js': 1.4.0-beta.0
       css-background-parser: 0.1.0
