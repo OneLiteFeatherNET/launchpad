@@ -223,7 +223,7 @@ importers:
         version: 1.15.11
       posthog-js:
         specifier: ^1.298.1
-        version: 1.467.14
+        version: 1.467.17
       topojson-client:
         specifier: 3.1.0
         version: 3.1.0
@@ -257,7 +257,7 @@ importers:
         version: 7.3.1(fa404976f2891e60c60adadeb6cf4336)
       '@nuxtjs/seo':
         specifier: 6.2.1
-        version: 6.2.1(3dc798ac4394e80310518e520e6b9bec)
+        version: 6.2.1(f5bf9362cc97a88af8cbd4cb08c6b23c)
       '@nuxtjs/sitemap':
         specifier: 9.4.1
         version: 9.4.1(cffc8109753f1917fec1072f40f668ae)
@@ -308,7 +308,7 @@ importers:
         version: 4.7.1(@babel/plugin-syntax-jsx@7.29.17(@babel/core@7.29.20(supports-color@10.2.2)))(@babel/plugin-syntax-typescript@7.29.17(@babel/core@7.29.20(supports-color@10.2.2)))(@oxc-project/types@0.163.0)(@types/node@26.6.12)(@vue/compiler-sfc@3.5.48)(acorn@8.19.2)(bare-buffer@3.7.4)(better-sqlite3@13.2.0)(confbox@0.3.2)(db0@0.3.4(better-sqlite3@13.2.0))(dotenv@17.4.2)(esbuild@0.28.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@10.2.2))(giget@3.3.2)(lightningcss@1.33.0)(mlly@1.8.2)(nitro@3.0.26122300)(optionator@0.9.4)(oxc-parser@0.163.0)(rolldown@1.5.1)(rollup-plugin-visualizer@7.3.0(rolldown@1.5.1)(rollup@4.71.1))(rollup@4.71.1)(srvx@1.0.10)(supports-color@10.2.2)(terser@5.51.4)(typescript@6.0.3)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))(vue-tsc@3.4.5(typescript@6.0.3))(yaml@2.9.1)
       nuxt-og-image:
         specifier: 7.4.1
-        version: 7.4.1(52c357fd467ef12f339538ea84472682)
+        version: 7.4.1(3340ee07c49628c964e6661812725a7b)
       nuxt-posthog:
         specifier: 1.6.3
         version: 1.6.3(@opentelemetry/api@1.9.1)(magicast@0.5.5)(rxjs@7.8.2)
@@ -322,8 +322,8 @@ importers:
         specifier: 1.66.1
         version: 1.66.1
       satori:
-        specifier: 0.67.1
-        version: 0.67.1
+        specifier: 0.67.2
+        version: 0.67.2
       tailwindcss:
         specifier: ^4.1.17
         version: 4.3.5
@@ -2448,8 +2448,8 @@ packages:
   '@posthog/core@1.73.6':
     resolution: {integrity: sha512-GFyJdVwoit9nQ++AAejDMfYBn8bBP3ad1rOtsIGZCFwJaAZeJ1ZF19LOALkTd1W9etytlu5UT9NvT/5gvWW9vw==}
 
-  '@posthog/core@1.74.6':
-    resolution: {integrity: sha512-+tpaqs6mOoyaDfxw9N7Jm0VNL5TOaPvyyDQQ/KdqOScZ7sXkZLsz7oRKlRYllEEt6+dTNGckhHBVy1WQ7G8xtA==}
+  '@posthog/core@1.74.8':
+    resolution: {integrity: sha512-jbuIo2dB7tFPSuk2Ba0+nQgRmJE7lYuBaCKkML+wtS30sCmKnCYB2omH/vi9LTXglH69kRRA9PpQZfrYD4I0ow==}
 
   '@posthog/types@1.430.0':
     resolution: {integrity: sha512-qnEzeKaUSdwsgobeEjyJM9GAQJfSWodzpA8B4aQj8ND39yoyAS2l2ciSp2GLIecuz4P92OUM+4l8XQQAxglt2g==}
@@ -5998,8 +5998,8 @@ packages:
     resolution: {integrity: sha512-BcO2AITrmcLMT9E6ePMePF2b8zIO3bDQrwcojnCZFncJ0V5cdITS09TOST7mj1wm/lCCMPmwkYUX3kY5zdLifA==}
     engines: {node: ^10 || ^12 || >=14}
 
-  posthog-js@1.467.14:
-    resolution: {integrity: sha512-AytxFaJK8cg6RrKD79r+8U75ueBXXgLCA7Vmz92lsWmgwZuseL3X8kwuhvRamLS/CGKkqSXILCyS4tBb3rlBcA==}
+  posthog-js@1.467.17:
+    resolution: {integrity: sha512-C0C5EE+1w09qxJWW5ZeDaewRgz9KUQ3c1AVMO5KGZ43JleSpypFF64MZhHzv+pM8bzJjOsMoBr7ipRIn5wAWoQ==}
     peerDependencies:
       '@types/react': '>=16.8.0'
       react: '>=16.8.0'
@@ -6250,8 +6250,8 @@ packages:
   safer-buffer@2.1.2:
     resolution: {integrity: sha512-YZo3K82SD7Riyi0E1EQPojLz7kpepnSQI9IyPbHHg1XXXevb5dJI7tpyN2ADxGcQbHG7vcyRHk0cbwqcQriUtg==}
 
-  satori@0.67.1:
-    resolution: {integrity: sha512-i3DW4mMm7dBmHpMQHVztnhrrXZ5uBJVYToOJitUHHgCM1G3MMRVCb9FMvlX2H66TrhuBTOa7ETk7aHmpCokMLQ==}
+  satori@0.67.2:
+    resolution: {integrity: sha512-WV+LGfQ/gYJvkONCI9Xq3NBW4mxLoMHOTGfyUvoh0sounlvugUFplKf81Pi4kjIiAtkO6uluIdOCikrp6aNJCw==}
     engines: {node: '>=16'}
 
   scslre@0.3.0:
@@ -9189,7 +9189,7 @@ snapshots:
       - unplugin
       - vue
 
-  '@nuxtjs/seo@6.2.1(3dc798ac4394e80310518e520e6b9bec)':
+  '@nuxtjs/seo@6.2.1(f5bf9362cc97a88af8cbd4cb08c6b23c)':
     dependencies:
       '@nuxt/kit': 4.7.1(@nuxt/schema@4.7.1)(confbox@0.3.2)(dotenv@17.4.2)(giget@3.3.2)(jiti@2.7.0)(magic-string@1.5.1)(mlly@1.8.2)(oxc-parser@0.163.0)(rolldown@1.5.1)(unplugin@3.8.0(esbuild@0.28.2)(rolldown@1.5.1)(rollup@4.71.1)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1)))
       '@nuxtjs/robots': 7.3.1(fa404976f2891e60c60adadeb6cf4336)
@@ -9197,7 +9197,7 @@ snapshots:
       nuxt: 4.7.1(@babel/plugin-syntax-jsx@7.29.17(@babel/core@7.29.20(supports-color@10.2.2)))(@babel/plugin-syntax-typescript@7.29.17(@babel/core@7.29.20(supports-color@10.2.2)))(@oxc-project/types@0.163.0)(@types/node@26.6.12)(@vue/compiler-sfc@3.5.48)(acorn@8.19.2)(bare-buffer@3.7.4)(better-sqlite3@13.2.0)(confbox@0.3.2)(db0@0.3.4(better-sqlite3@13.2.0))(dotenv@17.4.2)(esbuild@0.28.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@10.2.2))(giget@3.3.2)(lightningcss@1.33.0)(mlly@1.8.2)(nitro@3.0.26122300)(optionator@0.9.4)(oxc-parser@0.163.0)(rolldown@1.5.1)(rollup-plugin-visualizer@7.3.0(rolldown@1.5.1)(rollup@4.71.1))(rollup@4.71.1)(srvx@1.0.10)(supports-color@10.2.2)(terser@5.51.4)(typescript@6.0.3)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))(vue-tsc@3.4.5(typescript@6.0.3))(yaml@2.9.1)
       nuxt-ai-ready: 3.7.1(883e2cb000e3a8aa48cea053b10e5fca)
       nuxt-link-checker: 6.1.0(0dde8ed700b83ab9b86f861df3581d60)
-      nuxt-og-image: 7.4.1(52c357fd467ef12f339538ea84472682)
+      nuxt-og-image: 7.4.1(3340ee07c49628c964e6661812725a7b)
       nuxt-schema-org: 7.2.0(4cc492c1fa334afbfe475088503d9386)
       nuxt-seo-utils: 9.2.1(15c9b921aedf34aa7642111b7807e5ae)
       nuxt-site-config: 5.2.0(fa404976f2891e60c60adadeb6cf4336)
@@ -9624,7 +9624,7 @@ snapshots:
 
   '@posthog/browser-common@0.16.20':
     dependencies:
-      '@posthog/core': 1.74.6
+      '@posthog/core': 1.74.8
       '@posthog/types': 1.430.2
       dompurify: 3.5.1
       fflate: 0.4.9
@@ -9636,7 +9636,7 @@ snapshots:
     dependencies:
       '@posthog/types': 1.430.0
 
-  '@posthog/core@1.74.6':
+  '@posthog/core@1.74.8':
     dependencies:
       '@posthog/types': 1.430.2
 
@@ -13122,7 +13122,7 @@ snapshots:
       - vue
       - zod
 
-  nuxt-og-image@7.4.1(52c357fd467ef12f339538ea84472682):
+  nuxt-og-image@7.4.1(3340ee07c49628c964e6661812725a7b):
     dependencies:
       '@clack/prompts': 1.9.0
       '@nuxt/kit': 4.7.1(@nuxt/schema@4.7.1)(confbox@0.3.2)(dotenv@17.4.2)(giget@3.3.2)(jiti@2.7.0)(magic-string@1.5.1)(mlly@1.8.2)(oxc-parser@0.163.0)(rolldown@1.5.1)(unplugin@3.8.0(esbuild@0.28.2)(rolldown@1.5.1)(rollup@4.71.1)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1)))
@@ -13159,7 +13159,7 @@ snapshots:
     optionalDependencies:
       '@resvg/resvg-wasm': 2.6.2
       playwright-core: 1.66.1
-      satori: 0.67.1
+      satori: 0.67.2
       sharp: 0.35.6(@types/node@26.6.12)
       tailwindcss: 4.3.5
       zod: 4.6.7
@@ -13187,7 +13187,7 @@ snapshots:
     dependencies:
       '@nuxt/kit': 3.21.11(magicast@0.5.5)
       defu: 6.1.7
-      posthog-js: 1.467.14
+      posthog-js: 1.467.17
       posthog-node: 6.10.1(@opentelemetry/api@1.9.1)(rxjs@7.8.2)
     transitivePeerDependencies:
       - '@opentelemetry/api'
@@ -13978,10 +13978,10 @@ snapshots:
       picocolors: 1.1.1
       source-map-js: 1.3.0
 
-  posthog-js@1.467.14:
+  posthog-js@1.467.17:
     dependencies:
       '@posthog/browser-common': 0.16.20
-      '@posthog/core': 1.74.6
+      '@posthog/core': 1.74.8
       '@posthog/types': 1.430.2
       core-js: 3.51.0
       dompurify: 3.5.1
@@ -14326,7 +14326,7 @@ snapshots:
 
   safer-buffer@2.1.2: {}
 
-  satori@0.67.1:
+  satori@0.67.2:
     dependencies:
       '@shuding/opentype.js': 1.4.0-beta.0
       css-background-parser: 0.1.0
