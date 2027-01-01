@@ -30,6 +30,22 @@ describe('failWhenMissing', () => {
       .not.toThrow()
   })
 
+  it('throws a fatal 503 on the server when the content query failed', () => {
+    const { status, data } = source('error', null)
+    expect(() => failWhenMissing({ status, data }, (value) => value === null, 'Gone', true))
+      .toThrowError(expect.objectContaining({ statusCode: 503, fatal: true }))
+  })
+
+  it('shows a 503 instead of a 404 on the client when the content query failed', async () => {
+    clearError()
+    const { status, data } = source('pending', null)
+    failWhenMissing({ status, data }, (value) => value === null, 'Gone', false)
+    status.value = 'error'
+    await flushPromises()
+    expect(useError().value).toMatchObject({ statusCode: 503 })
+    clearError()
+  })
+
   it('waits while the client request is still loading', async () => {
     clearError()
     const { status, data } = source('pending', null)

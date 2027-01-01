@@ -1,6 +1,7 @@
 import type { NuxtApp } from '#app'
 import { createError, showError, useNuxtApp } from '#imports'
 import { computed, watch, type Ref } from 'vue'
+import { CONTENT_UNAVAILABLE } from '../utils/content/repositoryFailures'
 
 type LoadStatus = 'idle' | 'pending' | 'success' | 'error'
 
@@ -45,7 +46,8 @@ interface NotFoundSource<T> {
 }
 
 /**
- * Turns a missing content item into a 404 page.
+ * Turns a missing content item into a 404 page, and a failed content query
+ * into a 503.
  *
  * On the server the data is already resolved, so this throws a fatal error
  * and the response carries the status. On the client the data may still be on
@@ -59,8 +61,10 @@ export function failWhenMissing<T>(
   server: boolean = import.meta.server
 ) {
   const notFound = () => createError({ statusCode: 404, statusMessage, fatal: true })
+  const unavailable = () => createError({ ...CONTENT_UNAVAILABLE, fatal: true })
 
   if (server) {
+    if (source.status.value === 'error') throw unavailable()
     if (isMissing(source.data.value)) throw notFound()
     return
   }
@@ -69,6 +73,10 @@ export function failWhenMissing<T>(
   const nuxtApp = useNuxtApp()
   const check = () => {
     if (source.status.value === 'idle' || source.status.value === 'pending') return
+    if (source.status.value === 'error') {
+      nuxtApp.runWithContext(() => showError(unavailable()))
+      return
+    }
     if (isMissing(source.data.value)) nuxtApp.runWithContext(() => showError(notFound()))
   }
   check()

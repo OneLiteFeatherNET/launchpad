@@ -40,8 +40,9 @@ describe('content queries in the browser', () => {
   it('hands the direct adapter out on the server only', () => {
     const file = `${repoRoot}/layers/content-core/composables/useContentRepository.ts`
     const source = readFileSync(file, 'utf8')
-    const direct = 'import\\.meta\\.server\\s*\\?\\s*createNuxtContentAdapter\\(queryCollection\\)'
-    const handsOutDirectAdapterOnServerOnly = new RegExp(`${direct}\\s*:\\s*createFetchContentAdapter\\(\\)`)
+    // The server adapter may be wrapped (failures become 503), nothing else may change.
+    const direct = 'import\\.meta\\.server\\s*\\?\\s*(?:\\w+\\()?createNuxtContentAdapter\\(queryCollection\\)'
+    const handsOutDirectAdapterOnServerOnly = new RegExp(`${direct}[\\s\\S]*?:\\s*createFetchContentAdapter\\(\\)`)
     expect(source).toMatch(handsOutDirectAdapterOnServerOnly)
   })
 })

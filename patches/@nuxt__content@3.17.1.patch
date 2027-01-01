@@ -1,0 +1,140 @@
+--- a/dist/runtime/internal/database.server.js	2027-01-01 18:00:13.703833293 +0100
++++ b/dist/runtime/internal/database.server.js	2027-01-01 18:00:13.704833309 +0100
+@@ -56,14 +56,23 @@
+     checkDatabaseIntegrity.set(collection, false);
+     if (!integrityCheckPromise.has(collection)) {
+       const _integrityCheck = _checkAndImportDatabaseIntegrity(event, collection, checksums[collection], checksumsStructure[collection], config).then((isValid) => {
+-        checkDatabaseIntegrity.set(collection, !isValid);
+-        integrityCheckPromise.delete(collection);
++        if (!isValid) {
++          throw new Error(`Database for ${collection} is not valid after the import`);
++        }
+       }).catch((error) => {
+         console.error("Database integrity check failed", error);
+         checkDatabaseIntegrity.set(collection, true);
++        if (error?.previousContentOnly) {
++          return;
++        }
++        throw error;
++      }).finally(() => {
+         integrityCheckPromise.delete(collection);
+       });
++      _integrityCheck.catch(() => void 0);
+       integrityCheckPromise.set(collection, _integrityCheck);
++      const owner = [event, event?.context].find((o) => typeof o?.waitUntil === "function");
++      owner?.waitUntil(_integrityCheck.catch(() => void 0));
+     }
+   }
+   const pending = integrityCheckPromise.get(collection);
+@@ -73,54 +82,60 @@
+ }
+ async function _checkAndImportDatabaseIntegrity(event, collection, integrityVersion, structureIntegrityVersion, config) {
+   const db2 = await loadDatabaseAdapter(config);
+-  const before = await db2.first(`SELECT * FROM ${tables.info} WHERE id = ?`, [`checksum_${collection}`]).catch(() => null);
+-  if (before?.version && !String(before.version)?.startsWith(`${config.databaseVersion}--`)) {
+-    await db2.exec(`DROP TABLE IF EXISTS ${tables.info}`);
+-    before.version = "";
+-  }
+-  const unchangedStructure = before?.structureVersion === structureIntegrityVersion;
+-  if (before?.version) {
+-    if (before.version === integrityVersion) {
+-      if (before.ready) {
+-        return true;
+-      }
+-      await waitUntilDatabaseIsReady(db2, collection);
++  const before = await db2.first(`SELECT *, (SELECT count(*) FROM sqlite_master WHERE type = 'table' AND name = ?) AS tableExists FROM ${tables.info} WHERE id = ?`, [tables[collection], `checksum_${collection}`]).catch(() => null);
++  const outdated = Boolean(before?.version) && !String(before.version)?.startsWith(`${config.databaseVersion}--`);
++  const damaged = Boolean(before?.ready) && !before.tableExists;
++  if (!outdated && !damaged && before?.version === integrityVersion) {
++    if (before.ready) {
+       return true;
+     }
+-    await db2.exec(`DELETE FROM ${tables.info} WHERE id = ?`, [`checksum_${collection}`]);
+-    if (!unchangedStructure) {
+-      await db2.exec(`DROP TABLE IF EXISTS ${tables[collection]}`);
+-    }
++    await waitUntilDatabaseIsReady(db2, collection);
++    return true;
++  }
++  const dumpText = await loadDatabaseDump(event, collection);
++  if (!dumpText) {
++    const error = new Error(`Empty database dump for ${collection}`);
++    error.previousContentOnly = true;
++    throw error;
++  }
++  const dump = await decompressSQLDump(dumpText);
++  if (before) {
++    // Only the row this request read: another import may have replaced it since.
++    await db2.exec(`DELETE FROM ${tables.info} WHERE id = ? AND version IS ? AND ready IS ?`, [`checksum_${collection}`, before.version, before.ready]);
+   }
+-  const dump = await loadDatabaseDump(event, collection).then(decompressSQLDump);
++  const unchangedStructure = !damaged && before?.structureVersion === structureIntegrityVersion;
+   const dumpLinesHash = dump.map((row) => row.split(" -- ").pop());
+   let hashesInDb = /* @__PURE__ */ new Set();
++  let staleHashes = /* @__PURE__ */ new Set();
+   if (unchangedStructure) {
+     const hashListFromTheDump = new Set(dumpLinesHash);
+     const hashesInDbRecords = await db2.all(`SELECT __hash__ FROM ${tables[collection]}`).catch(() => []);
+     hashesInDb = new Set(hashesInDbRecords.map((r) => r.__hash__));
+-    const hashesToDelete = hashesInDb.difference(hashListFromTheDump);
+-    if (hashesToDelete.size) {
+-      await db2.exec(`DELETE FROM ${tables[collection]} WHERE __hash__ IN (${Array(hashesToDelete.size).fill("?").join(",")})`, Array.from(hashesToDelete));
+-    }
++    staleHashes = hashesInDb.difference(hashListFromTheDump);
+   }
+-  await dump.reduce(async (prev, sql, index) => {
+-    await prev;
++  const firstMeta = dumpLinesHash.indexOf("meta");
++  for (let index = 0; index < dump.length; index++) {
+     const hash = dumpLinesHash[index];
+-    const statement = sql.substring(0, sql.length - hash.length - 4);
+-    if (unchangedStructure) {
+-      if (hash === "structure") {
+-        return Promise.resolve();
+-      }
+-      if (hashesInDb.has(hash)) {
+-        return Promise.resolve();
++    const statement = dump[index].substring(0, dump[index].length - hash.length - 4);
++    if (unchangedStructure && (hash === "structure" || hashesInDb.has(hash))) {
++      continue;
++    }
++    const error = await db2.exec(statement).then(() => void 0, (err) => err);
++    if (!error) {
++      if (index === firstMeta && staleHashes.size) {
++        // Rows of the previous content go only once this request owns the info row.
++        await db2.exec(`DELETE FROM ${tables[collection]} WHERE __hash__ IN (${Array(staleHashes.size).fill("?").join(",")})`, Array.from(staleHashes));
+       }
++      continue;
+     }
+-    await db2.exec(statement).catch((err) => {
+-      const message = err.message || "Unknown error";
+-      console.error(`Failed to execute SQL ${sql}: ${message}`);
+-    });
+-  }, Promise.resolve());
++    if (index === firstMeta && await db2.first(`SELECT id FROM ${tables.info} WHERE id = ?`, [`checksum_${collection}`]).catch(() => null)) {
++      await waitUntilDatabaseIsReady(db2, collection);
++      break;
++    }
++    console.error(`Failed to execute SQL ${statement.slice(0, 120)}: ${error.message || "Unknown error"}`);
++    await db2.exec(`DELETE FROM ${tables.info} WHERE id = ? AND version = ? AND ready = false`, [`checksum_${collection}`, integrityVersion]).catch(() => void 0);
++    throw error;
++  }
+   const after = await db2.first(`SELECT version FROM ${tables.info} WHERE id = ?`, [`checksum_${collection}`]).catch(() => ({ version: "" }));
+   return after?.version === integrityVersion;
+ }
+@@ -130,13 +145,14 @@
+   let interval;
+   await new Promise((resolve, reject) => {
+     interval = setInterval(async () => {
+-      const row = await db2.first(`SELECT ready FROM ${tables.info} WHERE id = ?`, [`checksum_${collection}`]).catch(() => ({ ready: true }));
++      const row = await db2.first(`SELECT ready FROM ${tables.info} WHERE id = ?`, [`checksum_${collection}`]).catch(() => null);
+       if (row?.ready) {
+         clearInterval(interval);
+         resolve(0);
+       }
+       if (iterationCount++ > REQUEST_TIMEOUT) {
+         clearInterval(interval);
++        await db2.exec(`DELETE FROM ${tables.info} WHERE id = ? AND ready = false`, [`checksum_${collection}`]).catch(() => void 0);
+         reject(new Error("Waiting for another database initialization timed out"));
+       }
+     }, 1e3);

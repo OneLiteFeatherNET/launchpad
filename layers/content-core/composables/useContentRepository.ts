@@ -1,7 +1,8 @@
-import { queryCollection } from '#imports'
+import { createError, queryCollection } from '#imports'
 import type { ContentRepository } from '../utils/content/repository'
 import { createNuxtContentAdapter } from '../utils/content/nuxtContentAdapter'
 import { createFetchContentAdapter } from '../utils/content/fetchContentAdapter'
+import { CONTENT_UNAVAILABLE, mapRepositoryFailures } from '../utils/content/repositoryFailures'
 
 let instance: ContentRepository | null = null
 
@@ -16,11 +17,17 @@ let instance: ContentRepository | null = null
  * asks `/api/content/<method>` instead, so a client-side navigation never
  * downloads @nuxt/content's SQLite WebAssembly or SQL dumps. Both are
  * stateless, so a module-level singleton is safe for SSR and client.
+ *
+ * A failed server query becomes a 503 rather than an empty page: see
+ * `plugins/content-unavailable.server.ts`.
  */
 export function useContentRepository(): ContentRepository {
   if (!instance) {
     instance = import.meta.server
-      ? createNuxtContentAdapter(queryCollection)
+      ? mapRepositoryFailures(createNuxtContentAdapter(queryCollection), cause => createError({
+        ...CONTENT_UNAVAILABLE,
+        cause
+      }))
       : createFetchContentAdapter()
   }
   return instance
