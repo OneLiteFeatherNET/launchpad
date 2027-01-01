@@ -129,6 +129,7 @@ own components — no component library. Details: skill `tailwind-design`.
 ## Agent-Specific Instructions
 - Prefer minimal, focused diffs aligned with existing Nuxt patterns.
 - `@nuxt/content` 3.17.1 is patched (`patches/`, `pnpm-workspace.yaml`) so an interrupted database import is redone instead of leaving a ready row without its table. Drop the patch once upstream nuxt/content#3881 ships.
+- A failed content query answers 503, never an empty 200: `useContentRepository` wraps the server adapter, `failWhenMissing` and `plugins/content-unavailable.server.ts` map it. Keep that rule for new content reads.
 - For neue Features zuerst Domain-Typen unter `types/` und Composables unter `composables/` anlegen, dann Sections/UI-Komponenten bauen und die Seite nur noch daraus zusammensetzen.
 - Do not introduce new dependencies or configuration presets without clear justification.
 - Respect the existing directory structure; extend rather than rearrange where possible.
